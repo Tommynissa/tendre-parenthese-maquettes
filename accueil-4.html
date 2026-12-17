@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Tendre Parenthèse · Accueil · Proposition 4 — Maquette 4 sur 4</title>
+<style>
+:root{--ink:#443a36;--rose:#9a656a;--deep:#805256;--pink:#d9a3a8;--ivory:#fbf7ef;--cream:#fffdf8;--linen:#e8ded5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ivory);font:17px/1.6 "Avenir Next",Avenir,system-ui,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #604142;outline-offset:4px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(90%,1280px);margin:auto}
+header{position:relative;z-index:2}
+.bar,nav,.actions,.pill,.label,.links,.filters{display:flex;align-items:center}
+.bar{position:relative;justify-content:space-between;padding:13px 0;font-size:15px;font-weight:500;border-bottom:1px solid #e5d9cf}
+.brand{line-height:0;background:#eaded4;border-radius:50%;padding:9px;overflow:hidden}
+.brand img{width:71px;height:auto;border-radius:15%}
+nav{gap:clamp(20px,2.45vw,40px)}
+nav a,.pill,.brand{text-decoration:none}
+nav a{padding:12px 0;position:relative}
+nav a:hover,nav a[aria-current],.links a:hover{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:8px}
+.pill{justify-content:center;gap:10px;padding:12px 23px;border-radius:50px;min-height:50px;font-size:16px;font-weight:600;background:var(--rose);color:white;border:1px solid transparent}
+.pill:hover{background:var(--deep)}
+.light{background:var(--cream);color:var(--ink);border-color:#bc8888}
+.light:hover{background:#f3dfd9}
+.account{background:transparent;color:var(--ink);border-color:#c5aca4;font-size:15px;padding:9px 19px;min-height:45px}
+.account:hover{background:#f3dfd9}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:42% 54%;justify-content:space-between;align-items:center;padding:clamp(48px,5.3vw,80px) 0 clamp(64px,6.2vw,98px)}
+.label{gap:11px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.15em;color:var(--deep);margin:0 0 22px}
+.label:before{content:"";width:10px;height:10px;border-radius:100%;background:var(--pink);box-shadow:0 0 0 5px #f5e5df;margin:0 4px}
+h1,h2{margin:0;font:400 1em/1.04 var(--serif);letter-spacing:-.05em}
+h1{font-size:clamp(45px,5.22vw,74px)}
+h2{font-size:clamp(40px,3.9vw,56px)}
+em{color:var(--rose)}
+h1 span{position:relative}
+.rays{position:absolute;right:-.62em;top:-.14em;width:.58em;height:.58em;color:var(--pink);stroke-width:3}
+.copy p:not(.label){max-width:40ch;margin:24px 0 30px;text-wrap:pretty;font-size:clamp(16px,1.3vw,19px)}
+.actions{gap:14px;flex-wrap:wrap}
+.mosaique{position:relative;display:grid;grid-template-columns:58fr 42fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1.22;margin:0;min-width:0}
+.vue{position:relative;overflow:hidden;border-radius:24px;min-width:0;min-height:0;cursor:zoom-in}
+.vue:first-child{grid-row:span 2;border-top-left-radius:112px}
+.vue:nth-child(3){border-bottom-right-radius:90px}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.vue:first-child img{object-position:84% 50%}
+.vue:nth-child(2) img{object-position:61% 50%}
+.vue:is(:hover,:focus-visible) img{transform:scale(1.04)}
+.vue svg{position:absolute;right:15px;top:15px;background:var(--cream);border-radius:50%;width:36px;height:36px;padding:9px}
+.mosaique figcaption{position:absolute;right:0;bottom:-32px;font-size:13px;color:#695950}
+section[id],footer{scroll-margin-top:24px}
+#univers{background:#f2e8e1;padding:64px 0 52px}
+#univers h2{text-align:center;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:10px;background:white;border-radius:22px;text-align:left;transition:transform .25s}
+.card img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:14px}
+.presentation{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;padding:18px 10px 12px}
+.presentation strong{font:400 clamp(23px,2.1vw,31px)/1.15 var(--serif);letter-spacing:-.04em}
+.presentation span{font-size:15px;grid-column:1/-1;color:#655b56}
+.presentation svg{width:36px;height:36px;background:#fae4e6;border-radius:50%;padding:9px;color:var(--deep);transform:rotate(-35deg)}
+.card:is(:hover,:focus-visible){transform:translateY(-5px)}
+#univers small{display:block;text-align:center;margin-top:24px}
+dialog.zoom{max-width:min(94%,950px);padding:16px}
+.zoom h2{font-size:26px;margin:8px 8px 18px}
+.zoom img{max-height:65vh;object-fit:contain}
+.zoom .pill{margin:14px auto 0}
+
+dialog img{width:100%;border-radius:18px;display:block}
+dialog figure{margin:0 0 16px}
+dialog figcaption{font-size:13px;margin-top:6px}
+
+small{font-size:14px}
+#planning{background:var(--cream);padding:74px 0}
+.split{display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center}
+.filters{gap:8px;flex-wrap:wrap}
+.filters button{font-size:15px;border-radius:32px;border:1px solid #aa7778;background:var(--cream);padding:10px 18px;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--deep);color:white}
+#programme{margin:20px 0 0}
+#evenements{padding:88px 0}
+#evenements img{width:100%;border-radius:24px 90px 24px 24px;display:block}
+#evenements p{max-width:44ch}
+footer{background:var(--linen);padding:56px 0;font-size:16px;overflow-wrap:anywhere}
+footer h2{font-size:38px}
+.links{gap:12px 28px;flex-wrap:wrap;border-top:1px solid #cbbab1;margin:32px 0 18px;padding-top:22px}
+dialog{color:inherit;background:var(--cream);max-width:min(92%,540px);border:0;border-radius:30px;padding:36px}
+dialog::backdrop{background:#392b2766}
+dialog h2{font-size:38px;margin-bottom:22px}
+dialog .pill{margin-top:26px}
+@media(max-width:1080px){
+.menu{display:flex;gap:8px;align-items:center;min-height:44px}
+.bar{gap:24px}
+.account{margin-left:auto}
+.brand img{width:56px}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--cream);border-radius:20px;padding:12px 24px;box-shadow:0 12px 30px #48332c21}
+nav.open{display:grid;gap:0}
+.actions .pill{font-size:15px;gap:7px;padding-inline:16px}
+.mosaique{aspect-ratio:1.05;gap:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:930px){
+.hero{grid-template-columns:1fr;max-width:670px;padding-top:40px;gap:36px}
+.copy{display:contents}
+.copy .label{order:1;margin:0 0 -18px}
+h1{order:2;text-align:center;font-size:clamp(40px,9.6vw,66px)}
+.mosaique{order:3;aspect-ratio:1.45}
+.copy p:not(.label){order:4;margin:9px auto -16px;text-align:center;text-wrap:balance}
+.actions{order:5}
+.split{grid-template-columns:1fr;gap:28px;text-align:center}
+.label,.actions,.filters,.links{justify-content:center}
+#evenements .pill{margin:auto}
+#evenements p{margin:20px auto}
+footer{text-align:center}
+}
+@media(max-width:600px){
+.bar{gap:15px;font-size:14px;padding:8px 0}
+.brand{padding:6px}.brand img{width:47px}
+.account{font-size:14px;padding:7px 12px;gap:6px}
+.menu{gap:5px}
+.hero{gap:28px;padding:34px 0 42px}
+.label{font-size:11px;letter-spacing:.12em}
+.copy .label{margin-bottom:-12px}
+.copy p:not(.label){margin:10px auto -8px}
+.mosaique{gap:7px;aspect-ratio:1.22}
+.mosaique figcaption{font-size:12px;bottom:-25px}
+.vue{border-radius:13px}
+.vue:first-child{border-top-left-radius:58px}
+.vue:nth-child(3){border-bottom-right-radius:42px}
+.vue svg{right:8px;top:8px;width:28px;height:28px;padding:6px}
+.actions{gap:9px}
+.actions .pill{padding:10px 14px;font-size:14px;min-height:46px}
+#univers,#planning,#evenements{padding:44px 0}
+#univers h2{margin-bottom:24px}
+.grid{grid-template-columns:1fr;gap:12px}
+.card{display:grid;grid-template-columns:32% 1fr;align-items:center;padding:8px}
+.card img{aspect-ratio:1}
+.presentation{gap:3px;padding:6px 5px 6px 13px}
+.presentation svg{width:28px;height:28px;padding:6px}
+.presentation span{font-size:14px}
+.filters button{padding:8px 13px}
+}
+@media(max-width:374px){.actions svg,.account svg{display:none}.actions .pill{padding-inline:12px}.presentation strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.vue img,.card{transition:none}.vue:is(:hover,:focus-visible) img,.card:is(:hover,:focus-visible){transform:none}}
+
+</style>
+</head>
+<body id="accueil">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="fleche" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#accueil" aria-label="Tendre Parenthèse, accueil"><img src="logo.jpg" width="549" height="574" alt="Tendre Parenthèse"></a>
+<nav id="navigation" aria-label="Navigation principale">
+<a href="#accueil" aria-current="page">Accueil</a>
+<a href="#univers">Nos univers</a>
+<a href="#planning">Planning</a>
+<a href="#bien-etre" data-fiche="massage">Bien-être</a>
+<a href="#evenements">Événements</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="pill account" data-fiche="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mon compte</button>
+<button class="menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+</div>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="promesse">
+<div class="copy">
+<p class="label">Café poussette · Nice Crémat</p>
+<h1 id="promesse"><span>La pause que<svg class="rays" viewBox="0 0 60 60" aria-hidden="true"><path d="m45 15-17 17m29 9-17 5M21 5l-5 18"/></svg></span><br>tous les parents<br><em>méritent.</em></h1>
+<p>Un café pendant que les enfants jouent, un atelier en famille ou un massage pour soi.</p>
+<div class="actions">
+<a class="pill" href="#planning"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></svg>Voir le planning</a>
+<a class="pill light" href="#bien-etre" data-fiche="massage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19C6 14 7 8 12 3c5 5 6 11 0 16ZM8 10 2 8c0 8 4 12 10 12S22 16 22 8l-6 2"/></svg>Bien-être</a>
+</div>
+</div>
+<figure class="mosaique" aria-label="Découvrir le lieu en images">
+<button class="vue" aria-label="Agrandir la photo · Les banquettes roses du café"><img src="02_Cafe_et_dessin.webp" alt="Les banquettes roses du café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button class="vue" aria-label="Agrandir la photo · Les enfants dans l’espace de jeux"><img src="Eveil.webp" alt="Les enfants dans l’espace de jeux"></button>
+<button class="vue" aria-label="Agrandir la photo · La salle de massage"><img src="08_Massage.webp" alt="La salle de massage"></button>
+<figcaption>Projections d’ambiance</figcaption>
+</figure>
+</section>
+<section id="univers" aria-labelledby="titre-univers">
+<div class="wrap">
+<h2 id="titre-univers">Nos <em>univers</em></h2>
+<div class="grid">
+<button class="card" data-fiche="cafe">
+<img src="03_Bar.webp" alt="Le comptoir du café">
+<span class="presentation"><strong>Le café</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Brunch et pâtisseries</span></span>
+</button>
+<button class="card" data-fiche="jeux">
+<img src="Eveil.webp" alt="Tapis et jeux d’éveil">
+<span class="presentation"><strong>Les jeux</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>De 0 à 8 ans</span></span>
+</button>
+<button class="card" data-fiche="atelier">
+<img src="Atelier.webp" alt="La grande table des ateliers">
+<span class="presentation"><strong>Les ateliers</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Créer en famille</span></span>
+</button>
+<button class="card" data-fiche="massage" id="bien-etre">
+<img src="08_Massage.webp" alt="La salle de massage">
+<span class="presentation"><strong>Bien-être</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Massages et soins</span></span>
+</button>
+</div>
+<small>Projections d’ambiance du futur lieu</small>
+</div>
+</section>
+<section id="planning">
+<div class="wrap split">
+<div><p class="label">Ateliers &amp; rencontres</p><h2>Le <em>planning</em></h2></div>
+<div>
+<div class="filters" role="group" aria-label="Catégorie du planning">
+<button aria-pressed="true">Ateliers</button>
+<button aria-pressed="false">Soirées</button>
+<button aria-pressed="false">Interventions</button>
+</div>
+<p id="programme" role="status">Les dates des prochains ateliers seront annoncées ici.</p>
+</div>
+</div>
+</section>
+<section class="wrap split" id="evenements">
+<div>
+<p class="label">Événements</p>
+<h2>Vos moments <em>à partager</em></h2>
+<p>Un anniversaire, une soirée ou une privatisation du café&nbsp;? Parlez-nous de votre projet.</p>
+<a class="pill light" style="width:fit-content" href="#contact">Nous contacter <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+<div><img src="Atelier.webp" alt="La grande table du café"><small>Projection d’ambiance</small></div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap">
+<div class="split">
+<div><h2>Tendre Parenthèse</h2>Avenue de Crémat, 06200 Nice</div>
+<div><strong>Contact</strong><br><a href="mailto:contact@tendreparenthese.fr">contact@tendreparenthese.fr</a></div>
+</div>
+<div class="links">
+<a href="./index.html">Comparer les 4 maquettes</a>
+<a href="#accueil">Haut de page ↑</a>
+<button data-fiche="lettre">Newsletter</button>
+<button data-fiche="mentions">Mentions légales</button>
+<button data-fiche="confidentialite">Politique de confidentialité</button>
+</div>
+<small>Maquette 4 sur 4 · Visuels de projection · Aucune réservation ni inscription active</small>
+</div>
+</footer>
+<dialog aria-labelledby="titre">
+<h2 id="titre"></h2>
+<div id="contenu"></div>
+<button class="pill" autofocus>Fermer</button>
+</dialog>
+<script>
+const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
+function ouvrirMenu(actif){
+ nav.classList.toggle('open',actif);
+ menu.setAttribute('aria-expanded',String(actif));
+}
+menu.onclick=()=>{
+ ouvrirMenu(!nav.classList.contains('open'));
+ if(nav.classList.contains('open'))nav.querySelector('a').focus();
+};
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){ouvrirMenu(false);menu.focus()}
+});
+document.addEventListener('click',event=>{
+ if(!menu.contains(event.target))ouvrirMenu(false);
+});
+const fiches={
+ cafe:['Le café poussette','Boissons, pâtisseries et brunch à partager en famille. La réservation de table n’est pas proposée.'],
+ jeux:['Les jeux','Un espace de jeux pour les enfants de 0 à 8 ans. Les conditions d’accueil seront précisées avant l’ouverture.'],
+ atelier:['Les ateliers','Retrouvez les ateliers en famille dans le planning.'],
+ massage:['Bien-être','Les massages de Maëva auront leur propre calendrier. Pour les autres prestations, vous pourrez contacter directement les intervenants.'],
+ compte:['Mon compte','Dans votre futur espace personnel, vous pourrez retrouver vos demandes et suivre vos réservations. La connexion est désactivée sur cette maquette.'],
+ lettre:['Newsletter','Les inscriptions aux actualités de Tendre Parenthèse ne sont pas ouvertes sur cette maquette.'],
+ mentions:['Mentions légales','Tendre Parenthèse est un projet porté par trois associés. Les mentions légales du site définitif restent à compléter et à valider.'],
+ confidentialite:['Politique de confidentialité','Cette démonstration ne collecte aucune inscription. Le lien de contact ouvre votre messagerie. Cette présentation est hébergée sur GitHub Pages. La politique du site définitif reste à établir avant sa publication.']
+};
+const fiche=document.querySelector('dialog');
+const fermer=fiche.querySelector('button');
+fermer.onclick=()=>fiche.close();
+fiche.addEventListener('close',()=>fiche.classList.remove('zoom'));
+document.querySelectorAll('.vue').forEach(bouton=>{
+ bouton.onclick=()=>{
+  const image=bouton.querySelector('img');
+  document.querySelector('#titre').textContent=image.alt;
+  const legende=document.createElement('small');
+  legende.textContent='Projection d’ambiance';
+  document.querySelector('#contenu').replaceChildren(image.cloneNode(),legende);
+  fiche.classList.add('zoom');
+  fiche.showModal();
+ };
+});
+document.querySelectorAll('[data-fiche]').forEach(lien=>{
+ lien.onclick=event=>{
+  event.preventDefault();
+  if(nav.contains(lien)&&nav.classList.contains('open'))menu.focus();
+  const cle=lien.dataset.fiche;
+  const [titre,texte]=fiches[cle];
+  document.querySelector('#titre').textContent=titre;
+  const contenu=document.querySelector('#contenu');
+  contenu.textContent=texte;
+  const carte=document.querySelector('.card[data-fiche="'+cle+'"]');
+  if(carte){
+   const figure=document.createElement('figure'), image=carte.querySelector('img').cloneNode(), legende=document.createElement('figcaption');
+   legende.textContent='Projection d’ambiance';
+   figure.append(image,legende);
+   contenu.prepend(figure);
+  }
+  if(cle==='atelier'){
+   const action=document.createElement('a');
+   action.href='#planning';
+   action.textContent='Voir le planning';
+   action.onclick=()=>fiche.close();
+   contenu.append(' ',action);
+  }
+  fiche.showModal();
+ };
+});
+const filtres=document.querySelectorAll('.filters button');
+const annonces=['Les dates des prochains ateliers seront annoncées ici.','Les dates des prochaines soirées seront annoncées ici.','Les interventions extérieures seront présentées ici à titre informatif.'];
+filtres.forEach((bouton,i)=>bouton.onclick=()=>{
+ filtres.forEach(f=>f.setAttribute('aria-pressed',String(f===bouton)));
+ document.querySelector('#programme').textContent=annonces[i];
+});
+</script>
+</body>
+</html>

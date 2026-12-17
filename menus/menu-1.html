@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Tendre Parenthèse · Accueil · Menu 1 · Lin et courbe</title>
+<style>
+:root{--ink:#443a36;--rose:#9a656a;--deep:#805256;--pink:#d9a3a8;--ivory:#fbf7ef;--cream:#fffdf8;--linen:#e8ded5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ivory);font:17px/1.6 "Avenir Next",Avenir,system-ui,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #604142;outline-offset:4px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(90%,1280px);margin:auto}
+header{--fond-logo:#eaded4;--filet:#c89690;position:relative;z-index:2;background:var(--fond-logo)}
+.lisere{position:absolute;width:100%;height:39px;top:calc(100% - 8px);left:0;pointer-events:none;overflow:visible;stroke:var(--filet);stroke-width:1}
+.lisere svg{stroke:var(--filet);stroke-width:1}
+.lisere path{fill:var(--fond-logo)}
+.bar,nav,.actions,.pill,.label,.links,.filters{display:flex;align-items:center}
+.bar{position:relative;gap:clamp(22px,2.2vw,36px);height:110px;padding-bottom:6px;font-size:16px;font-weight:500}
+.brand{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:0;padding:12px}
+.brand img{width:105px;height:auto;display:block;border-radius:16%}
+nav{flex:1;gap:inherit}
+nav a:nth-child(5){margin-left:auto}
+nav a[aria-current]{color:var(--deep);font-weight:600}
+nav a[aria-current]:after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);border-radius:2px;background:var(--rose)}
+nav a,.pill,.brand{text-decoration:none}
+nav a{padding:12px 0;position:relative}
+nav a:hover,.links a:hover{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:8px}
+.pill{justify-content:center;gap:10px;padding:12px 23px;border-radius:50px;min-height:50px;font-size:16px;font-weight:600;background:var(--rose);color:white;border:1px solid transparent}
+.pill:hover{background:var(--deep)}
+.light{background:var(--cream);color:var(--ink);border-color:#bc8888}
+.light:hover{background:#f3dfd9}
+.account{background:var(--rose);color:white;font-size:15px;padding:9px 19px;min-height:45px}
+.account:hover{background:var(--deep)}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:42% 54%;justify-content:space-between;align-items:center;padding:clamp(48px,5.3vw,80px) 0 clamp(64px,6.2vw,98px)}
+.label{gap:11px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.15em;color:var(--deep);margin:0 0 22px}
+.label:before{content:"";width:10px;height:10px;border-radius:100%;background:var(--pink);box-shadow:0 0 0 5px #f5e5df;margin:0 4px}
+h1,h2{margin:0;font:400 1em/1.04 var(--serif);letter-spacing:-.05em}
+h1{font-size:clamp(45px,5.22vw,74px)}
+h2{font-size:clamp(40px,3.9vw,56px)}
+em{color:var(--rose)}
+h1 span{position:relative}
+.rays{position:absolute;right:-.62em;top:-.14em;width:.58em;height:.58em;color:var(--pink);stroke-width:3}
+.copy p:not(.label){max-width:40ch;margin:24px 0 30px;text-wrap:pretty;font-size:clamp(16px,1.3vw,19px)}
+.actions{gap:14px;flex-wrap:wrap}
+.mosaique{position:relative;display:grid;grid-template-columns:58fr 42fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1.22;margin:0;min-width:0}
+.vue{position:relative;overflow:hidden;border-radius:24px;min-width:0;min-height:0;cursor:zoom-in}
+.vue:first-child{grid-row:span 2;border-top-left-radius:112px}
+.vue:nth-child(3){border-bottom-right-radius:90px}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.vue:first-child img{object-position:84% 50%}
+.vue:nth-child(2) img{object-position:61% 50%}
+.vue:is(:hover,:focus-visible) img{transform:scale(1.04)}
+.vue svg{position:absolute;right:15px;top:15px;background:var(--cream);border-radius:50%;width:36px;height:36px;padding:9px}
+.mosaique figcaption{position:absolute;right:0;bottom:-32px;font-size:13px;color:#695950}
+section[id],footer{scroll-margin-top:24px}
+#univers{background:#f2e8e1;padding:64px 0 52px}
+#univers h2{text-align:center;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:10px;background:white;border-radius:22px;text-align:left;transition:transform .25s}
+.card img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:14px}
+.presentation{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;padding:18px 10px 12px}
+.presentation strong{font:400 clamp(23px,2.1vw,31px)/1.15 var(--serif);letter-spacing:-.04em}
+.presentation span{font-size:15px;grid-column:1/-1;color:#655b56}
+.presentation svg{width:36px;height:36px;background:#fae4e6;border-radius:50%;padding:9px;color:var(--deep);transform:rotate(-35deg)}
+.card:is(:hover,:focus-visible){transform:translateY(-5px)}
+#univers small{display:block;text-align:center;margin-top:24px}
+dialog.zoom{max-width:min(94%,950px);padding:16px}
+.zoom h2{font-size:26px;margin:8px 8px 18px}
+.zoom img{max-height:65vh;object-fit:contain}
+.zoom .pill{margin:14px auto 0}
+
+dialog img{width:100%;border-radius:18px;display:block}
+dialog figure{margin:0 0 16px}
+dialog figcaption{font-size:13px;margin-top:6px}
+
+small{font-size:14px}
+#planning{background:var(--cream);padding:74px 0}
+.split{display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center}
+.filters{gap:8px;flex-wrap:wrap}
+.filters button{font-size:15px;border-radius:32px;border:1px solid #aa7778;background:var(--cream);padding:10px 18px;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--deep);color:white}
+#programme{margin:20px 0 0}
+#evenements{padding:88px 0}
+#evenements img{width:100%;border-radius:24px 90px 24px 24px;display:block}
+#evenements p{max-width:44ch}
+footer{background:var(--linen);padding:56px 0;font-size:16px;overflow-wrap:anywhere}
+footer h2{font-size:38px}
+.links{gap:12px 28px;flex-wrap:wrap;border-top:1px solid #cbbab1;margin:32px 0 18px;padding-top:22px}
+dialog{color:inherit;background:var(--cream);max-width:min(92%,540px);border:0;border-radius:30px;padding:36px}
+dialog::backdrop{background:#392b2766}
+dialog h2{font-size:38px;margin-bottom:22px}
+dialog .pill{margin-top:26px}
+@media(min-width:1191px){
+nav a:nth-child(2):before,nav a:nth-child(3):before,nav a:nth-child(4):before,nav a:nth-child(6):before{content:"";position:absolute;width:4px;height:4px;left:clamp(-20px,-1.1vw - 2px,-13px);top:calc(50% - 2px);background:var(--filet);border-radius:50%}
+}
+@media(max-width:1190px){
+.menu{display:flex;gap:8px;align-items:center;min-height:44px}
+.bar{height:92px;justify-content:space-between}
+.menu{order:-1}
+.brand{padding:10px}
+.brand img{width:86px}
+nav a:nth-child(5){margin:0}
+nav a[aria-current]:after{display:none}
+nav{display:none;position:absolute;inset:calc(100% + 32px) 0 auto;background:var(--cream);border-radius:20px;padding:12px 24px;box-shadow:0 12px 30px #48332c21}
+nav.open{display:grid;gap:0}
+.actions .pill{font-size:15px;gap:7px;padding-inline:16px}
+.mosaique{aspect-ratio:1.05;gap:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:930px){
+.hero{grid-template-columns:1fr;max-width:670px;padding-top:68px;gap:36px}
+.copy{display:contents}
+.copy .label{order:1;margin:0 0 -18px}
+h1{order:2;text-align:center;font-size:clamp(40px,9.6vw,66px)}
+.mosaique{order:3;aspect-ratio:1.45}
+.copy p:not(.label){order:4;margin:9px auto -16px;text-align:center;text-wrap:balance}
+.actions{order:5}
+.split{grid-template-columns:1fr;gap:28px;text-align:center}
+.label,.actions,.filters,.links{justify-content:center}
+#evenements .pill{margin:auto}
+#evenements p{margin:20px auto}
+footer{text-align:center}
+}
+@media(max-width:600px){
+.bar{height:73px;font-size:14px;padding-bottom:4px}
+.brand{padding:8px}.brand img{width:67px}
+.lisere{height:26px;top:calc(100% - 5px)}
+nav{inset:calc(100% + 22px) 0 auto}
+.account{font-size:14px;padding:7px 10px;gap:6px}
+.menu{gap:5px}
+.hero{gap:28px;padding:51px 0 42px}
+.label{font-size:11px;letter-spacing:.12em}
+.copy .label{margin-bottom:-12px}
+.copy p:not(.label){margin:10px auto -8px}
+.mosaique{gap:7px;aspect-ratio:1.22}
+.mosaique figcaption{font-size:12px;bottom:-25px}
+.vue{border-radius:13px}
+.vue:first-child{border-top-left-radius:58px}
+.vue:nth-child(3){border-bottom-right-radius:42px}
+.vue svg{right:8px;top:8px;width:28px;height:28px;padding:6px}
+.actions{gap:9px}
+.actions .pill{padding:10px 14px;font-size:14px;min-height:46px}
+#univers,#planning,#evenements{padding:44px 0}
+#univers h2{margin-bottom:24px}
+.grid{grid-template-columns:1fr;gap:12px}
+.card{display:grid;grid-template-columns:32% 1fr;align-items:center;padding:8px}
+.card img{aspect-ratio:1}
+.presentation{gap:3px;padding:6px 5px 6px 13px}
+.presentation svg{width:28px;height:28px;padding:6px}
+.presentation span{font-size:14px}
+.filters button{padding:8px 13px}
+}
+@media(max-width:429px){.account svg{display:none}}
+@media(max-width:355px){.account span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.bar .account svg{display:block}.account{width:45px}}
+@media(max-width:374px){.actions svg,.account svg{display:none}.actions .pill{padding-inline:12px}.presentation strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.vue img,.card{transition:none}.vue:is(:hover,:focus-visible) img,.card:is(:hover,:focus-visible){transform:none}}
+
+/* Variantes du seul bandeau de l’accueil 4. */
+.localisation,nav a svg,.raccourcis{display:none}
+header:not(.lin) .lisere,header:not(.lin) nav a:before,header:not(.lin) nav a:after{display:none}
+header:not(.lin) nav a{margin:0}
+header:not(.lin) .brand{position:static;transform:none;padding:9px}
+header:not(.lin) .brand img{width:78px}
+header:not(.lin) .bar{justify-content:space-between;padding-bottom:0}
+header:not(.lin) nav{justify-content:center}
+header:not(.lin) .menu{order:2}
+header:not(.lin) nav a:hover{color:var(--deep)}
+/* Capsule */
+.capsule{padding:20px 0 0;background:none}
+.capsule .bar{height:90px;background:var(--cream);border:1px solid #eadcd2;box-shadow:0 9px 27px #71493210;border-radius:60px;padding:0 18px 0 7px}
+header.capsule .brand{background:var(--fond-logo);border-radius:50%;overflow:hidden;padding:8px}
+header.capsule .brand img{width:59px}
+.capsule .account{background:var(--cream);color:var(--deep);border-color:var(--rose)}
+.capsule .account:hover{background:#f9e7e4}
+header.capsule nav a[aria-current]{background:#f7e6df;border-radius:30px;padding:10px 19px}
+header.capsule nav{gap:clamp(14px,2vw,32px);font-size:15px}
+/* Maison */
+.maison{background:var(--fond-logo);padding-bottom:52px}
+header.maison .bar{height:112px}
+header.maison .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.maison .localisation{display:flex;align-items:center;gap:10px;font-size:16px}
+.localisation svg{color:var(--deep)}
+.maison .account{background:none;color:var(--ink);border:1px solid #bc9391}
+.maison .account:hover{background:var(--cream)}
+header.maison nav{display:flex;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:100vw;height:52px;background:var(--deep);color:white;gap:clamp(24px,4.2vw,70px);border-radius:0;padding:0;box-shadow:none}
+header.maison nav a,header.maison nav a:hover{color:white}
+.maison nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--pink)}
+.maison .menu{display:none}
+/* Pictogrammes */
+.icones{background:var(--cream);border-bottom:1px solid #e8d8cf}
+header.icones .bar{height:112px}
+header.icones .brand{background:var(--fond-logo);border-radius:0 0 48px 48px;align-self:flex-start;padding:10px 14px 18px}
+header.icones nav{display:flex;position:static;gap:clamp(9px,1.55vw,26px);padding:0;box-shadow:none}
+.icones nav a{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:80px;font-size:14px;padding:9px;border-radius:17px}
+.icones nav a svg{display:block;color:var(--deep);width:25px;height:25px}
+.icones nav a:is([aria-current],:hover){background:#f6e7e1;text-decoration:none}
+.icones .menu{display:none}
+@media(max-width:1190px){
+ .capsule .account{margin-left:auto}
+ header.capsule nav{gap:0;top:calc(100% + 10px)}
+ header.capsule nav.open{grid-template-columns:1fr}
+ header.capsule nav a[aria-current]{background:none;padding:12px 0}
+}
+@media(max-width:1020px){
+ .icones{padding-bottom:77px}
+ header.icones .bar{height:94px}
+ header.icones .brand img{width:63px}
+ header.icones nav{position:absolute;inset:100% 0 auto;justify-content:space-between;height:77px;border-radius:0;gap:1px}
+}
+@media(max-width:740px){
+ header.maison .bar{height:94px}
+ header.maison .brand img{width:66px}
+ .maison .localisation{display:none}
+ header.maison .menu{display:flex;position:absolute;top:100%;left:50%;transform:translateX(-50%);color:white}
+ header.maison .brand{left:0;transform:translateY(-50%)}
+ .maison .raccourcis{display:flex;align-items:center;justify-content:space-between;position:absolute;top:100%;left:0;right:0;height:44px;color:white}
+ .maison .raccourcis a{display:flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none}
+ .maison .raccourcis a:hover{text-decoration:underline}
+ .maison .account{margin-left:auto}
+ .maison :is(nav a,.menu,.raccourcis a):focus-visible{outline-color:white;outline-offset:-2px}
+ header.maison nav{display:none;top:calc(100% + 45px);width:100%;height:auto;background:var(--deep);border-radius:16px;padding:12px 24px;gap:0}
+ header.maison nav.open{display:grid;grid-template-columns:1fr}
+ .maison{padding-bottom:44px;background:linear-gradient(var(--fond-logo) 94px,var(--deep) 94px)}
+ .capsule{padding-top:12px}
+ header.capsule .bar{height:72px;gap:12px;width:94%;padding:0 14px 0 6px}
+ header.capsule .brand img{width:44px}
+ header.capsule .brand{padding:7px}
+ .capsule .account{border:0;padding:0 3px}
+ header.icones nav{display:grid;grid-template-columns:repeat(3,1fr);height:108px;gap:3px 6px}
+ .icones{padding-bottom:116px}
+ .icones nav a{flex-direction:row;justify-content:center;min-width:0;min-height:44px;font-size:13px;padding:4px 0;border-radius:12px}
+ .icones nav a svg{width:18px;height:18px}
+ header.icones .bar{width:94%;height:84px}
+ header.icones .brand img{width:54px}
+ .icones .account{margin-left:auto}
+}
+@media(max-width:480px){
+ .icones nav a{flex-direction:column;gap:2px;font-size:12px}
+}
+@media(max-width:355px){
+ .capsule .account{width:40px}
+}
+
+</style>
+</head>
+<body id="accueil">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="fleche" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header class="lin">
+<svg class="lisere" aria-hidden="true">
+<line x1="0" y1="0" x2="100%" y2="0"/>
+<svg x="50%" width="1" height="100%" viewBox="0 0 1 39" preserveAspectRatio="xMinYMin meet" overflow="visible">
+<rect x="-160" y="-2" width="320" height="3" fill="var(--fond-logo)" stroke="none"/>
+<path d="M-160 0C-88 0-75 37 0 37S88 0 160 0" />
+</svg>
+</svg>
+<div class="wrap bar">
+<span class="localisation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Nice Crémat</span>
+<a class="brand" href="#accueil" aria-label="Tendre Parenthèse, accueil"><img src="logo.jpg" width="549" height="574" alt="Tendre Parenthèse"></a>
+<nav id="navigation" aria-label="Navigation principale">
+<a href="#accueil" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z"/></svg>Accueil</a>
+<a href="#univers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h15v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7ZM18 9h1a3 3 0 0 1 0 6h-1M7 3v2m4-2v2m4-2v2"/></svg>Nos univers</a>
+<a href="#planning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/></svg>Planning</a>
+<a href="#bien-etre" data-fiche="massage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20Q2 12 12 3q10 9 0 17ZM8 10 2 8q0 12 10 12T22 8l-6 2"/></svg>Bien-être</a>
+<a href="#evenements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l4-13 9 9ZM7 8l9 9m-4-9 1-4m3 7 5-4m-2 8 3-1M7 14l4 4"/></svg>Événements</a>
+<a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2ZM2 5l10 8 10-8"/></svg>Contact</a>
+</nav>
+<button class="pill account" data-fiche="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mon compte</span></button>
+<div class="raccourcis"><a href="#planning">Planning</a><a href="#contact">Contact</a></div><button class="menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+</div>
+</header>
+<main>
+<section class="wrap hero" aria-labelledby="promesse">
+<div class="copy">
+<p class="label">Café poussette · Nice Crémat</p>
+<h1 id="promesse"><span>La pause que<svg class="rays" viewBox="0 0 60 60" aria-hidden="true"><path d="m45 15-17 17m29 9-17 5M21 5l-5 18"/></svg></span><br>tous les parents<br><em>méritent.</em></h1>
+<p>Un café pendant que les enfants jouent, un atelier en famille ou un massage pour soi.</p>
+<div class="actions">
+<a class="pill" href="#planning"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></svg>Voir le planning</a>
+<a class="pill light" href="#bien-etre" data-fiche="massage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19C6 14 7 8 12 3c5 5 6 11 0 16ZM8 10 2 8c0 8 4 12 10 12S22 16 22 8l-6 2"/></svg>Bien-être</a>
+</div>
+</div>
+<figure class="mosaique" aria-label="Découvrir le lieu en images">
+<button class="vue" aria-label="Agrandir la photo · Les banquettes roses du café"><img src="02_Cafe_et_dessin.webp" alt="Les banquettes roses du café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button class="vue" aria-label="Agrandir la photo · Les enfants dans l’espace de jeux"><img src="Eveil.webp" alt="Les enfants dans l’espace de jeux"></button>
+<button class="vue" aria-label="Agrandir la photo · La salle de massage"><img src="08_Massage.webp" alt="La salle de massage"></button>
+<figcaption>Projections d’ambiance</figcaption>
+</figure>
+</section>
+<section id="univers" aria-labelledby="titre-univers">
+<div class="wrap">
+<h2 id="titre-univers">Nos <em>univers</em></h2>
+<div class="grid">
+<button class="card" data-fiche="cafe">
+<img src="03_Bar.webp" alt="Le comptoir du café">
+<span class="presentation"><strong>Le café</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Brunch et pâtisseries</span></span>
+</button>
+<button class="card" data-fiche="jeux">
+<img src="Eveil.webp" alt="Tapis et jeux d’éveil">
+<span class="presentation"><strong>Les jeux</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>De 0 à 8 ans</span></span>
+</button>
+<button class="card" data-fiche="atelier">
+<img src="Atelier.webp" alt="La grande table des ateliers">
+<span class="presentation"><strong>Les ateliers</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Créer en famille</span></span>
+</button>
+<button class="card" data-fiche="massage" id="bien-etre">
+<img src="08_Massage.webp" alt="La salle de massage">
+<span class="presentation"><strong>Bien-être</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Massages et soins</span></span>
+</button>
+</div>
+<small>Projections d’ambiance du futur lieu</small>
+</div>
+</section>
+<section id="planning">
+<div class="wrap split">
+<div><p class="label">Ateliers &amp; rencontres</p><h2>Le <em>planning</em></h2></div>
+<div>
+<div class="filters" role="group" aria-label="Catégorie du planning">
+<button aria-pressed="true">Ateliers</button>
+<button aria-pressed="false">Soirées</button>
+<button aria-pressed="false">Interventions</button>
+</div>
+<p id="programme" role="status">Les dates des prochains ateliers seront annoncées ici.</p>
+</div>
+</div>
+</section>
+<section class="wrap split" id="evenements">
+<div>
+<p class="label">Événements</p>
+<h2>Vos moments <em>à partager</em></h2>
+<p>Un anniversaire, une soirée ou une privatisation du café&nbsp;? Parlez-nous de votre projet.</p>
+<a class="pill light" style="width:fit-content" href="#contact">Nous contacter <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+<div><img src="Atelier.webp" alt="La grande table du café"><small>Projection d’ambiance</small></div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap">
+<div class="split">
+<div><h2>Tendre Parenthèse</h2>Avenue de Crémat, 06200 Nice</div>
+<div><strong>Contact</strong><br><a href="mailto:contact@tendreparenthese.fr">contact@tendreparenthese.fr</a></div>
+</div>
+<div class="links"><a href="index.html">Comparer les quatre menus</a>
+<a href="#accueil">Haut de page ↑</a>
+<button data-fiche="lettre">Newsletter</button>
+<button data-fiche="mentions">Mentions légales</button>
+<button data-fiche="confidentialite">Politique de confidentialité</button>
+</div>
+<small>Démonstration · Menu 1 · Visuels de projection · Aucune réservation ni inscription active</small>
+</div>
+</footer>
+<dialog aria-labelledby="titre">
+<h2 id="titre"></h2>
+<div id="contenu"></div>
+<button class="pill" autofocus>Fermer</button>
+</dialog>
+<script>
+const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
+function ouvrirMenu(actif){
+ nav.classList.toggle('open',actif);
+ menu.setAttribute('aria-expanded',String(actif));
+}
+menu.onclick=()=>{
+ ouvrirMenu(!nav.classList.contains('open'));
+ if(nav.classList.contains('open'))nav.querySelector('a').focus();
+};
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){ouvrirMenu(false);menu.focus()}
+});
+document.addEventListener('click',event=>{
+ if(!menu.contains(event.target))ouvrirMenu(false);
+});
+const fiches={
+ cafe:['Le café poussette','Boissons, pâtisseries et brunch à partager en famille. La réservation de table n’est pas proposée.'],
+ jeux:['Les jeux','Un espace de jeux pour les enfants de 0 à 8 ans. Les conditions d’accueil seront précisées avant l’ouverture.'],
+ atelier:['Les ateliers','Retrouvez les ateliers en famille dans le planning.'],
+ massage:['Bien-être','Les massages de Maëva auront leur propre calendrier. Pour les autres prestations, vous pourrez contacter directement les intervenants.'],
+ compte:['Mon compte','Dans votre futur espace personnel, vous pourrez retrouver vos demandes et suivre vos réservations. La connexion est désactivée sur cette maquette.'],
+ lettre:['Newsletter','Les inscriptions aux actualités de Tendre Parenthèse ne sont pas ouvertes sur cette maquette.'],
+ mentions:['Mentions légales','Tendre Parenthèse est un projet porté par trois associés. Les mentions légales du site définitif restent à compléter et à valider.'],
+ confidentialite:['Politique de confidentialité','Cette démonstration ne collecte aucune inscription. Le lien de contact ouvre votre messagerie. La politique du site définitif reste à établir avant sa publication.']
+};
+const fiche=document.querySelector('dialog');
+const fermer=fiche.querySelector('button');
+fermer.onclick=()=>fiche.close();
+fiche.addEventListener('close',()=>fiche.classList.remove('zoom'));
+document.querySelectorAll('.vue').forEach(bouton=>{
+ bouton.onclick=()=>{
+  const image=bouton.querySelector('img');
+  document.querySelector('#titre').textContent=image.alt;
+  const legende=document.createElement('small');
+  legende.textContent='Projection d’ambiance';
+  document.querySelector('#contenu').replaceChildren(image.cloneNode(),legende);
+  fiche.classList.add('zoom');
+  fiche.showModal();
+ };
+});
+document.querySelectorAll('[data-fiche]').forEach(lien=>{
+ lien.onclick=event=>{
+  event.preventDefault();
+  if(nav.contains(lien)&&nav.classList.contains('open'))menu.focus();
+  const cle=lien.dataset.fiche;
+  const [titre,texte]=fiches[cle];
+  document.querySelector('#titre').textContent=titre;
+  const contenu=document.querySelector('#contenu');
+  contenu.textContent=texte;
+  const carte=document.querySelector('.card[data-fiche="'+cle+'"]');
+  if(carte){
+   const figure=document.createElement('figure'), image=carte.querySelector('img').cloneNode(), legende=document.createElement('figcaption');
+   legende.textContent='Projection d’ambiance';
+   figure.append(image,legende);
+   contenu.prepend(figure);
+  }
+  if(cle==='atelier'){
+   const action=document.createElement('a');
+   action.href='#planning';
+   action.textContent='Voir le planning';
+   action.onclick=()=>fiche.close();
+   contenu.append(' ',action);
+  }
+  fiche.showModal();
+ };
+});
+const filtres=document.querySelectorAll('.filters button');
+const annonces=['Les dates des prochains ateliers seront annoncées ici.','Les dates des prochaines soirées seront annoncées ici.','Les interventions extérieures seront présentées ici à titre informatif.'];
+filtres.forEach((bouton,i)=>bouton.onclick=()=>{
+ filtres.forEach(f=>f.setAttribute('aria-pressed',String(f===bouton)));
+ document.querySelector('#programme').textContent=annonces[i];
+});
+</script>
+</body>
+</html>

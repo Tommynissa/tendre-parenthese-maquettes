@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Administration · Tendre Parenthèse</title>
+<style>
+:root{--rose:#89555c;--lin:#eaded4;--creme:#faf7f1;--bord:#e9dfd6;--encre:#423732;--doux:#70635c;--vert:#496248;--titre:"Iowan Old Style",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--encre);font:16px/1.5 "Avenir Next",Avenir,system-ui,sans-serif}
+button,input,textarea,select,a{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0;text-align:left;min-height:44px}
+a{text-decoration:none}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{position:fixed;inset:0 auto 0 0;width:248px;overflow:auto;background:var(--lin);padding:8px 16px 28px;z-index:3}
+.logo{display:block;width:106px;margin:0 auto 12px}
+.logo img{width:100%;display:block}
+nav a,.ligne,.barre,.outil,.btn,.titre,.profil,.stat,.pastille,.rang{display:flex;align-items:center;gap:12px}
+nav a{padding:10px 15px;min-height:44px;border-radius:13px;font-size:15px;font-weight:500}
+nav a:hover{background:#fff8}
+nav a[aria-current],.btn.primaire{background:var(--rose);color:white}
+nav small,.sur{display:block;color:var(--rose);font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+nav small{margin:20px 15px 6px}
+nav b{margin-left:auto;background:white;color:var(--rose);border-radius:50%;min-width:22px;text-align:center;font-size:13px}
+main{margin-left:248px;padding:0 clamp(22px,3.4vw,68px) 50px}
+main>div,main>header{max-width:1460px;margin:auto}
+.barre,.titre,.ligne,.rang{justify-content:space-between}
+.barre{min-height:82px;border-bottom:1px solid var(--bord);margin-bottom:34px;font-size:14px}
+.profil{font-weight:600}
+.pastille{justify-content:center;color:var(--rose);background:#f5e1df;width:43px;height:43px;border-radius:50%;flex:none}
+.sauge{background:#e7ede2;color:var(--vert)}
+.miel{background:#f9ecd5;color:#815821}
+.lin{background:#eee6dd;color:#645549}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 1em/1.12 var(--titre);letter-spacing:-.04em}
+h1{font-size:clamp(35px,3.6vw,54px);margin-top:7px}
+h2{font-size:clamp(25px,2.2vw,33px)}
+h3{font-weight:600;font-size:18px}
+em,.lien{color:var(--rose)}
+.lien{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.lien:hover{text-decoration:underline}
+.titre,.outil{flex-wrap:wrap}
+.titre{margin-bottom:26px}
+.btn{border:1px solid #d8c5bd;background:white;border-radius:26px;padding:10px 18px;font-weight:600;font-size:15px;justify-content:center}
+.btn.primaire{border-color:var(--rose)}
+.btn:hover,.btn[aria-pressed=true]{background:#f4e3e0;color:var(--rose);border-color:var(--rose)}
+.btn.primaire:hover{background:#734147;color:white}
+.stats,.colonnes,.grille,.champs{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.colonnes{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:start}
+.bloc,.stat{border:1px solid var(--bord);background:#fffefa;border-radius:22px;padding:24px;box-shadow:0 5px 18px #60433005;min-width:0;overflow-wrap:anywhere}
+.stat{padding:18px;gap:14px}
+.stat strong{display:block;font:400 31px/1.2 var(--titre);letter-spacing:-.035em;white-space:nowrap}
+.stat small{font-size:14px}
+.bloc+.bloc{margin-top:20px}
+.grille>.bloc{margin:0}
+.bloc .ligne{margin-bottom:12px;flex-wrap:wrap;gap:5px}
+.rang{padding:17px 0;border-top:1px solid var(--bord);width:100%;text-align:left}
+.rang:last-child{padding-bottom:4px}
+.rang>span:nth-child(2){flex:1;min-width:0}
+.rang strong{font-weight:600}
+.rang small,.muted,dialog small{display:block;color:var(--doux);font-size:14px}
+.rang svg:last-child{color:var(--rose)}
+button.rang:hover strong{color:var(--rose);text-decoration:underline}
+.insigne{display:inline-block;border-radius:20px;padding:5px 10px;font-weight:600;font-size:13px}
+.rose{background:#f5e1df;color:var(--rose)}
+.heure{font-weight:600;font-size:15px;min-width:50px;font-variant-numeric:tabular-nums}
+.plage{border-left:4px solid #dba6a9;padding-left:14px}
+.plage.massage{border-color:#97ae89}.plage.blocage{border-color:#c3b5a9}.plage.soiree{border-color:#d3ae71}
+.chiffre{margin:20px 0 6px;font-size:15px}
+progress{width:100%;height:9px;display:block;appearance:none;border:none;background:#ede5dc;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:#ede5dc}progress::-webkit-progress-value{background:#b57b80;border-radius:10px}progress::-moz-progress-bar{background:#b57b80}
+#contenu>.outil{margin-bottom:20px}
+.bloc>p,dialog p{margin:12px 0 18px}
+label{display:block;font-size:15px;font-weight:600}
+input,select,textarea{border-radius:12px;border:1px solid #bcaaa1;padding:10px;background:white;width:100%;display:block;font-size:16px;font-weight:400;min-height:44px;min-width:0}
+label :is(input,select,textarea){margin:5px 0 14px}
+.outil select,.outil input{width:auto;max-width:100%}
+textarea{resize:vertical}
+dialog{color:inherit;background:var(--creme);border:0;border-radius:25px;padding:26px;width:min(94%,570px);max-height:90dvh;overflow-wrap:anywhere}
+dialog::backdrop,#voile{background:#392b2766}
+dialog h2{padding-right:48px;margin:5px 0 16px}
+.fermer{float:right;position:sticky;top:0;z-index:1;border-radius:50%;width:44px;background:#f4e2df;font-size:26px;color:var(--rose);text-align:center}
+dialog .outil{margin-top:18px}
+.icones{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 14px}
+.icones .btn{flex-direction:column;gap:4px;font-size:13px;padding:9px 2px;border-radius:12px}
+.illustration{width:100%;height:150px;object-fit:cover;border-radius:15px;display:block;margin:12px 0}
+#visuel{overflow-wrap:anywhere}
+.aperçu{background:#f5e2df;padding:14px;border-radius:12px;margin:14px 0}
+.maquette{color:var(--rose);font-size:13px}
+#avis:not(:empty){scroll-margin-top:82px;background:#e6eddf;color:#394e37;margin-bottom:20px;border-radius:13px;padding:13px}
+#ouvrir,aside .fermer,#voile{display:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:16px;text-align:center}
+.cal button{background:var(--creme);border-radius:12px;text-align:center;min-height:54px}
+.cal button[aria-pressed=true]{background:var(--rose);color:white}
+.cal button b{display:block;font-size:12px}
+.cal button b:before{content:'• ';color:inherit}
+@media(max-width:1220px){
+ .stats{grid-template-columns:1fr 1fr}
+ .colonnes{grid-template-columns:1fr}
+}
+@media(max-width:1020px){
+ main{margin:0}
+ aside{display:none;width:min(85%,295px)}
+ body.menu aside{display:block}
+ body.menu{overflow:hidden}
+ body.menu #voile{display:block;position:fixed;inset:0;z-index:2;width:100%}
+ #ouvrir,aside .fermer{display:flex;align-items:center;justify-content:center;gap:7px}
+ aside .fermer{position:absolute;top:14px;right:12px;background:#fff9}
+ .barre{position:sticky;top:0;background:var(--creme);z-index:1;min-height:68px;margin-bottom:24px}
+}
+@media(max-width:700px){
+ main{padding:0 15px 36px}
+ .grille,.champs{grid-template-columns:1fr;gap:12px}
+ .barre .profil span:last-child,.barre .outil>svg{display:none}
+ .barre,.barre .outil{gap:5px}
+ .maquette{max-width:148px;font-size:12px;text-align:center}
+ .stats{gap:9px;margin-bottom:16px}
+ .stat{padding:13px;display:block;border-radius:17px;position:relative}
+ .stat .pastille{position:absolute;right:9px;top:9px;width:30px;height:30px}
+ .stat svg{width:17px;height:17px}
+ .stat strong{font-size:25px;line-height:34px}
+ .stat small{font-size:13px}
+ .bloc{padding:16px;border-radius:17px}
+ .rang{gap:9px;flex-wrap:wrap}
+ .rang .insigne{font-size:12px;padding:4px 7px}
+ .rang small{font-size:13px}
+ .rang>.pastille{width:34px;height:34px}
+ .rang.demande .insigne{display:none}
+ .titre{margin-bottom:18px}
+ dialog{padding:18px}
+ .icones{grid-template-columns:repeat(3,1fr)}
+ .cal{gap:2px;font-size:13px}
+ .cal button b{font-size:11px}
+}
+@media(max-width:390px){.stat .pastille{display:none}.stat{padding:11px}.stat small{font-size:12px}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="musique" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c3 0 3-2 2-3.5S13 15 16 15h2c6 0 5-13-6-13Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="9" r="1.5"/><circle cx="12" cy="6.5" r="1.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="6.5" cy="14" r="1.5"/></g></symbol>
+<symbol id="livre" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="de" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h0m4 4h0m4 4h0"/></symbol>
+<symbol id="discussion" viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H7l-5 3V7a3 3 0 0 1 3-3ZM20 9q2 0 2 3v9l-5-3h-5q-2 0-2-1"/></symbol>
+<symbol id="main" viewBox="0 0 24 24"><path d="M7 13V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6c0 8-10 9-13 5l-5-7c-1-2 1-3 2.5-2Z"/></symbol>
+<symbol id="lune" viewBox="0 0 24 24"><path d="M11 3a9.3 9.3 0 1 0 10 11A8 8 0 0 1 11 3ZM18 2v6m-3-3h6"/></symbol>
+<symbol id="fleche" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<button id="voile" aria-label="Fermer le menu" tabindex="-1"></button>
+<aside id="navigation">
+<button class="fermer" aria-label="Fermer le menu">×</button>
+<a href="#accueil" class="logo"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></a>
+<nav aria-label="Administration"></nav>
+</aside>
+<main>
+<header class="barre">
+<button id="ouvrir" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+<span class="maquette">Démo publique · Données fictives</span>
+<a class="profil" href="#parametres" aria-label="Profil de la gérante de démonstration"><span class="pastille">G</span><span>Espace gérante</span></a>
+</header>
+<div id="contenu"></div>
+</main>
+<dialog aria-labelledby="titre"><button class="fermer" aria-label="Fermer" autofocus>×</button><div id="detail"></div></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const echapper=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const prix=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0});
+const rubriques={
+ accueil:['Tableau de bord','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
+ planning:['Planning privé','M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2'],
+ reservations:['Réservations','M5 4h14v17H5zM9 3h6v4H9zM8 14l3 3 5-6'],
+ clients:['Clients','M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 4 0 8m1 2q4 2 4 7'],
+ ateliers:['Ateliers','M12 3q9 9 0 17Q3 12 12 3ZM7 10 2 8q0 12 10 12T22 8l-5 2'],
+ massages:['Massages','M12 21 4 13C-3 6 7 0 12 7c5-7 15-1 8 6Z'],
+ garde:['Garde','M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3'],
+ intervenants:['Intervenants','M2 7h20v13H2zM8 7V4h8v3M2 12q10 5 20 0M12 13v3'],
+ evenements:['Événements','M4 20v-9h16v9M2 20h20M4 15q4 4 8 0 4 4 8 0M8 8V5m4 3V3m4 5V5'],
+ devis:['Devis','M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5'],
+ newsletter:['Newsletter','M2 5h20v14H2zM2 5l10 8L22 5'],
+ statistiques:['Statistiques','M4 20v-7h3v7zm7 0V9h3v11zm7 0V4h3v16z'],
+ parametres:['Paramètres','M3 6h5m4 0h9M3 18h10m4 0h4M12 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0']
+};
+const pictos={musique:'Musique',palette:'Peinture',livre:'Lecture',de:'Jeux',discussion:'Échange',main:'Modelage',lune:'Contes'};
+function icone(n){
+ const corps=rubriques[n]?'<path d="'+rubriques[n][1]+'"/>':'<use href="#'+n+'"/>';
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+corps+'</svg>';
+}
+const pastille=(n,c='')=>'<span class="pastille '+c+'">'+icone(n)+'</span>';
+const badge=(s,c='rose')=>'<span class="insigne '+c+'">'+s+'</span>';
+const lien=(id,t)=>'<a class="lien" href="#'+id+'">'+t+' →</a>';
+const bouton=(id,t,c='')=>'<button class="btn '+c+'" data-action="'+id+'">'+t+'</button>';
+const bloc=(titre,html,action='')=>'<section class="bloc"><div class="ligne"><h2>'+titre+'</h2>'+action+'</div>'+html+'</section>';
+const date=j=>new Date(Date.UTC(2027,3,j,12)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Paris'});
+const activites=[
+ ['Éveil musical','musique',14,'10:00',8,1200],['Massage relaxant','massages',14,'11:30',1,6500],
+ ['Peinture végétale','palette',14,'15:00',6,1500],['Petites mains','main',21,'10:00',6,1200],
+ ['Soirée contes','lune',23,'18:00',10,1000],['Massage du dos','massages',16,'14:00',1,3500]
+].map(([nom,ico,jour,heure,capacite,tarif])=>({nom,ico,jour,heure,capacite,tarif}));
+const clients=['Camille M.','Alex D.','Louise R.','Jules P.','Sarah L.','Léa F.','Kim B.','Sacha N.'];
+const demandes=[[0,0,2],[2,1,1],[5,2,1],[0,3,3],[0,4,2],[1,5,1],[2,6,3],[3,2,3],[3,0,3],[4,7,4],[4,5,2]]
+ .map(([activite,client,q],i)=>({activite,client,q,statut:i<3?'En attente':'Confirmée',regle:false}));
+const images={Eveil:'Espace d’éveil',Atelier:'Table de l’atelier','02_Cafe_et_dessin':'Café et dessin'};
+const modeles=[0,2,3].map(i=>({...activites[i],age:i===0?'6 mois à 3 ans':i===2?'3 à 6 ans':'2 à 4 ans',duree:i===0?45:60,
+ photo:i===0?'Eveil':'Atelier',texte:i===0?'Comptines et instruments à découvrir en duo.':i===2?'Créer une fresque en famille.':'Explorer les formes et les textures.'}));
+const historique=[];
+const devis=[{titre:'Anniversaire',client:0,date:'24 avril',etat:'Nouveau'},{titre:'Privatisation',client:3,date:'14 avril',etat:'En cours'}];
+const attente=['En attente','Confirmée','Refusée'];
+const statut=d=>badge(d.statut,d.statut==='Confirmée'?'sauge':d.statut==='En attente'?'miel':'rose');
+const demandesDe=i=>demandes.filter(d=>d.activite===i);
+const somme=(liste,f)=>liste.reduce((n,d)=>n+f(d),0);
+const places=(i,confirme=false)=>somme(demandesDe(i).filter(d=>d.statut==='Confirmée'||(!confirme&&d.statut==='En attente')),d=>d.q);
+const enCours=()=>demandes.filter(d=>d.statut==='En attente');
+const montant=d=>activites[d.activite].tarif*d.q;
+const total=()=>somme(demandes.filter(d=>d.statut==='Confirmée'),montant);
+const ateliers=()=>activites.map((a,i)=>i).filter(i=>!['massages','lune'].includes(activites[i].ico));
+let jour=14,vue='Jour',filtre='Toutes',filtreJour='',avis='';
+const page=()=>Object.hasOwn(rubriques,location.hash.slice(1))?location.hash.slice(1):'accueil';
+function navigation(){
+ const groupes={accueil:'Organisation',ateliers:'Prestations',newsletter:'Gestion'};
+ $('nav').innerHTML=Object.entries(rubriques).map(([id,[nom]])=>
+  (groupes[id]?'<small>'+groupes[id]+'</small>':'')+'<a href="#'+id+'" '+(id===page()?'aria-current="page"':'')+'>'+icone(id)+nom+
+  (id==='reservations'&&enCours().length?'<b>'+enCours().length+'</b>':'')+'</a>').join('');
+}
+function ouvrirMenu(on){
+ document.body.classList.toggle('menu',on);
+ $('#ouvrir').setAttribute('aria-expanded',String(on));
+ $('main').inert=on;
+ if(on)$('nav a[aria-current]').focus();
+ else if($('#ouvrir').offsetWidth)$('#ouvrir').focus({preventScroll:true});
+}
+$('#ouvrir').onclick=()=>ouvrirMenu(true);
+$('#voile').onclick=$('aside button').onclick=()=>ouvrirMenu(false);
+$('aside').onclick=e=>{if(e.target.closest('a')&&document.body.classList.contains('menu'))ouvrirMenu(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu'))ouvrirMenu(false)});
+matchMedia('(max-width:1020px)').addEventListener('change',()=>ouvrirMenu(false));
+function indicateurs(){
+ const liste=ateliers(), taux=Math.round(100*somme(liste,i=>places(i,true))/somme(liste,i=>activites[i].capacite));
+ return '<div class="stats">'+[
+  ['reservations','',enCours().length,'À valider'],['planning','sauge',demandes.filter(d=>d.statut==='Confirmée').length,'Confirmées'],
+  ['statistiques','miel',prix(total()),'CA prévisionnel'],['ateliers','lin',taux+' %','Remplissage ateliers']
+ ].map(([i,c,n,t])=>'<div class="stat">'+pastille(i,c)+'<div><strong>'+n+'</strong><small>'+t+'</small></div></div>').join('')+'</div>';
+}
+function ligneDemande(d){
+ const a=activites[d.activite];
+ return '<button class="rang demande" data-action="demande-'+demandes.indexOf(d)+'">'+pastille(a.ico,a.ico==='massages'?'sauge':'')+
+ '<span><strong>'+clients[d.client]+'</strong><small>'+a.nom+' · '+d.q+' pl.</small><small>'+a.jour+' avril · '+a.heure+' · '+d.statut+'</small></span>'+icone('fleche')+'</button>';
+}
+function occupation(){
+ return ateliers().map(i=>{
+  const a=activites[i],n=places(i);
+  return '<div class="ligne chiffre"><span>'+a.nom+' · '+a.jour+' avr.</span><strong>'+n+' / '+a.capacite+'</strong></div><progress aria-label="'+a.nom+'" value="'+n+'" max="'+a.capacite+'"></progress>';
+ }).join('')+'<p class="muted">Places confirmées et en attente incluses.</p>';
+}
+function agenda(j){
+ const lignes=activites.map((a,i)=>({...a,i})).filter(a=>a.jour===j);
+ if(j===14)lignes.push({nom:'Pause déjeuner',heure:'13:00',bloc:true});
+ return lignes.sort((a,b)=>a.heure.localeCompare(b.heure)).map(a=>{
+  const type=a.bloc?'blocage':a.ico==='massages'?'massage':a.ico==='lune'?'soiree':'';
+  const texte=a.bloc?'Indisponible jusqu’à 14 h':type==='massage'?'Maëva · '+etatMassage(a.i):places(a.i)+' / '+a.capacite+' places occupées';
+  const tag=a.bloc?'div':'button';
+  return '<'+tag+' class="rang" '+(a.bloc?'':'data-action="seance-'+a.i+'"')+'><span class="heure">'+a.heure+'</span><span class="plage '+type+'"><strong>'+a.nom+'</strong><small>'+texte+'</small></span>'+(a.bloc?'':icone('fleche'))+'</'+tag+'>';
+ }).join('')||'<p class="muted">Aucune activité ce jour.</p>';
+}
+function accueil(){
+ return indicateurs()+'<div class="colonnes"><div>'+
+ bloc('Demandes <em>à traiter</em>',enCours().map(ligneDemande).join('')||'<p>Tout est à jour.</p>',lien('reservations','Tout voir'))+
+ bloc('Devis à suivre',listeDevis(),lien('devis','Voir les devis'))+'</div><div>'+
+ bloc('Ma journée',agenda(14),lien('planning','Planning'))+
+ bloc('Places occupées',occupation())+'</div></div>';
+}
+function planning(){
+ const debut=jour-(new Date(Date.UTC(2027,3,jour)).getUTCDay()+6)%7;
+ let html='<div class="outil">'+['Jour','Semaine','Mois'].map(v=>'<button class="btn" data-action="vue-'+v+'" aria-pressed="'+(vue===v)+'">'+v+'</button>').join('')+'</div>';
+ if(vue==='Jour')html+='<div class="outil"><select aria-label="Jour du planning" id="jour">'+Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'" '+(jour===i+1?'selected':'')+'>'+date(i+1)+'</option>').join('')+'</select></div>';
+ else{
+  let grille='<div class="cal">'+['Lu','Ma','Me','Je','Ve','Sa','Di'].map(n=>'<span>'+n+'</span>').join('');
+  const min=vue==='Mois'?1:Math.max(1,debut),max=vue==='Mois'?30:Math.min(30,debut+6);
+  for(let i=min;i<=max;i++){
+   const n=activites.filter(a=>a.jour===i).length;
+   grille+='<button style="grid-column:'+((i+2)%7+1)+'" aria-pressed="'+(jour===i)+'" data-action="jour-'+i+'">'+i+(n?'<b>'+n+'</b>':'')+'</button>';
+  }
+  html+=bloc('Avril 2027',grille+'</div>',vue==='Semaine'?'<div class="outil">'+(debut>1?bouton('jour-'+Math.max(1,debut-7),'← Précédente'):'')+(debut+7<=30?bouton('jour-'+(debut+7),'Suivante →'):'')+'</div>':'');
+ }
+ return html+bloc(date(jour),agenda(jour));
+}
+function reservations(){
+ const liste=demandes.filter(d=>(filtre==='Toutes'||filtre===d.statut)&&(!filtreJour||activites[d.activite].jour===Number(filtreJour)));
+ return '<div class="outil"><select aria-label="Statut" id="filtre">'+['Toutes',...attente].map(t=>'<option '+(filtre===t?'selected':'')+'>'+t+'</option>').join('')+'</select><select aria-label="Date" id="filtreJour"><option value="">Toutes les dates</option>'+
+ [...new Set(activites.map(a=>a.jour))].sort((a,b)=>a-b).map(j=>'<option value="'+j+'" '+(j===Number(filtreJour)?'selected':'')+'>'+date(j)+'</option>').join('')+'</select></div>'+
+ bloc(liste.length+' réservation'+(liste.length>1?'s':''),liste.map(ligneDemande).join('')||'<p>Aucun résultat.</p>')+
+ bloc('Liste d’attente','<p>Sarah L. · Petites mains · 21 avril · 1 place souhaitée</p><small>Aucune place décomptée. Contact manuel par l’équipe.</small>');
+}
+function listeDevis(){
+ return devis.map((d,i)=>'<button class="rang" data-action="devis-'+i+'">'+pastille('devis','lin')+'<span><strong>'+d.titre+'</strong><small>'+clients[d.client]+' · '+d.date+'</small></span>'+badge(d.etat,'miel')+'</button>').join('');
+}
+function bibliotheque(){
+ return '<div class="grille">'+modeles.map((a,i)=>bloc( 'Modèle '+(i+1),
+ '<img class="illustration" src="../images/'+a.photo+'.webp" alt="'+images[a.photo]+'"><div class="aperçu outil">'+icone(a.ico)+'<strong>'+echapper(a.nom)+'</strong></div><p>'+echapper(a.texte)+'</p><p>'+echapper(a.age||'Âge à préciser')+' · '+a.duree+' min<br>'+a.capacite+' places · '+prix(a.tarif)+' par enfant</p><div class="outil">'+bouton('modele-'+i,'Modifier')+bouton('copie-'+i,'Dupliquer')+'</div>')).join('')+'</div>';
+}
+function historiqueHTML(){
+ return bloc('Historique des actions',historique.map(h=>'<div class="rang"><span>Gérante démo · '+h.date+'<br>'+echapper(h.texte)+'</span></div>').join('')||'<p>Les actions de cette session apparaîtront ici.</p>');
+}
+function etatMassage(i){
+ return demandesDe(i).find(d=>d.statut!=='Refusée')?.statut||'Disponible';
+}
+const vues={
+ accueil,planning,reservations,ateliers:bibliotheque,
+ clients:()=>bloc('Familles fictives',clients.map((c,i)=>'<button class="rang" data-action="client-'+i+'">'+pastille('clients')+'<span>'+c+'</span>'+icone('fleche')+'</button>').join('')),
+ massages:()=>bloc('Créneaux de Maëva','<p>30 minutes de marge après chaque massage.</p>'+activites.map((a,i)=>a.ico==='massages'?'<button class="rang" data-action="seance-'+i+'">'+pastille('massages','sauge')+'<span>'+a.nom+'<small>'+date(a.jour)+' · '+a.heure+' · '+prix(a.tarif)+'</small></span>'+badge(etatMassage(i),"sauge")+'</button>':'').join('')),
+ garde:()=>bloc('Garde pendant les soins',badge('Réservations fermées','lin')+'<p>Les conditions d’accueil, les âges et la capacité restent à valider. Aucune plage de garde ouverte.</p>'),
+ intervenants:()=>bloc('Soins partenaires','<p>Manucure · Exemple de prestation extérieure</p><p class="muted">Coordonnées et lien externe à compléter. Les rendez-vous sont gérés par le partenaire.</p>'),
+ evenements:()=>bloc('Formules privées','<div class="rang">Anniversaire · à partir de 150 €</div><div class="rang">Soirée privée · à partir de 220 €</div><p>Une privatisation confirmée bloque les activités incompatibles.</p>'+lien('devis','Suivre les devis')),
+ devis:()=>bloc('Projets des familles',listeDevis()+'<p class="muted">Un devis accepté ne confirme aucune date.</p>'),
+ newsletter:()=>bloc('Préparer une newsletter','<label>Objet<input id="objet" maxlength="90" value="Avril chez Tendre Parenthèse"></label><label>Message fictif<textarea id="lettre" rows="5" maxlength="1200">Découvrez les ateliers du mois et nos soirées en famille.</textarea></label>'+bouton('apercu','Aperçu sans envoi','primaire')),
+ statistiques:()=>indicateurs()+bloc('Nouveaux clients','<p>3 comptes créés en avril · hors fiches manuelles</p>')+bloc('Fréquentation des ateliers',occupation()+ateliers().map(i=>'<div class="rang">'+activites[i].nom+' · '+places(i,true)+' places confirmées</div>').join(''))+bloc('Règlements sur place','<p>Encaissements simulés · '+prix(somme(demandes.filter(d=>d.regle),montant))+'</p><small>Les encaissements sont distincts du chiffre d’affaires prévisionnel.</small>'),
+ parametres:()=>bloc('Accès et paramètres','<p>Gérante de démonstration · droits communs aux gérantes.</p><p>Administration technique séparée. Aucun accès salarié ou intervenant.</p><p>Heure de Paris · Euro · Envois désactivés</p>'+bouton('reset','Réinitialiser la démo'))+historiqueHTML()
+};
+function rendre(){
+ navigation();
+ const id=page(),titre=id==='accueil'?'Tableau de <em>bord</em>':rubriques[id][0];
+ const action=id==='ateliers'?bouton('modele','+ Créer un modèle','primaire'):['accueil','reservations','planning'].includes(id)?bouton('ajout','+ Réservation','primaire'):'';
+ $('#contenu').innerHTML='<div class="titre"><div><span class="sur">Mercredi 14 avril 2027</span><h1 tabindex="-1">'+titre+'</h1></div>'+action+'</div><div role="status" id="avis">'+echapper(avis)+'</div>'+vues[id]();
+ avis='';
+ document.title=rubriques[id][0]+' · Tendre Parenthèse · Démo';
+}
+const fenetre=$('dialog');
+function montrer(titre,html){
+ $('#detail').innerHTML='<small>Simulation · Données fictives uniquement</small><h2 id="titre">'+titre+'</h2>'+html;
+ if(!fenetre.open)fenetre.showModal();
+ fenetre.scrollTop=0;
+}
+$('dialog .fermer').onclick=()=>fenetre.close();
+function enregistrer(texte){
+ historique.unshift({texte,date:new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'})});
+ avis=texte;
+ fenetre.close();
+ rendre();
+ $('#avis').scrollIntoView({block:'nearest'});
+}
+function fiche(i){
+ const d=demandes[i],a=activites[d.activite];
+ montrer(a.nom,'<p>'+clients[d.client]+' · '+date(a.jour)+' à '+a.heure+'<br>'+d.q+' place(s) · '+prix(montant(d))+'</p>'+statut(d)+
+ (d.statut==='En attente'?'<p>Les places sont déjà décomptées.</p><label>Motif du refus, si nécessaire<textarea id="motif" maxlength="220" placeholder="Exemple fictif uniquement"></textarea></label><div class="outil">'+bouton('confirmer-'+i,'Confirmer','primaire')+bouton('refuser-'+i,'Refuser')+'</div>':
+ d.statut==='Refusée'?'<p>'+echapper(d.motif)+'</p>':d.regle?'<p>Réglé sur place · '+d.regle+'</p>':'<p>Règlement sur place</p><select id="mode" aria-label="Mode de règlement"><option>Carte</option><option>Espèces</option></select><div class="outil">'+bouton('regler-'+i,'Simuler le règlement')+'</div>'));
+}
+function ajout(){
+ montrer('Réservation manuelle','<label>Famille fictive<select id="client">'+clients.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('')+'</select></label><label>Créneau<select id="seance">'+activites.map((a,i)=>'<option value="'+i+'">'+a.jour+' avr. · '+a.nom+' · '+(a.capacite-places(i))+' libre(s)</option>').join('')+'</select></label><label>Places<input id="nombre" type="number" min="1" step="1" required value="1"></label><p id="erreur" role="alert"></p>'+bouton('creer','Créer une demande fictive','primaire'));
+}
+function modele(i){
+ const m=modeles[i]||{nom:'',age:'',ico:'musique',duree:45,capacite:6,tarif:1200};
+ montrer('Modèle d’atelier','<form id="edition"><label>Intitulé<input id="nom" required maxlength="55" value="'+echapper(m.nom)+'"></label><div class="icones" role="group" aria-label="Icône">'+Object.entries(pictos).map(([k,v])=>'<button type="button" class="btn" aria-pressed="'+(k===m.ico)+'" data-icone="'+k+'">'+icone(k)+v+'</button>').join('')+'</div><div class="aperçu outil" id="visuel"></div><div class="champs">'+
+ [['age','Âge indicatif',m.age],['duree','Durée en minutes',m.duree],['capacite','Capacité',m.capacite],['tarif','Prix par enfant (€)',m.tarif/100]].map(([id,t,v])=>'<label>'+t+'<input '+(id==='age'?'':'required')+' id="'+id+'" value="'+echapper(v)+'" '+(id==='age'?'maxlength="40"':'type="number" min="1" step="'+(id==='tarif'?'0.01':'1')+'"')+'></label>').join('')+'</div><label>Visuel<select id="photo">'+Object.entries(images).map(([k,v])=>'<option value="'+k+'" '+(k===m.photo?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Description<textarea id="description" rows="2" maxlength="500">'+echapper(m.texte||'')+'</textarea></label><button class="btn primaire">Enregistrer le modèle</button></form>');
+ const choix=()=>$('.icones [aria-pressed=true]').dataset.icone;
+ const apercu=()=>$('#visuel').innerHTML=icone(choix())+echapper($('#nom').value||'Votre atelier');
+ $('.icones').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  for(const item of $('.icones').children)item.setAttribute('aria-pressed',String(item===b));
+  apercu();
+ };
+ $('#nom').oninput=apercu;
+ apercu();
+ $('#edition').onsubmit=e=>{
+  e.preventDefault();
+  const a={photo:$('#photo').value,texte:$('#description').value.trim(),nom:$('#nom').value.trim(),ico:choix(),age:$('#age').value.trim(),duree:+$('#duree').value,capacite:+$('#capacite').value,tarif:Math.round(100*$('#tarif').value)};
+  if(!a.nom){$('#nom').value='';$('#nom').reportValidity();return}
+  modeles[i??modeles.length]=a;
+  enregistrer('Modèle enregistré · '+a.nom+' · aucune séance publiée');
+ };
+}
+document.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(id==='jour')jour=+e.target.value;
+ else if(id==='filtre')filtre=e.target.value;
+ else if(id==='filtreJour')filtreJour=e.target.value;
+ else return;
+ rendre();
+ $('#'+id).focus({preventScroll:true});
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');
+ if(!b)return;
+ const [action,arg]=b.dataset.action.split('-'),i=arg===undefined?undefined:Number(arg);
+ switch(action){
+ case 'vue':vue=arg;rendre();break;
+ case 'jour':jour=i;rendre();break;
+ case 'demande':fiche(i);break;
+ case 'seance':{
+  const a=activites[i];
+  montrer(a.nom,'<p>'+date(a.jour)+' · '+a.heure+'<br>'+places(i)+' / '+a.capacite+' places occupées</p>'+demandesDe(i).map(ligneDemande).join(''));
+  break;
+ }
+ case 'client':montrer(clients[i],demandes.filter(d=>d.client===i).map(ligneDemande).join(''));break;
+ case 'confirmer':
+ case 'refuser':{
+  const d=demandes[i];
+  if(d.statut!=='En attente')break;
+  if(action==='refuser'){
+   const motif=$('#motif');
+   motif.required=true;
+   motif.value=motif.value.trim();
+   if(!motif.reportValidity())break;
+   d.motif=motif.value;
+  }
+  d.statut=action==='confirmer'?'Confirmée':'Refusée';
+  enregistrer('Demande '+d.statut.toLowerCase()+' · '+clients[d.client]+' · '+activites[d.activite].nom);
+  break;
+ }
+ case 'regler':demandes[i].regle=$('#mode').value;enregistrer('Règlement simulé · '+clients[demandes[i].client]);break;
+ case 'ajout':ajout();break;
+ case 'creer':{
+  const activite=+$('#seance').value,client=+$('#client').value,q=+$('#nombre').value;
+  if(!$('#nombre').reportValidity())break;
+  if(places(activite)+q>activites[activite].capacite){$('#erreur').textContent='Capacité insuffisante. Choisissez un autre créneau.';break}
+  demandes.push({client,activite,q,statut:'En attente',regle:false});
+  filtre='Toutes';filtreJour='';
+  enregistrer('Demande créée · '+clients[client]);break;
+ }
+ case 'modele':modele(i);break;
+ case 'copie':modeles.push({...modeles[i],nom:modeles[i].nom+' (copie)'});enregistrer('Modèle dupliqué sans réservation');break;
+ case 'devis':{
+  const d=devis[i];
+  montrer(d.titre,'<p>'+clients[d.client]+' · '+d.date+'</p>'+(i?'<p class="insigne miel">Conflit avec les activités du 14 avril</p>':'')+'<p>Le suivi du devis ne bloque pas le planning.</p><label>Statut du devis<select id="etat">'+['Nouveau','En cours','Devis envoyé','Accepté','Refusé'].map(t=>'<option '+(t===d.etat?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+bouton('etat-'+i,'Appliquer à la démo','primaire'));
+  break;
+ }
+ case 'etat':devis[i].etat=$('#etat').value;enregistrer('Devis · '+devis[i].titre+' · '+devis[i].etat);break;
+ case 'apercu':montrer(echapper($('#objet').value),'<p style="white-space:pre-wrap">'+echapper($('#lettre').value)+'</p><small>Aucun destinataire ni envoi.</small>');break;
+ case 'reset':location.reload();break;
+ }
+});
+window.onhashchange=()=>{fenetre.close();rendre();$('h1').focus({preventScroll:true});scrollTo(0,0)};
+rendre();
+</script>
+</body>
+</html>

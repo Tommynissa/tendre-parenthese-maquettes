@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Tendre Parenthèse · Accueil · Proposition 4 — Version de test</title>
+<style>
+:root{--ink:#443a36;--rose:#9a656a;--deep:#805256;--pink:#d9a3a8;--ivory:#fbf7ef;--cream:#fffdf8;--linen:#e8ded5;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ivory);font:17px/1.6 "Avenir Next",Avenir,system-ui,sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #604142;outline-offset:4px}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(90%,1280px);margin:auto}
+header{--fond-logo:#eaded4;--filet:#c89690;position:relative;z-index:2;background:var(--fond-logo)}
+.lisere{position:absolute;width:100%;height:39px;top:calc(100% - 8px);left:0;pointer-events:none;overflow:visible;stroke:var(--filet);stroke-width:1}
+.lisere svg{stroke:var(--filet);stroke-width:1}
+.lisere path{fill:var(--fond-logo)}
+.bar,nav,.actions,.pill,.label,.links,.filters{display:flex;align-items:center}
+.bar{position:relative;gap:clamp(22px,2.2vw,36px);height:110px;padding-bottom:6px;font-size:16px;font-weight:500}
+.brand{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:0;padding:12px}
+.brand img{width:105px;height:auto;display:block;border-radius:16%}
+nav{flex:1;gap:inherit}
+nav a:nth-child(5){margin-left:auto}
+nav a[aria-current]{color:var(--deep);font-weight:600}
+nav a,.pill,.brand{text-decoration:none}
+nav a{padding:12px 0;position:relative}
+nav a:hover,.links a:hover{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:8px}
+.pill{justify-content:center;gap:10px;padding:12px 23px;border-radius:50px;min-height:50px;font-size:16px;font-weight:600;background:var(--rose);color:white;border:1px solid transparent}
+.pill:hover{background:var(--deep)}
+.light{background:var(--cream);color:var(--ink);border-color:#bc8888}
+.light:hover{background:#f3dfd9}
+nav .account{display:flex;align-items:center;gap:7px;min-height:46px;text-align:left}
+nav .account:hover{color:var(--deep);text-decoration:underline}
+.menu{display:none}
+.hero{display:grid;grid-template-columns:42% 54%;justify-content:space-between;align-items:center;padding:clamp(48px,5.3vw,80px) 0 clamp(64px,6.2vw,98px)}
+.label{gap:11px;font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.15em;color:var(--deep);margin:0 0 22px}
+.label:before{content:"";width:10px;height:10px;border-radius:100%;background:var(--pink);box-shadow:0 0 0 5px #f5e5df;margin:0 4px}
+h1,h2{margin:0;font:400 1em/1.04 var(--serif);letter-spacing:-.05em}
+h1{font-size:clamp(45px,5.22vw,74px)}
+h2{font-size:clamp(40px,3.9vw,56px)}
+em{color:var(--rose)}
+h1 span{position:relative}
+.rays{position:absolute;right:-.62em;top:-.14em;width:.58em;height:.58em;color:var(--pink);stroke-width:3}
+.copy p:not(.label){max-width:40ch;margin:24px 0 30px;text-wrap:pretty;font-size:clamp(16px,1.3vw,19px)}
+.actions{gap:14px;flex-wrap:wrap}
+.mosaique{position:relative;display:grid;grid-template-columns:58fr 42fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1.22;margin:0;min-width:0}
+.vue{position:relative;overflow:hidden;border-radius:24px;min-width:0;min-height:0;cursor:zoom-in}
+.vue:first-child{grid-row:span 2;border-top-left-radius:112px}
+.vue:nth-child(3){border-bottom-right-radius:90px}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.vue:first-child img{object-position:84% 50%}
+.vue:nth-child(2) img{object-position:61% 50%}
+.vue:is(:hover,:focus-visible) img{transform:scale(1.04)}
+.vue svg{position:absolute;right:15px;top:15px;background:var(--cream);border-radius:50%;width:36px;height:36px;padding:9px}
+.mosaique figcaption{position:absolute;right:0;bottom:-32px;font-size:13px;color:#695950}
+section[id],footer{scroll-margin-top:24px}
+#univers{background:#f2e8e1;padding:64px 0 52px}
+#univers h2{text-align:center;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:10px;background:white;border-radius:22px;text-align:left;transition:transform .25s}
+.card img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:14px}
+.presentation{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;padding:18px 10px 12px}
+.presentation strong{font:400 clamp(23px,2.1vw,31px)/1.15 var(--serif);letter-spacing:-.04em}
+.presentation span{font-size:15px;grid-column:1/-1;color:#655b56}
+.presentation svg{width:36px;height:36px;background:#fae4e6;border-radius:50%;padding:9px;color:var(--deep);transform:rotate(-35deg)}
+.card:is(:hover,:focus-visible){transform:translateY(-5px)}
+#univers small{display:block;text-align:center;margin-top:24px}
+dialog.zoom{max-width:min(94%,950px);padding:16px}
+.zoom h2{font-size:26px;margin:8px 8px 18px}
+.zoom img{max-height:65vh;object-fit:contain}
+
+dialog img{width:100%;border-radius:18px;display:block}
+dialog figure{margin:0 0 16px}
+dialog figcaption{font-size:13px;margin-top:6px}
+
+small{font-size:14px}
+#apercu{background:var(--cream);padding:64px 0}
+#apercu .pill{justify-self:center}
+.split{display:grid;grid-template-columns:40% 55%;justify-content:space-between;align-items:center}
+.filters{gap:8px;flex-wrap:wrap}
+.filters button{font-size:15px;border-radius:32px;border:1px solid #aa7778;background:var(--cream);padding:10px 18px;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--deep);color:white}
+
+#apercu-fete{padding:88px 0}
+#apercu-fete img{width:100%;border-radius:24px 90px 24px 24px;display:block}
+#apercu-fete p{max-width:44ch}
+footer{background:var(--linen);padding:56px 0;font-size:16px;overflow-wrap:anywhere}
+footer h2{font-size:38px}
+.links{gap:12px 28px;flex-wrap:wrap;border-top:1px solid #cbbab1;margin:32px 0 18px;padding-top:22px}
+dialog{color:inherit;background:var(--cream);max-width:min(92%,540px);border:0;border-radius:30px;padding:36px}
+dialog::backdrop{background:#392b2766}
+dialog h2{font-size:clamp(26px,7vw,38px);margin-bottom:22px;min-height:44px;padding-right:54px;overflow-wrap:anywhere}
+.fermeture{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:1}
+.fermeture button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f6e9e3;color:var(--deep);box-shadow:0 1px 5px #443a361a}
+.fermeture button:hover{background:var(--deep);color:white}
+@media(max-width:480px){dialog{padding:18px}}
+@media(min-width:1191px){
+nav a:nth-child(2):before,nav a:nth-child(3):before,nav a:nth-child(4):before,nav a:nth-child(6):before{content:"";position:absolute;width:4px;height:4px;left:clamp(-20px,-1.1vw - 2px,-13px);top:calc(50% - 2px);background:var(--filet);border-radius:50%}
+}
+@media(max-width:1190px){
+.menu{display:flex;gap:8px;align-items:center;min-height:44px}
+.bar{height:92px;justify-content:space-between}
+.menu{order:-1}
+.brand{padding:10px}
+.brand img{width:86px}
+nav a:nth-child(5){margin:0}
+nav{display:none;position:absolute;inset:calc(100% + 32px) 0 auto;background:var(--cream);border-radius:20px;padding:12px 24px;box-shadow:0 12px 30px #48332c21}
+nav.open{display:grid;gap:0;max-height:calc(100dvh - 138px);overflow-y:auto}
+nav .account{border-top:1px solid var(--linen);color:var(--deep)}
+.actions .pill{font-size:15px;gap:7px;padding-inline:16px}
+.mosaique{aspect-ratio:1.05;gap:10px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:930px){
+.hero{grid-template-columns:1fr;max-width:670px;padding-top:68px;gap:36px}
+.copy{display:contents}
+.copy .label{order:1;margin:0 0 -18px}
+h1{order:2;text-align:center;font-size:clamp(40px,9.6vw,66px)}
+.mosaique{order:3;aspect-ratio:1.45}
+.copy p:not(.label){order:4;margin:9px auto -16px;text-align:center;text-wrap:balance}
+.actions{order:5}
+.split{grid-template-columns:1fr;gap:28px;text-align:center}
+.label,.actions,.filters,.links{justify-content:center}
+#apercu-fete .pill{margin:auto}
+#apercu-fete p{margin:20px auto}
+footer{text-align:center}
+}
+@media(max-width:600px){
+.bar{height:73px;font-size:14px;padding-bottom:4px}
+.brand{padding:8px}.brand img{width:67px}
+.lisere{height:26px;top:calc(100% - 5px)}
+nav{inset:calc(100% + 22px) 0 auto}
+.menu{gap:5px}
+.hero{gap:28px;padding:51px 0 42px}
+.label{font-size:11px;letter-spacing:.12em}
+.copy .label{margin-bottom:-12px}
+.copy p:not(.label){margin:10px auto -8px}
+.mosaique{gap:7px;aspect-ratio:1.22}
+.mosaique figcaption{font-size:12px;bottom:-25px}
+.vue{border-radius:13px}
+.vue:first-child{border-top-left-radius:58px}
+.vue:nth-child(3){border-bottom-right-radius:42px}
+.vue svg{right:8px;top:8px;width:28px;height:28px;padding:6px}
+.actions{gap:9px}
+.actions .pill{padding:10px 14px;font-size:14px;min-height:46px}
+#univers,#apercu,#apercu-fete{padding:44px 0}
+#univers h2{margin-bottom:24px}
+.grid{grid-template-columns:1fr;gap:12px}
+.card{display:grid;grid-template-columns:32% 1fr;align-items:center;padding:8px}
+.card img{aspect-ratio:1}
+.presentation{gap:3px;padding:6px 5px 6px 13px}
+.presentation svg{width:28px;height:28px;padding:6px}
+.presentation span{font-size:14px}
+.filters button{padding:8px 13px}
+}
+@media(max-width:374px){.actions svg{display:none}.actions .pill{padding-inline:12px}.presentation strong{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.vue img,.card{transition:none}.vue:is(:hover,:focus-visible) img,.card:is(:hover,:focus-visible){transform:none}}
+
+a.card{text-decoration:none}
+.retour{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font-size:15px;min-height:44px;margin-top:38px}
+.retour:hover{text-decoration:underline}
+.retour svg{transform:rotate(180deg);width:18px}
+.pause{display:grid;grid-template-columns:40% 54%;gap:6%;align-items:center;padding:30px 0 68px}
+.pause h1{font-size:clamp(52px,5.3vw,76px)}
+.pause p:not(.label){margin:20px 0 28px;max-width:41ch;text-wrap:pretty}
+.pause .pill{width:fit-content}
+.pause figure{margin:0}
+.pause .vue{display:block;width:100%;aspect-ratio:1.36;border-radius:100px 24px 24px 24px}
+.pause .vue img{object-position:center}
+.pause figcaption{margin-top:10px;font-size:13px;color:#695950}
+.recit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:6%;row-gap:28px;border-top:1px solid var(--linen);padding-top:32px}
+.pause .recit p:not(.label){margin:0;max-width:60ch;line-height:1.75}
+.recit .pill{grid-column:1/-1;justify-self:center}
+.pause.presentation-univers{row-gap:36px}
+.presentation-univers .intro{margin-bottom:0}
+.infos{grid-column:1/-1;background:#f4e7e1;border:1px solid #dec3bc;border-radius:24px;padding:clamp(22px,3vw,40px);text-align:left}
+.infos h2{font-size:clamp(30px,3vw,42px)}
+.infos dl{display:grid;grid-template-columns:1fr 1.6fr 1.2fr 2.3fr;gap:24px;margin:24px 0 0}
+.infos dt{font-weight:600;color:var(--deep);margin-bottom:5px}
+.infos dd{margin:0;font-size:16px}
+@media(max-width:1100px){.infos dl{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.infos dl{grid-template-columns:1fr;gap:16px}.infos dt{margin:0}}
+@media(max-width:930px){
+ .pause{grid-template-columns:1fr;gap:28px;text-align:center;max-width:620px;padding:18px 0 42px}
+ .pause p:not(.label){margin:18px auto 22px}
+ .pause .pill{margin:auto}
+ .pause.presentation-univers{row-gap:24px}
+ .presentation-univers .intro,.recit{text-align:left}
+ .pause .intro p:not(.label){max-width:none;margin-bottom:0}
+ .presentation-univers h1{text-align:center}
+ .recit{grid-template-columns:1fr;row-gap:20px;border:none;padding:0}
+ .pause .recit p:not(.label){max-width:none}
+ .retour{margin-top:32px}
+ .pause .vue{aspect-ratio:1.55;border-top-left-radius:64px}
+ .pause h1{font-size:clamp(43px,10vw,62px)}
+}
+/* Espace client de démonstration */
+nav .account[aria-current]{color:var(--deep);font-weight:600}
+#compte{padding-bottom:64px;max-width:1140px}
+#compte [hidden]{display:none}
+#compte h1{font-size:clamp(44px,5vw,66px)}
+#compte h2{font-size:clamp(32px,3.4vw,42px);margin-bottom:18px}
+#coord-client{overflow-wrap:anywhere}
+#compte h3{font:400 26px/1.2 var(--serif);margin:26px 0 12px}
+#compte small{display:block;color:#705856;font-size:14px}
+.entree-client{display:grid;grid-template-columns:46% 48%;justify-content:space-between;align-items:center;margin-top:32px}
+.entree-client figure{margin:26px 0 0}
+.entree-client img{width:100%;display:block;aspect-ratio:1.9;object-fit:cover;border-radius:70px 20px 20px}
+.entree-client figcaption{font-size:13px;margin-top:6px}
+.panneau-client{background:var(--cream);border:1px solid var(--linen);padding:clamp(22px,3vw,42px);border-radius:26px;box-shadow:0 10px 35px #54302008}
+#compte .pill{width:fit-content;max-width:100%}
+#acces-client .pill{width:100%;margin:16px 0}
+#compte .discret{display:inline-flex;align-items:center;min-height:44px;color:var(--deep);text-decoration:underline;font-size:16px}
+#compte .exemple,#compte select{display:block;width:100%;background:white;border:1px solid #d2bcb4;border-radius:12px;padding:11px 14px;color:var(--ink);font:inherit;font-weight:400;overflow-wrap:anywhere;margin:4px 0 0}
+#compte label,.champ-client{display:block;font-size:16px;font-weight:600;margin:14px 0 0}
+#compte .choix-client{display:flex;flex-wrap:wrap;gap:6px;background:#eee5dc;border-radius:24px;padding:5px;margin-bottom:22px}
+.choix-client button{flex:1 0 auto;border-radius:22px;min-height:44px;padding:7px 13px;font-size:16px}
+.choix-client button[aria-pressed=true]{background:var(--cream);color:var(--deep);font-weight:600;box-shadow:0 2px 6px #65412312}
+.bonjour{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0}
+.bonjour small{margin-top:8px}
+.espace-client{display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;align-items:start}
+#compte .rubriques{display:grid;border-radius:20px;padding:8px}
+.rubriques button{text-align:left;padding:12px 16px}
+#compte details{background:white;border:1px solid var(--linen);border-radius:16px;margin:12px 0;overflow-wrap:anywhere}
+#compte summary{cursor:pointer;padding:18px;font-weight:600}
+#compte summary:focus-visible{outline-offset:-3px;border-radius:14px}
+#compte summary small{margin:4px 0 0 20px;font-weight:400}
+#compte details p{margin:0 18px;padding:14px 0;border-top:1px solid var(--linen);font-size:16px}
+#compte .statut{float:right;margin-left:8px;font-weight:500;border-radius:16px;padding:4px 12px;font-size:14px;background:#f6e6df;color:#754949}
+#compte .valide{background:#e5ecde;color:#425b39}
+#compte .note-client{font-size:15px;margin:20px 0}
+#compte .note-client a{color:var(--deep)}
+#famille select{margin-bottom:16px}
+#famille output{display:block;margin-top:12px;color:var(--deep)}
+@media(max-width:930px){
+ #compte{max-width:640px}
+ .entree-client,.espace-client{grid-template-columns:minmax(0,1fr);gap:20px}
+ .entree-client{margin-top:16px;text-align:center}
+ .entree-client figure{display:none}
+ #acces-client{text-align:left}
+ .bonjour{justify-content:center;text-align:center;margin:18px 0}
+ #compte .rubriques{grid-template-columns:1fr 1fr;margin:0}
+ .rubriques button{text-align:center;padding:8px 4px;font-size:15px}
+}
+@media(max-width:550px){
+ .panneau-client{padding:20px 15px}
+ #compte .statut{float:none;display:inline-block;margin:0 0 8px}
+ #compte summary strong{display:block}
+ #compte summary small{margin-left:0}
+ .choix-client button{font-size:14px;padding:6px}
+ #compte summary{padding:14px}
+}
+/* Contact */
+.contact-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:7%;align-items:start;padding:34px 0 70px}
+.contact-page h1{font-size:clamp(48px,5vw,72px)}
+.contact-page h2{font-size:clamp(34px,3.2vw,46px)}
+.contact-page .intro>p:not(.label){max-width:45ch;text-wrap:pretty;margin:20px 0 26px}
+.contact-page figure{margin:0}
+.contact-page .vue{width:100%;display:block;aspect-ratio:2.45;border-radius:60px 18px 18px 18px}
+.contact-page .vue img{object-position:center 54%}
+.contact-page figcaption{font-size:13px;color:#695950;margin-top:6px}
+.coordonnees{margin:24px 0 0;display:grid;gap:18px;overflow-wrap:anywhere}
+.coordonnees div{position:relative;padding-left:60px}
+.coordonnees svg{position:absolute;left:0;top:3px;background:#f6e5e1;color:var(--deep);width:44px;height:44px;padding:10px;border-radius:50%}
+.coordonnees dt{font-weight:600;color:var(--deep)}
+.coordonnees dd{margin:0}
+.coordonnees small{display:block;color:#695950}
+.message-contact{padding:clamp(24px,3vw,44px);background:var(--cream);border-radius:28px;border:1px solid var(--linen);box-shadow:0 12px 40px #54302009}
+.message-contact p{margin:14px 0;color:var(--deep);font-size:15px}
+.message-contact label{display:block;font-size:16px;font-weight:600;margin-top:18px}
+.message-contact label span{font-weight:400;font-size:14px}
+.message-contact :is(input,select,textarea){display:block;margin-top:6px;padding:12px 14px;background:white;border:1px solid #bba69d;color:var(--ink);width:100%;min-width:0;border-radius:13px;font:400 16px/1.45 system-ui,sans-serif}
+.message-contact textarea{resize:vertical;min-height:110px}
+.message-contact .pill{width:100%;margin-top:22px}
+.message-contact output:not(:empty){display:block;background:#e7ebe0;padding:14px;border-radius:14px;margin-top:16px}
+#info-contact{display:block;margin:16px auto 0;text-decoration:underline;font-size:14px;color:var(--deep)}
+@media(max-width:930px){
+ .contact-page{grid-template-columns:minmax(0,1fr);gap:28px;max-width:620px;margin:auto;padding:20px 0 46px}
+ .contact-page h1,.contact-page h2,.contact-page .intro>p{text-align:center}
+ .contact-page .intro>p:not(.label){margin:16px auto 22px}
+ .contact-page .vue{aspect-ratio:2}
+ .coordonnees{font-size:16px}
+ .coordonnees div{padding-left:50px}
+ .coordonnees svg{width:38px;height:38px;padding:8px}
+}
+@media(max-width:480px){
+ .contact-page h1{font-size:42px}
+ .message-contact{padding:22px 16px}
+ .coordonnees dd a{font-size:clamp(14px,4vw,16px)}
+}
+/* Événements */
+.fete [hidden]{display:none}
+#evenements .pause{padding-bottom:40px}
+#evenements .intro a{display:inline-flex;align-items:center;gap:8px;color:var(--deep);min-height:44px;font-weight:600}
+.fete{border-top:1px solid var(--linen);padding:38px 0 68px}
+.fete h2,.fete>p{text-align:center}
+.fete>p{font-size:15px;color:var(--deep);margin:12px 0 26px}
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.formules button{display:grid;grid-template-columns:auto 1fr;gap:4px 15px;background:white;border:1px solid var(--linen);border-radius:20px;padding:22px;text-align:left;align-items:center}
+.formules svg{grid-row:span 2;background:#f8e7e5;color:var(--deep);padding:11px;border-radius:50%;width:50px;height:50px}
+.formules strong{font:400 clamp(25px,2.3vw,33px)/1.15 var(--serif);letter-spacing:-.04em}
+.formules span{font-size:15px;color:var(--deep)}
+.formules button:hover,.fete button[aria-pressed=true]{border-color:var(--rose);background:#f6e6e2}
+.fete button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--rose)}
+.formules button[aria-pressed=true] svg{color:white;background:var(--rose)}
+.preparation{display:grid;grid-template-columns:1.4fr 1fr;align-items:start;gap:5%;margin-top:30px}
+.fete h3{margin:0 0 12px;font:400 30px/1.2 var(--serif);letter-spacing:-.035em}
+.preparation aside{padding:clamp(20px,3vw,36px);background:#eee5dc;border-radius:24px}
+.preparation aside p{margin:12px 0;overflow-wrap:anywhere}
+.preparation .pill{width:100%;margin-top:20px}
+.fete label,.fete h4{display:block;color:var(--ink);font-weight:600;margin:16px 0 6px}
+.fete select,.fete textarea{display:block;margin:6px 0 0;padding:12px;width:100%;background:white;border:1px solid #bfa9a0;color:var(--ink);border-radius:12px;font:inherit;font-weight:400;font-size:16px;min-height:48px}
+.fete textarea{resize:vertical}
+.preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.preferences .large{grid-column:1/-1}
+#options-fete{display:flex;flex-wrap:wrap;gap:10px}
+#options-fete button{border:1px solid #c7a6a3;border-radius:16px;background:white;padding:10px 14px;min-height:46px;font-size:16px}
+#options-fete button[aria-pressed=true]{background:#f6e6e2;border-color:var(--rose)}
+#options-fete button:before{content:"+";margin-right:8px}
+#options-fete button[aria-pressed=true]:before{content:"✓"}
+#total-fete{font-weight:600;color:var(--deep);border-top:1px solid #d3bcb2;padding-top:14px}
+#resultat-fete:not(:empty){display:block;margin-top:16px}
+@media(max-width:1000px){
+ .formules button{padding:14px;gap:4px 10px}
+ .formules svg{width:38px;height:38px;padding:8px}
+}
+@media(max-width:820px){
+ .formules,.preparation{grid-template-columns:1fr;gap:12px}
+ .preparation{gap:24px}
+ .formules svg{width:46px;height:46px}
+ .formules button{padding:12px 16px}
+ .fete{max-width:620px;margin:auto;padding-top:28px}
+ .fete h2{font-size:36px}
+}
+@media(max-width:520px){.preferences{grid-template-columns:1fr}}
+/* Bien-être */
+#bien-etre .intro .pill{margin-top:24px}
+.partenaire{grid-column:1/-1;display:grid;grid-template-columns:43% 1fr;gap:6%;align-items:center;border-top:1px solid var(--linen);padding-top:38px}
+.partenaire .vue{border-radius:24px 24px 80px 24px;aspect-ratio:1.55}
+.partenaire h2{font-size:clamp(34px,3.6vw,50px)}
+.partenaire small{color:var(--deep);font-size:15px}
+#massages{max-width:1060px;padding-bottom:65px}
+#massages .entete-planning{margin:32px auto}
+.choix-soin{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.choix-soin section{background:var(--cream);border:1px solid var(--linen);border-radius:26px;padding:clamp(18px,2.4vw,32px)}
+.choix-soin section+section{background:#f5e9e3}
+.choix-soin h2{font-size:clamp(30px,3vw,38px);margin-bottom:22px}
+.choix-soin button[aria-pressed]{background:white;border:1px solid #dfcfc6;border-radius:15px;min-height:46px;padding:10px 14px}
+.choix-soin button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.choix-soin button[aria-pressed=false]:hover{border-color:var(--rose)}
+#soins{display:grid;gap:12px}
+#soins button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;text-align:left}
+#soins strong{font-weight:600}
+#soins span{font-size:15px}
+#horaires{display:flex;flex-wrap:wrap;gap:10px}
+#horaires h3{width:100%;font-size:16px;font-weight:600;margin:10px 0 0}
+#horaires h3:first-child{margin-top:0}
+#bilan-soin{margin:24px 0 0;border-top:1px solid #dec3bc;padding-top:18px;font-size:16px}
+#massages .pill{margin-top:16px;width:100%}
+#massages .pill:disabled{background:#e8ded5;color:#635650;cursor:default}
+#simulation-soin:not(:empty){display:block;margin-top:16px;font-weight:500}
+@media(max-width:930px){
+ .partenaire{grid-template-columns:1fr;gap:24px;padding-top:26px}
+ .partenaire figure{order:2}
+ .partenaire div{text-align:left}
+ .partenaire h2{text-align:center}
+}
+@media(max-width:760px){
+ .choix-soin{grid-template-columns:1fr;gap:16px}
+ #massages{max-width:560px}
+}
+/* Planning de démonstration */
+#planning{padding:56px 0 72px}
+.entete-planning{text-align:center;margin-bottom:38px}
+.entete-planning h1{font-size:clamp(44px,5vw,66px)}
+.entete-planning p{margin:16px 0 0;color:var(--deep);font-size:15px}
+.commandes,.periode,.vues,.seance,.jour-liste{display:flex;align-items:center}
+.commandes{justify-content:space-between;gap:18px;flex-wrap:wrap}
+.periode{gap:10px}
+.periode h2{font-size:34px;min-width:190px;text-align:center}
+.periode button,.vues button{min-height:44px;min-width:44px;border-radius:32px}
+.periode button{display:grid;place-items:center;border:1px solid #dac7bc;background:var(--cream)}
+.periode button:first-child svg{transform:rotate(180deg)}
+.periode button:disabled{opacity:.32;cursor:default}
+.periode button:enabled:hover,.filters button[aria-pressed=false]:hover{background:#f5e4df}
+.vues{background:#efe4db;padding:4px;border-radius:32px;gap:3px}
+.vues button{padding:6px 17px;display:flex;align-items:center;gap:8px;font-size:15px}
+.vues button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #50362215;color:var(--deep);font-weight:600}
+.vues svg{width:18px}
+#planning .filters{justify-content:center}
+#planning .filters button{border-color:#dcc8bf}
+#planning .filters button[aria-pressed=true]{border-color:var(--deep)}
+#programme{margin-top:24px}
+.calendrier{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:20px;overflow:hidden;background:#e8dcd2;gap:1px;border:1px solid #e8dcd2}
+.semaine{background:#f2e6de;text-align:center;color:var(--deep);padding:12px 0;font-size:14px;font-weight:600}
+.case{min-height:108px;padding:8px;background:#fffdf9}
+.case.vide{background:#f8f2eb}
+.numero{font-size:15px;display:block;padding:0 4px 5px;font-weight:600}
+.seance{width:100%;background:#f7e5e2;border-radius:12px;text-align:left;align-items:flex-start;flex-direction:column;padding:9px 10px;gap:4px;line-height:1.35;font-size:14px}
+.seance+.seance{margin-top:6px}
+.seance.soiree{background:#f7ead3}
+.seance.intervention{background:#e7ebe0}
+.seance:hover,.ligne:hover{box-shadow:inset 0 0 0 1px var(--rose)}
+.seance:focus-visible{outline-offset:1px}
+.seance strong{font-size:15px;font-weight:600}
+.picto-activite{width:1.18em;height:1.18em;vertical-align:-.2em;margin-right:.32em;color:var(--deep);stroke-width:1.8}
+.etat{display:inline-flex;align-items:baseline;gap:6px;font-weight:500;font-size:13px}
+.etat:before{content:"";width:7px;height:7px;border-radius:50%;background:#52704e;flex:none}
+.etat.rare:before{background:#96621d}
+.etat.complet:before{background:#97464f}
+.etat.externe:before{background:#71688d}
+.jour-liste{gap:18px;margin:32px 0 14px;font:400 26px/1.2 var(--serif)}
+.jour-liste:after{content:"";height:1px;background:var(--linen);flex:1}
+.ligne{width:100%;display:flex;gap:18px;align-items:center;background:white;border-radius:20px;padding:12px;text-align:left;margin-bottom:12px}
+.ligne img{width:112px;aspect-ratio:1.3;object-fit:cover;border-radius:12px}
+.ligne .texte{display:grid;gap:4px;flex:1}
+.ligne strong{font-size:18px}
+.ligne small{color:var(--deep)}
+.ligne>svg{margin-right:12px;color:var(--deep)}
+.aide{text-align:center;font-size:14px;margin:24px auto 0;color:#655b56}
+#planning .retour{margin-top:18px}
+dialog.activite{padding:26px;max-height:90dvh}
+.activite h2{font-size:34px;margin-bottom:16px}
+.activite img{height:clamp(100px,20vh,180px);object-fit:cover}
+.activite p{margin:12px 0;font-size:16px}
+.activite .etat{font-size:16px}
+.activite dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px}
+.activite dt{font-weight:600}
+.activite dd{margin:0}
+.avertissement{background:#f6e9e3;border-radius:12px;padding:12px;color:var(--deep)}
+.activite .pill{margin:14px 0 0}
+.participants{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px}
+.participants button{min-width:44px;min-height:44px;font:inherit;color:inherit;background:white;border:1px solid var(--deep);border-radius:12px}
+.simulation .pill{width:100%;white-space:normal;background:var(--deep)}
+.simulation .bilan:not(:empty){display:block;margin-top:12px}
+@media(max-width:1190px){
+ .commandes .filters{order:3;width:100%}
+ .case{padding:5px}
+ .seance{padding:7px}
+}
+@media(max-width:959px){
+ .commandes{justify-content:center;gap:12px}
+ #planning{padding:34px 0;max-width:620px}
+ .periode{order:2;width:100%;justify-content:space-between}
+ .vues button{min-height:40px}
+ .entete-planning{margin-bottom:16px}
+ #jours:not([hidden]){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--cream);border:1px solid var(--linen);border-radius:22px;padding:8px 4px;margin-top:12px;text-align:center}
+ #jours>span{color:var(--deep);font-size:13px;font-weight:600;padding:5px 0 8px}
+ #jours button{height:46px;display:grid;place-items:center;position:relative;font-size:16px}
+ #jours button:focus-visible{outline-offset:-3px;border-radius:16px}
+ #jours button>span{display:grid;place-content:center;padding-bottom:7px;width:min(100%,42px);aspect-ratio:1;border-radius:50%}
+ #jours button[aria-pressed=true]>span{background:#f7e5e2;box-shadow:inset 0 0 0 2px var(--pink);color:var(--deep);font-weight:600}
+ #jours button small{position:absolute;bottom:8px;display:flex;gap:3px}
+ .point{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teinte)}
+ .type1{--teinte:#c78089}.type2{--teinte:#c79545}.type3{--teinte:#809678}
+ #planning .filters button{display:flex;align-items:center;justify-content:center;gap:6px}
+ #planning .filters button[aria-pressed=true] .point{box-shadow:0 0 0 1px white}
+ #programme{margin-top:16px}
+ #programme .jour-liste:first-child{margin-top:0}
+ .entete-planning{margin-bottom:22px}
+ .entete-planning h1{font-size:clamp(37px,8.5vw,56px)}
+ .entete-planning p{max-width:38ch;margin:12px auto 0;font-size:14px}
+ .periode h2{font-size:29px;min-width:154px}
+ .periode{gap:6px}
+ .jour-liste{font-size:23px;margin:24px 0 12px}
+ .ligne{gap:12px;padding:10px}
+ .ligne strong{font-size:16px}
+ .ligne img{width:23%;aspect-ratio:.85}
+ .ligne>svg{width:16px;margin:0}
+ .ligne small{font-size:13px}
+}
+@media(max-width:600px){
+ #planning .filters{display:grid;grid-template-columns:1fr 1fr}
+ #planning .filters button{padding:8px 5px;font-size:14px}
+ .activite dl{gap:6px 12px}
+ dialog.activite{padding:18px}
+}
+@media(max-width:360px){.ligne>svg{display:none}.ligne{gap:8px}.ligne img{width:20%}}
+</style>
+</head>
+<body id="accueil">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="musique" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c3 0 3-2 2-3.5S13 15 16 15h2c6 0 5-13-6-13Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="9" r="1.5"/><circle cx="12" cy="6.5" r="1.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="6.5" cy="14" r="1.5"/></g></symbol>
+<symbol id="livre" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="de" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h0m4 4h0m4 4h0"/></symbol>
+<symbol id="discussion" viewBox="0 0 24 24"><path d="M5 4h9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H7l-5 3V7a3 3 0 0 1 3-3ZM20 9q2 0 2 3v9l-5-3h-5q-2 0-2-1"/></symbol>
+<symbol id="main" viewBox="0 0 24 24"><path d="M7 13V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6c0 8-10 9-13 5l-5-7c-1-2 1-3 2.5-2Z"/></symbol>
+<symbol id="lune" viewBox="0 0 24 24"><path d="M11 3a9.3 9.3 0 1 0 10 11A8 8 0 0 1 11 3ZM18 2v6m-3-3h6"/></symbol>
+<symbol id="fleche" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+<svg class="lisere" aria-hidden="true">
+<line x1="0" y1="0" x2="100%" y2="0"/>
+<svg x="50%" width="1" height="100%" viewBox="0 0 1 39" preserveAspectRatio="xMinYMin meet" overflow="visible">
+<rect x="-160" y="-2" width="320" height="3" fill="var(--fond-logo)" stroke="none"/>
+<path d="M-160 0C-88 0-75 37 0 37S88 0 160 0" />
+</svg>
+</svg>
+<div class="wrap bar">
+<a class="brand" href="#accueil" aria-label="Tendre Parenthèse, accueil"><img src="images/logo.jpg" width="549" height="574" alt="Tendre Parenthèse"></a>
+<nav id="navigation" aria-label="Navigation principale">
+<a href="#accueil" aria-current="page">Accueil</a>
+<a href="#univers">Nos univers</a>
+<a href="#planning">Planning</a>
+<a href="#bien-etre">Bien-être</a>
+<a href="#evenements">Événements</a>
+<a href="#contact">Contact</a>
+<button class="account" aria-controls="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Mon compte</span></button>
+</nav>
+<button class="menu" aria-controls="navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+</div>
+</header>
+<main>
+<div id="vitrine">
+<section class="wrap hero" aria-labelledby="promesse">
+<div class="copy">
+<p class="label">Maquette · Nice Crémat</p>
+<h1 id="promesse"><span>La pause que<svg class="rays" viewBox="0 0 60 60" aria-hidden="true"><path d="m45 15-17 17m29 9-17 5M21 5l-5 18"/></svg></span><br>tous les parents<br><em>méritent.</em></h1>
+<p>Un café pendant que les enfants jouent, un atelier en famille ou un massage pour soi.</p>
+<div class="actions">
+<a class="pill" href="#planning"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></svg>Voir le planning</a>
+<a class="pill light" href="#bien-etre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19C6 14 7 8 12 3c5 5 6 11 0 16ZM8 10 2 8c0 8 4 12 10 12S22 16 22 8l-6 2"/></svg>Bien-être</a>
+</div>
+</div>
+<figure class="mosaique" aria-label="Découvrir le lieu en images">
+<button class="vue" aria-label="Agrandir la photo · Les banquettes roses du café"><img src="images/02_Cafe_et_dessin.webp" alt="Les banquettes roses du café"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button class="vue" aria-label="Agrandir la photo · Les enfants dans l’espace de jeux"><img src="images/Eveil.webp" alt="Les enfants dans l’espace de jeux"></button>
+<button class="vue" aria-label="Agrandir la photo · La salle de massage"><img src="images/08_Massage.webp" alt="La salle de massage"></button>
+<figcaption>Projections d’ambiance</figcaption>
+</figure>
+</section>
+<section id="univers" aria-labelledby="titre-univers">
+<div class="wrap">
+<h2 id="titre-univers">Nos <em>univers</em></h2>
+<div class="grid">
+<a class="card" href="#cafe">
+<img src="images/03_Bar.webp" alt="Le comptoir du café">
+<span class="presentation"><strong>Le café</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Brunch et pâtisseries</span></span>
+</a>
+<a class="card" href="#jeux">
+<img src="images/Eveil.webp" alt="Tapis et jeux d’éveil">
+<span class="presentation"><strong>Les jeux</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>De 0 à 8 ans</span></span>
+</a>
+<a class="card" href="#ateliers">
+<img src="images/Atelier.webp" alt="La grande table des ateliers">
+<span class="presentation"><strong>Les ateliers</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Créer en famille</span></span>
+</a>
+<a class="card" href="#bien-etre">
+<img src="images/08_Massage.webp" alt="La salle de massage">
+<span class="presentation"><strong>Bien-être</strong><svg aria-hidden="true"><use href="#fleche"/></svg><span>Massages et soins</span></span>
+</a>
+</div>
+<small>Projections d’ambiance du futur lieu</small>
+</div>
+</section>
+<section id="apercu">
+<div class="wrap split">
+<div><p class="label">Ateliers &amp; rencontres</p><h2>Le <em>planning</em></h2></div>
+<a class="pill" href="#planning">Explorer le planning <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+</section>
+<section class="wrap split" id="apercu-fete">
+<div>
+<p class="label">Événements</p>
+<h2>Vos moments <em>à partager</em></h2>
+<p>Un anniversaire, une soirée ou une privatisation du café&nbsp;? Parlez-nous de votre projet.</p>
+<a class="pill light" style="width:fit-content" href="#evenements">Découvrir les événements <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+<div><img src="images/Anniversaire.webp" alt="Des enfants réunis autour du gâteau d’anniversaire"><small>Projection d’ambiance</small></div>
+</section>
+</div>
+<div id="cafe" hidden>
+<div class="wrap">
+<a class="retour" href="#univers"><svg aria-hidden="true"><use href="#fleche"/></svg>Nos univers</a>
+<section class="pause presentation-univers" aria-labelledby="titre-cafe">
+<div class="intro">
+<p class="label">Nice Crémat</p>
+<h1 id="titre-cafe" tabindex="-1">Le café<br><em>poussette</em></h1>
+<p>Le Café Poussette est un véritable lieu de vie où les parents peuvent prendre le temps de se retrouver, de travailler ou simplement de savourer une pause dans une atmosphère chaleureuse et cocooning. Entièrement accessible aux poussettes, il a été imaginé pour offrir confort et sérénité à toute la famille.</p>
+</div>
+<figure>
+<button class="vue" aria-label="Agrandir la vue du comptoir"><img src="images/03_Bar.webp" alt="Le comptoir du café et la vitrine de pâtisseries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance du café</figcaption>
+</figure>
+<div class="recit">
+<p>Notre carte met à l’honneur des produits simples et gourmands : cafés de spécialité, thés et infusions, boissons fraîches, smoothies, pâtisseries maison, cookies, salades et petites collations préparées avec soin. Soucieux de la qualité de nos produits et de notre impact environnemental, nous privilégions les produits frais, locaux et de saison, en favorisant les circuits courts et en travaillant autant que possible avec des producteurs de notre région.</p>
+<p>À quelques pas des tables, un espace de jeux sécurisé permet aux enfants de s’amuser, de s’éveiller et d’explorer librement tout en restant sous le regard de leurs parents. Pensé pour favoriser les échanges et les rencontres, le Café Poussette est un lieu où petits et grands partagent de précieux moments, dans un cadre lumineux, apaisant et convivial.</p>
+<a class="pill light" href="#univers">Découvrir les autres univers <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+</section>
+</div>
+</div>
+<div id="jeux" class="wrap" hidden>
+<a class="retour" href="#univers"><svg aria-hidden="true"><use href="#fleche"/></svg>Nos univers</a>
+<section class="pause presentation-univers" aria-labelledby="titre-jeux">
+<div class="intro">
+<p class="label">Pour les enfants</p>
+<h1 id="titre-jeux" tabindex="-1">L’espace <em>de jeux</em></h1>
+<p>Parce que les enfants ont eux aussi besoin de leur parenthèse, nous avons imaginé un espace de jeux chaleureux, ludique et apaisant, spécialement conçu pour les enfants de 0 à 8 ans. Un petit univers à leur hauteur, où chacun peut grandir, découvrir et s’amuser à son rythme, dans une atmosphère douce et bienveillante.</p>
+</div>
+<figure>
+<button class="vue" aria-label="Agrandir la vue de l’espace de jeux"><img src="images/Eveil.webp" alt="Des enfants jouent sur le tapis de l’espace d’éveil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance de l’espace de jeux</figcaption>
+</figure>
+<div class="recit">
+<p>Pensé pour stimuler la curiosité, l’imagination et l’autonomie, cet espace invite les tout-petits à explorer leurs sens et à développer leur motricité, tandis que les plus grands peuvent laisser libre cours à leur créativité, inventer de belles histoires et partager de précieux moments avec d’autres enfants. Une attention particulière est portée au choix des jeux, à la douceur des matières et à l’harmonie des couleurs, afin de favoriser un environnement propice à l’éveil et à l’épanouissement.</p>
+<p>À proximité immédiate de l’espace café, les enfants peuvent jouer librement sous le regard de leurs parents, qui profitent ainsi d’un moment de détente tout en restant proches d’eux. Un lieu de découvertes, de rencontres et de complicité, où le plaisir de jouer se conjugue avec le bonheur d’être ensemble.</p>
+<aside class="infos" aria-labelledby="pratique">
+<h2 id="pratique">Informations <em>pratiques</em></h2>
+<dl>
+<div><dt>Âge</dt><dd>De 0 à 8 ans.</dd></div>
+<div><dt>Tarif</dt><dd>3 € par enfant et par heure.</dd></div>
+<div><dt>Accès</dt><dd>Sans réservation.</dd></div>
+<div><dt>Surveillance</dt><dd>Sous la responsabilité des parents, sous réserve de validation des conditions d’accueil.</dd></div>
+</dl>
+</aside>
+<a class="pill light" href="#univers">Découvrir les autres univers <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+</section>
+</div>
+<div id="ateliers" class="wrap" hidden>
+<a class="retour" href="#univers"><svg aria-hidden="true"><use href="#fleche"/></svg>Nos univers</a>
+<section class="pause presentation-univers" aria-labelledby="titre-ateliers">
+<div class="intro">
+<p class="label">En famille</p>
+<h1 id="titre-ateliers" tabindex="-1">Les <em>ateliers</em></h1>
+<p>Un peu d’argile au creux de la main, une chanson que l’on fredonne à deux, une histoire dont on invente la fin… Chez Tendre Parenthèse, les ateliers sont une invitation à prendre le temps de faire ensemble, de se surprendre et de partager de jolis moments de complicité.</p>
+</div>
+<figure>
+<button class="vue" aria-label="Agrandir la vue de l’atelier"><img src="images/Atelier.webp" alt="Des enfants s’initient au modelage autour d’une grande table en bois"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance de l’atelier</figcaption>
+</figure>
+<div class="recit">
+<p>Autour de la grande table, chacun explore à son rythme. Certains enfants plongent les mains dans la matière, d’autres préfèrent observer un instant avant de se lancer. Et parfois, c’est votre enfant qui vous montre comment faire, tout fier de sa découverte.</p>
+<p>Les ateliers sont aussi l’occasion de rencontrer d’autres familles et d’échanger entre parents. Pour choisir le rendez-vous qui vous ressemble, retrouvez dans le planning le déroulement de chaque atelier, l’âge conseillé, la durée et le tarif.</p>
+<a class="pill" href="#planning">Voir le planning <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+</section>
+</div>
+<div id="evenements" class="wrap" hidden>
+<a class="retour" href="#apercu-fete"><svg aria-hidden="true"><use href="#fleche"/></svg>Accueil</a>
+<section class="pause presentation-univers" aria-labelledby="titre-evenements">
+<div class="intro">
+<p class="label">Les événements</p>
+<h1 id="titre-evenements" tabindex="-1">Vos moments<br><em>à partager</em></h1>
+<p>Les premières bougies, les retrouvailles entre amis, une grande tablée où se mêlent petits et grands… Il y a des jours que l’on aime fêter ensemble. Imaginons une fête à votre image, au cœur du café ou en privatisant le lieu.</p>
+<a id="soirees-publiques" href="#planning">Voir les soirées du planning <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+<figure>
+<button class="vue" aria-label="Agrandir la scène d’anniversaire"><img src="images/Anniversaire.webp" alt="Des enfants fêtent un anniversaire autour d’un gâteau, sous une guirlande et des ballons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance d’un anniversaire au café</figcaption>
+</figure>
+</section>
+<section class="fete" aria-labelledby="titre-fete">
+<h2 id="titre-fete">Préparer <em>votre fête</em></h2>
+<p>Formules, tarifs et dates fictifs · Aucune demande envoyée</p>
+<div class="formules" role="group" aria-label="Choisir un événement">
+<button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11Q3 9 5 9H19Q21 9 21 11V20ZM2 20H22M3 14Q6 18 9 14Q12 18 15 14Q18 18 21 14M8 9V6M12 9V6M16 9V6M8 3V2M12 3V2M16 3V2"/></svg><strong>Anniversaire</strong><span></span></button>
+<button aria-pressed="false"><svg aria-hidden="true"><use href="#lune"/></svg><strong>Soirée privée</strong><span></span></button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 3ZM18 2V9M14.5 5.5H21.5"/></svg><strong>Sur mesure</strong><span>Devis personnalisé</span></button>
+</div>
+<div class="preparation">
+<div id="formule-fete">
+<h3 id="nom-fete"></h3>
+<p id="description-fete"></p>
+<h4 id="titre-options">Vos options</h4>
+<div id="options-fete" role="group" aria-labelledby="titre-options"></div>
+<label>Créneau souhaité<select id="date-fete"></select></label>
+</div>
+<div id="devis-fete" hidden>
+<h3>Votre projet</h3>
+<small>Pour cet essai, utilisez uniquement des exemples fictifs, sans noms ni coordonnées.</small>
+<div class="preferences">
+<label>Événement<select><option>Privatisation du café</option><option>Anniversaire</option><option>Soirée privée</option><option>Autre fête</option></select></label>
+<label>Date souhaitée<textarea id="date-devis" rows="1" maxlength="60" placeholder="Ex. 17 avril 2027"></textarea></label>
+<label>Adultes<select id="adultes"></select></label>
+<label>Enfants<select id="enfants"></select></label>
+<label class="large" id="ages-fete" hidden>Âges des enfants<textarea rows="1" maxlength="100" placeholder="Par exemple, 4 et 6 ans"></textarea></label>
+<label class="large">Thème et décoration<textarea rows="1" maxlength="150" placeholder="Une fête aux couleurs du printemps"></textarea></label>
+<label class="large">Prestations souhaitées<textarea rows="2" maxlength="250" placeholder="Un goûter et un atelier créatif"></textarea></label>
+<label class="large">Message<textarea rows="3" maxlength="400" placeholder="Un détail à partager sur votre projet ?"></textarea></label>
+</div>
+</div>
+<aside aria-label="Récapitulatif">
+<h3>Votre <em>événement</em></h3>
+<div aria-live="polite"><p id="resume-fete"></p><p id="total-fete"></p></div>
+<small>La date reste à confirmer par l’équipe.<span id="note-devis" hidden> Même accepté, un devis ne réserve pas le lieu.</span></small>
+<button class="pill" id="demande-fete"></button>
+<output id="resultat-fete"></output>
+</aside>
+</div>
+</section>
+</div>
+<div id="bien-etre" class="wrap" hidden>
+<a class="retour" href="#univers"><svg aria-hidden="true"><use href="#fleche"/></svg>Nos univers</a>
+<section class="pause presentation-univers" aria-labelledby="titre-bien-etre">
+<div class="intro">
+<p class="label">Du temps pour soi</p>
+<h1 id="titre-bien-etre" tabindex="-1">L’espace <em>bien-être</em></h1>
+<p>Entre les petits rituels du matin et les histoires du soir, il reste parfois bien peu de temps pour soi. Chez Tendre Parenthèse, Maëva vous accueille pour un massage, dans une pièce à l’écart de l’animation du café.</p>
+<a class="pill" href="#massages">Les massages de Maëva <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+</div>
+<figure>
+<button class="vue" aria-label="Agrandir la salle de massage"><img src="images/08_Massage.webp" alt="La table de massage dans une pièce aux tons de lin et de rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance de la salle de massage</figcaption>
+</figure>
+<section class="partenaire" aria-labelledby="titre-partenaires">
+<figure>
+<button class="vue" aria-label="Agrandir l’espace manucure"><img src="images/10_Manucure.webp" alt="Une professionnelle réalise une manucure à une table près de la fenêtre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance · Exemple de soin des mains</figcaption>
+</figure>
+<div>
+<p class="label">Les soins partenaires</p>
+<h2 id="titre-partenaires">Une pause <em>beauté</em></h2>
+<p>Une envie de prendre soin de vos mains ou de choisir une nouvelle couleur de vernis ? Découvrez les soins proposés par les professionnels qui viennent à votre rencontre chez Tendre Parenthèse.</p>
+<p>Pour choisir un soin ou convenir d’un rendez-vous, vous échangerez directement avec la personne qui le réalise.</p>
+<small>Les coordonnées et les liens de réservation des partenaires seront ajoutés dès qu’ils seront confirmés.</small>
+</div>
+</section>
+</section>
+</div>
+<div id="massages" class="wrap" hidden>
+<a class="retour" href="#bien-etre"><svg aria-hidden="true"><use href="#fleche"/></svg>Bien-être</a>
+<div class="entete-planning">
+<h1 tabindex="-1">Les massages <em>de Maëva</em></h1>
+<p>Massages, tarifs et créneaux fictifs · Aucune réservation réelle</p>
+</div>
+<div class="choix-soin">
+<section aria-labelledby="titre-soin">
+<h2 id="titre-soin">Choisir <em>un massage</em></h2>
+<div id="soins" role="group" aria-labelledby="titre-soin"></div>
+</section>
+<section aria-labelledby="titre-horaire">
+<h2 id="titre-horaire">Choisir <em>un créneau</em></h2>
+<div id="horaires"></div>
+<p id="bilan-soin" aria-live="polite"></p>
+<button class="pill" id="demande-soin" disabled>Simuler une demande</button>
+<output id="simulation-soin"></output>
+</section>
+</div>
+</div>
+<div id="planning" class="wrap" hidden>
+<div class="entete-planning">
+<h1 tabindex="-1">Ateliers <em>&amp; planning</em></h1>
+<p>Programme fictif pour la maquette · Aucune réservation réelle</p>
+</div>
+<div class="commandes">
+<div class="periode">
+<button aria-label="Mois précédent"><svg aria-hidden="true"><use href="#fleche"/></svg></button>
+<h2 id="mois" aria-live="polite"></h2>
+<button aria-label="Mois suivant"><svg aria-hidden="true"><use href="#fleche"/></svg></button>
+</div>
+<div class="filters" role="group" aria-label="Catégorie du planning">
+<button aria-pressed="true">Tout</button>
+<button aria-pressed="false"><span class="point type1" aria-hidden="true"></span>Ateliers</button>
+<button aria-pressed="false"><span class="point type2" aria-hidden="true"></span>Soirées</button>
+<button aria-pressed="false"><span class="point type3" aria-hidden="true"></span>Interventions</button>
+</div>
+<div class="vues" role="group" aria-label="Présentation du planning">
+<button aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1"/></svg>Mois</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/></svg>Liste</button>
+</div>
+</div>
+<div id="jours" role="group" aria-labelledby="mois" hidden></div>
+<div id="programme" aria-labelledby="mois"></div>
+<p class="aide">Sélectionnez une activité pour découvrir sa fiche. Horaires de Paris · Visuels de projection.</p>
+<a class="retour" href="#univers"><svg aria-hidden="true"><use href="#fleche"/></svg>Nos univers</a>
+</div>
+<div id="compte" class="wrap" hidden>
+<a class="retour" href="#accueil"><svg aria-hidden="true"><use href="#fleche"/></svg>Accueil</a>
+<div id="entree" class="entree-client">
+<div>
+<p class="label">Votre espace famille</p>
+<h1 tabindex="-1">Mon <em>compte</em></h1>
+<p>Retrouvez vos prochains ateliers, suivez vos demandes et préparez vos visites en famille.</p>
+<figure><img src="images/02_Cafe_et_dessin.webp" alt="Les tables du café et le coin dessin"><figcaption>Projection d’ambiance du café</figcaption></figure>
+</div>
+<div id="acces-client" class="panneau-client">
+<div class="choix-client" role="group" aria-label="Accès au compte">
+<button data-acces="connexion" aria-pressed="true">Connexion</button>
+<button data-acces="inscription" aria-pressed="false">Créer un compte</button>
+</div>
+<small>Compte fictif · Aucune saisie personnelle ni connexion réelle.</small>
+<div id="identite-demo" hidden>
+<div class="champ-client">Prénom et nom<span class="exemple">Camille Martin</span></div>
+<div class="champ-client">Téléphone<span class="exemple">06 •• •• •• 12</span></div>
+</div>
+<div class="champ-client">Adresse e-mail<span class="exemple">camille@example.org</span></div>
+<div id="secret-demo" class="champ-client">Mot de passe<span class="exemple" aria-label="Mot de passe fictif">••••••••••</span></div>
+<button class="discret" data-acces="oubli">Mot de passe oublié ?</button>
+<p id="aide-acces" role="status" hidden></p>
+<button class="pill" id="continuer-client">Explorer le compte démo <svg aria-hidden="true"><use href="#fleche"/></svg></button>
+</div>
+</div>
+<div id="tableau-client" hidden>
+<div class="bonjour">
+<div><h1 tabindex="-1">Bonjour <em>Camille</em></h1><small>Mon compte · Toutes les données sont fictives</small></div>
+<button class="discret" id="quitter-client">Se déconnecter</button>
+</div>
+<div class="espace-client">
+<div class="choix-client rubriques" role="group" aria-label="Mon espace">
+<button aria-pressed="true" aria-controls="reservations">Mes réservations</button>
+<button aria-pressed="false" aria-controls="attente">Listes d’attente</button>
+<button aria-pressed="false" aria-controls="devis-client">Mes devis</button>
+<button aria-pressed="false" aria-controls="famille">Ma famille</button>
+</div>
+<div class="panneau-client">
+<section id="reservations">
+<h2>Mes <em>réservations</em></h2>
+<h3>À venir</h3>
+<details><summary><span class="statut valide">Confirmée</span><strong>Éveil musical</strong><small>Samedi 3 avril 2027 · 10 h</small></summary><p>45 min · 1 place · 12 € à régler sur place.<br>Votre place est confirmée pour l’atelier.</p></details>
+<details><summary><span class="statut">En attente</span><strong>Massage relaxant</strong><small>Jeudi 8 avril 2027 · 14 h</small></summary><p>60 min · 65 €<br>Maëva doit encore valider votre demande.</p></details>
+<p class="note-client">Pour modifier ou annuler une réservation, <a href="#contact">contactez le café</a>.</p>
+<a class="pill light" href="#planning">Voir le planning <svg aria-hidden="true"><use href="#fleche"/></svg></a>
+<h3>Historique</h3>
+<details><summary><span class="statut">Annulée</span><strong>Histoires en douceur</strong><small>Samedi 10 avril 2027 · 10 h</small></summary><p>Cette réservation a été annulée par l’équipe.</p></details>
+</section>
+<section id="attente" hidden>
+<h2>Mes listes <em>d’attente</em></h2>
+<details><summary><span class="statut">En liste d’attente</span><strong>Petites mains</strong><small>Mercredi 21 avril 2027 · 10 h</small></summary><p>1 place souhaitée · 45 min · 12 €<br>Si une place se libère, l’équipe vous contactera. Aucune place n’est encore réservée.</p></details>
+<a class="discret" href="#planning">Découvrir les autres ateliers</a>
+</section>
+<section id="devis-client" hidden>
+<h2>Mes <em>devis</em></h2>
+<details><summary><span class="statut">En cours</span><strong>Anniversaire</strong><small>Samedi 24 avril 2027 · 15 h souhaitées</small></summary><p>Goûter et décoration à thème. L’équipe prépare votre devis. La date reste à confirmer.</p></details>
+<a class="discret" href="#evenements">Préparer un autre événement</a>
+</section>
+<section id="famille" hidden>
+<h2>Ma <em>famille</em></h2>
+<small>Les modifications utilisent des exemples et disparaissent à la déconnexion.</small>
+<h3>Mes coordonnées</h3>
+<p id="coord-client"></p>
+<button class="discret" id="modifier-client" aria-expanded="false" aria-controls="edition-client">Modifier mes coordonnées</button>
+<div id="edition-client" hidden>
+<label>Adresse e-mail<select><option>camille@example.org</option><option>camille.martin@example.org</option></select></label>
+<label>Téléphone<select><option>06 •• •• •• 12</option><option>07 •• •• •• 34</option></select></label>
+<button class="pill light" id="sauver-client">Appliquer à la démo</button>
+</div>
+<h3>Mes enfants</h3>
+<div id="enfants-client"></div>
+<button class="discret" id="ajout-client">Ajouter un enfant fictif</button>
+<output></output>
+</section>
+</div>
+</div>
+</div>
+</div>
+<div id="contact" class="wrap" hidden>
+<a class="retour" href="#accueil"><svg aria-hidden="true"><use href="#fleche"/></svg>Accueil</a>
+<div class="contact-page">
+<div class="intro">
+<p class="label">Nice Crémat</p>
+<h1 tabindex="-1">Restons <em>en contact</em></h1>
+<p>Une question avant votre première visite, une idée d’atelier ou une fête en famille à imaginer ensemble ? Écrivez-nous, nous serons ravies de vous lire.</p>
+<figure>
+<button class="vue" aria-label="Agrandir la vue du café"><img src="images/03_Bar.webp" alt="Le comptoir et les fauteuils du café Tendre Parenthèse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<figcaption>Projection d’ambiance du café</figcaption>
+</figure>
+<dl class="coordonnees">
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>Par e-mail</dt>
+<dd><a href="mailto:contact@tendreparenthese.fr">contact@tendreparenthese.fr</a></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Notre futur café</dt>
+<dd>Avenue de Crémat, 06200 Nice<small>Le numéro de rue sera précisé avant l’ouverture.</small></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Jours d’ouverture envisagés</dt>
+<dd>Du mardi au samedi<small>Les horaires restent à confirmer.</small></dd></div>
+</dl>
+</div>
+<form class="message-contact" id="message-contact" autocomplete="off" aria-labelledby="titre-message">
+<h2 id="titre-message">Un petit <em>mot ?</em></h2>
+<p>Essai avec des données fictives uniquement. Aucun message ne sera envoyé ni enregistré.</p>
+<label>Prénom <span>(facultatif)</span><input type="text" maxlength="80" placeholder="Camille"></label>
+<label>Adresse e-mail<input required type="email" maxlength="254" placeholder="camille@example.org" autocapitalize="none" spellcheck="false"></label>
+<label>Votre sujet<select required>
+<option value="">Choisir un sujet</option><option>Café et espace de jeux</option><option>Ateliers et planning</option><option>Bien-être</option><option>Événements et privatisation</option><option>Autre question</option>
+</select></label>
+<label>Votre message<textarea required rows="4" maxlength="2000" placeholder="Comment pouvons-nous vous aider ?"></textarea></label>
+<button type="submit" class="pill">Simuler l’envoi <svg aria-hidden="true"><use href="#fleche"/></svg></button>
+<output role="status"></output>
+<button type="button" id="info-contact">Politique de confidentialité</button>
+</form>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<div class="split">
+<div><h2>Tendre Parenthèse</h2>Avenue de Crémat, 06200 Nice</div>
+<div><strong><a href="#contact">Contact</a></strong><br><a href="mailto:contact@tendreparenthese.fr">contact@tendreparenthese.fr</a></div>
+</div>
+<div class="links">
+<a id="haut-page" href="#accueil">Haut de page ↑</a>
+<button data-fiche="lettre">Newsletter</button>
+<button data-fiche="mentions">Mentions légales</button>
+<button data-fiche="confidentialite">Politique de confidentialité</button>
+</div>
+<small>Version de test · Visuels de projection · Aucune réservation ni inscription active</small>
+</div>
+</footer>
+<dialog aria-labelledby="titre">
+<div class="fermeture">
+<button type="button" aria-label="Fermer" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+</div>
+<h2 id="titre"></h2>
+<div id="contenu"></div>
+</dialog>
+<script>
+const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
+function ouvrirMenu(actif){
+ nav.classList.toggle('open',actif);
+ menu.setAttribute('aria-expanded',String(actif));
+}
+menu.onclick=()=>{
+ ouvrirMenu(!nav.classList.contains('open'));
+ if(nav.classList.contains('open'))nav.querySelector('a').focus();
+};
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){ouvrirMenu(false);menu.focus()}
+});
+document.addEventListener('click',event=>{
+ if(!menu.contains(event.target))ouvrirMenu(false);
+});
+const pages=[...document.querySelectorAll('main > div')];
+const titreAccueil=document.title;
+function afficherUnivers(){
+ const ancre=location.hash.slice(1);
+ const precedente=pages.find(p=>!p.hidden);
+ const detail=['cafe','jeux','ateliers','planning','bien-etre','massages','evenements','contact','compte'].includes(ancre);
+ const page=document.getElementById(detail?ancre:'vitrine');
+ const changement=page!==precedente;
+ for(const p of pages)p.hidden=p!==page;
+ const accueil=page.id==='vitrine';
+ document.querySelector('#haut-page').hash=accueil?'accueil':page.id;
+ document.title=accueil?titreAccueil:page.querySelector('h1').innerText.replace(/\s+/g,' ')+' · Tendre Parenthèse — Maquette';
+ nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ const rubrique=ancre==='massages'?'bien-etre':['cafe','jeux','ateliers'].includes(ancre)?'univers':ancre||'accueil';
+ const actif=ancre==='compte'?document.querySelector('.account'):[...nav.querySelectorAll('a')].find(a=>a.hash==='#'+rubrique);
+ if(actif)actif.setAttribute('aria-current',detail?'true':'page');
+ if(detail){
+  page.querySelector('h1:not([hidden] h1)')?.focus({preventScroll:true});
+  scrollTo(0,0);
+ }else if(changement){
+  const cible=document.getElementById(ancre||'accueil');
+  if(cible){cible.tabIndex=-1;cible.focus({preventScroll:true});cible.scrollIntoView()}
+ }
+}
+window.addEventListener('hashchange',afficherUnivers);
+afficherUnivers();
+// Espace de démonstration entièrement local, sans saisie d’identifiants.
+const compte=document.querySelector('#compte');
+const entree=compte.querySelector('#entree'), tableau=compte.querySelector('#tableau-client');
+const continuer=compte.querySelector('#continuer-client'), aideAcces=compte.querySelector('#aide-acces');
+const rubriqueClient=compte.querySelector('.rubriques');
+document.querySelector('.account').onclick=()=>{
+ if(location.hash==='#compte')afficherUnivers();
+ else location.hash='compte';
+};
+function montrerAcces(mode){
+ const etapes={
+  connexion:['Explorer le compte démo','',ouvrirEspace],
+  inscription:['Simuler la création du compte','Une adresse vérifiée sera nécessaire pour réserver.',()=>montrerAcces('verification')],
+  verification:['Simuler la vérification','Un lien de vérification serait envoyé à cette adresse. Aucun e-mail ne part dans la démo.',ouvrirEspace],
+  oubli:['Simuler l’envoi du lien','Vous recevrez un lien pour choisir un nouveau mot de passe.',()=>montrerAcces('lien')],
+  lien:['Retour à la connexion','Envoi simulé. Aucun e-mail envoyé ni mot de passe modifié.',()=>montrerAcces('connexion')]
+ };
+ const [libelle,texte,action]=etapes[mode];
+ for(const b of entree.querySelectorAll('.choix-client button'))b.setAttribute('aria-pressed',String(b.dataset.acces===(['inscription','verification'].includes(mode)?'inscription':'connexion')));
+ entree.querySelector('#identite-demo').hidden=mode!=='inscription';
+ entree.querySelector('#secret-demo').hidden=!['connexion','inscription'].includes(mode);
+ entree.querySelector('[data-acces="oubli"]').hidden=mode!=='connexion';
+ aideAcces.textContent=texte;
+ aideAcces.hidden=!texte;
+ continuer.firstChild.textContent=libelle+' ';
+ continuer.onclick=action;
+}
+for(const b of entree.querySelectorAll('[data-acces]'))b.onclick=()=>montrerAcces(b.dataset.acces);
+for(const b of rubriqueClient.children)b.onclick=()=>{
+ for(const choix of rubriqueClient.children){
+  choix.setAttribute('aria-pressed',String(choix===b));
+  document.getElementById(choix.getAttribute('aria-controls')).hidden=choix!==b;
+ }
+};
+function ouvrirEspace(){
+ entree.hidden=true;
+ tableau.hidden=false;
+ rubriqueClient.firstElementChild.click();
+ afficherUnivers();
+}
+const editionClient=compte.querySelector('#edition-client'), modifierClient=compte.querySelector('#modifier-client');
+const profils=compte.querySelector('#enfants-client'), ajoutClient=compte.querySelector('#ajout-client');
+const retourClient=compte.querySelector('#famille output');
+function afficherEdition(ouvert){
+ editionClient.hidden=!ouvert;
+ modifierClient.setAttribute('aria-expanded',String(ouvert));
+}
+function afficherCoordonnees(){
+ const [courriel,telephone]=editionClient.querySelectorAll('select');
+ compte.querySelector('#coord-client').textContent='Camille Martin · '+courriel.value+' · '+telephone.value;
+ afficherEdition(false);
+}
+modifierClient.onclick=()=>{afficherEdition(editionClient.hidden);retourClient.textContent=''};
+compte.querySelector('#sauver-client').onclick=()=>{
+ afficherCoordonnees();
+ retourClient.textContent='Coordonnées mises à jour dans cet aperçu.';
+ modifierClient.focus();
+};
+function ajouterProfil(prenom,naissance){
+ const enfant=document.createElement('details');
+ enfant.innerHTML='<summary>'+prenom+'</summary><p>Date de naissance · '+naissance+'</p>';
+ profils.append(enfant);
+ return enfant;
+}
+ajoutClient.onclick=()=>{
+ ajouterProfil('Noé','8 septembre 2024').open=true;
+ ajoutClient.hidden=true;
+ retourClient.textContent='Profil fictif ajouté à la démo.';
+};
+function resetClient(){
+ entree.hidden=false;
+ tableau.hidden=true;
+ montrerAcces('connexion');
+ for(const choix of editionClient.querySelectorAll('select'))choix.selectedIndex=0;
+ afficherCoordonnees();
+ profils.replaceChildren();
+ ajouterProfil('Lou','12 juin 2025');
+ ajoutClient.hidden=false;
+ retourClient.textContent='';
+ for(const detail of tableau.querySelectorAll('details'))detail.open=false;
+}
+compte.querySelector('#quitter-client').onclick=()=>{resetClient();afficherUnivers()};
+resetClient();
+const contactDemo=document.querySelector('#message-contact');
+if(contactDemo){
+ const texte=contactDemo.querySelector('textarea');
+ const resultat=contactDemo.querySelector('output');
+ contactDemo.oninput=()=>{
+  resultat.textContent='';
+  texte.setCustomValidity(texte.value && !texte.value.trim()?'Écrivez un message avant de continuer.':'');
+ };
+ contactDemo.onsubmit=event=>{
+  event.preventDefault();
+  contactDemo.reset();
+  resultat.textContent='Simulation terminée. Le formulaire a été vérifié et vidé. Aucun e-mail envoyé.';
+  resultat.scrollIntoView({block:'nearest'});
+ };
+ document.querySelector('#info-contact').onclick=()=>document.querySelector('footer [data-fiche="confidentialite"]').click();
+}
+const fiches={
+ lettre:['Newsletter','Les inscriptions aux actualités de Tendre Parenthèse ne sont pas ouvertes sur cette maquette.'],
+ mentions:['Mentions légales','Tendre Parenthèse est un projet porté par trois associés. Les mentions légales du site définitif restent à compléter et à valider.'],
+ confidentialite:['Politique de confidentialité','Cette démonstration sur GitHub Pages ne collecte aucune inscription. Les essais de message restent dans cette page et ne sont pas enregistrés. Le lien de contact ouvre votre messagerie. Cette démonstration est hébergée sur GitHub Pages. La politique du site définitif reste à établir avant sa publication.']
+};
+const fiche=document.querySelector('dialog');
+const fermer=fiche.querySelector('button');
+fermer.onclick=()=>fiche.close();
+fiche.addEventListener('close',()=>fiche.classList.remove('zoom'));
+document.querySelectorAll('.vue').forEach(bouton=>{
+ bouton.onclick=()=>{
+  const image=bouton.querySelector('img');
+  document.querySelector('#titre').textContent=image.alt;
+  const legende=document.createElement('small');
+  legende.textContent='Projection d’ambiance';
+  document.querySelector('#contenu').replaceChildren(image.cloneNode(),legende);
+  fiche.classList.add('zoom');
+  fiche.showModal();
+ };
+});
+document.querySelectorAll('[data-fiche]').forEach(lien=>{
+ lien.onclick=event=>{
+  event.preventDefault();
+  if(nav.contains(lien)&&nav.classList.contains('open'))menu.focus();
+  const cle=lien.dataset.fiche;
+  const [titre,texte]=fiches[cle];
+  document.querySelector('#titre').textContent=titre;
+  const contenu=document.querySelector('#contenu');
+  contenu.textContent=texte;
+  fiche.showModal();
+ };
+});
+// Démonstration isolée du planning public. Tarifs fictifs en centimes et horaires de Paris.
+const soinsDemo=[
+ {nom:'Massage du dos',minutes:30,prix:3500,dates:[['Mardi 6 avril 2027','10:00','14:30'],['Jeudi 8 avril 2027','11:30']]},
+ {nom:'Massage relaxant',minutes:60,prix:6500,dates:[['Mardi 6 avril 2027','11:00'],['Jeudi 8 avril 2027','14:00','15:30']]},
+ {nom:'Massage des pieds',minutes:30,prix:3500,dates:[['Jeudi 8 avril 2027','10:00'],['Samedi 10 avril 2027','10:30','11:30']]}
+];
+const soins=document.querySelector('#soins'), horaires=document.querySelector('#horaires');
+const bilanSoin=document.querySelector('#bilan-soin'), demandeSoin=document.querySelector('#demande-soin');
+const simulationSoin=document.querySelector('#simulation-soin');
+function selectionner(groupe,choix){
+ for(const b of groupe.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===choix));
+ simulationSoin.textContent='';
+}
+for(const soin of soinsDemo){
+ const bouton=document.createElement('button');
+ const tarif=(soin.prix/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0});
+ const details=soin.minutes+' min · '+tarif;
+ bouton.innerHTML='<strong>'+soin.nom+'</strong><span>'+details+'</span>';
+ soins.append(bouton);
+ bouton.onclick=()=>{
+  selectionner(soins,bouton);
+  demandeSoin.disabled=true;
+  bilanSoin.textContent=soin.nom+' · '+details;
+  horaires.replaceChildren();
+  for(const [date,...heures] of soin.dates){
+   const titre=document.createElement('h3');
+   titre.textContent=date;
+   horaires.append(titre);
+   for(const heure of heures){
+    const option=document.createElement('button');
+    option.textContent=heure;
+    option.setAttribute('aria-label',date+' à '+heure);
+    option.setAttribute('aria-pressed','false');
+    option.onclick=()=>{
+     selectionner(horaires,option);
+     bilanSoin.textContent=soin.nom+' · '+details+' — '+date+' à '+heure;
+     demandeSoin.disabled=false;
+    };
+    horaires.append(option);
+   }
+  }
+ };
+}
+soins.firstElementChild.click();
+demandeSoin.onclick=()=>{
+ simulationSoin.textContent='Dans le site définitif, Maëva devra valider votre demande. Cette simulation n’a envoyé aucune demande ni réservé de créneau.';
+ simulationSoin.scrollIntoView({block:'nearest'});
+};
+// Données fictives de démonstration. Dates civiles et heures locales de Paris.
+const categories=['Tout','Atelier','Soirée','Intervention'];
+const statuts=['Places disponibles','Encore quelques places','Complet','Information uniquement'];
+const modeles=[
+ [1,'Éveil musical','musique','Explorer les sons et les rythmes en duo, avec des comptines et de petits instruments.','6 mois à 3 ans',45,1200,'Eveil'],
+ [1,'Peinture végétale','palette','Créer une fresque en famille avec des couleurs inspirées du jardin.','3 à 6 ans',60,1500,'Atelier'],
+ [1,'Histoires en douceur','livre','Écouter une histoire, observer les illustrations et inventer la suite ensemble.','2 à 5 ans',30,800,'Eveil'],
+ [2,'Soirée jeux','de','Partager une soirée autour de jeux de société en famille.','Dès 6 ans',90,1000,'02_Cafe_et_dessin'],
+ [3,'Rencontre parents','discussion','Échanger avec une intervenante sur les premières lectures en famille.','Parents',60,null,'03_Bar'],
+ [1,'Petites mains','main','Modeler, rouler et assembler pour découvrir les formes et les textures.','2 à 4 ans',45,1200,'Atelier'],
+ [2,'Soirée contes','lune','Découvrir des récits à écouter en famille à la tombée du jour.','Dès 4 ans',60,1000,'02_Cafe_et_dessin']
+].map(([type,nom,icone,texte,age,duree,prix,image])=>({type,nom,icone,texte,age,duree,prix,image}));
+// Jour, modèle, heure, indice du statut. Aucune capacité ni donnée client.
+const exemples=[
+ [[3,0,'10:00',0],[6,4,'14:00',3],[7,1,'10:30',1],[9,3,'18:30',0],[10,2,'10:00',2],[13,5,'10:00',0],[14,0,'10:00',1],[14,1,'15:00',0],[17,2,'11:00',0],[21,5,'10:00',2],[22,4,'14:00',3],[23,6,'18:00',1],[28,0,'10:00',0],[30,3,'18:30',2]],
+ [[5,5,'10:00',1],[8,0,'11:00',0],[12,2,'10:00',2],[14,6,'18:00',0],[18,4,'14:00',3],[22,1,'15:00',0],[26,5,'10:00',0],[28,3,'18:30',1]],
+ [[2,1,'10:00',0],[5,0,'11:00',1],[8,4,'14:00',3],[11,3,'18:30',2],[16,2,'10:00',0],[19,5,'10:00',0],[23,1,'15:00',1],[25,6,'18:00',0]]
+];
+const compact=matchMedia('(max-width:959px)');
+const programme=document.querySelector('#programme');
+const fleches=document.querySelectorAll('.periode button');
+const filtres=document.querySelectorAll('.filters button');
+const vues=document.querySelectorAll('.vues button');
+let mois=0,categorie=0,liste=false,jourChoisi=null;
+const jours=document.querySelector('#jours');
+const dateJour=j=>new Date(Date.UTC(2027,3+mois,j,12));
+function dateTexte(j,options){
+ const texte=dateJour(j).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',...options});
+ return texte[0].toUpperCase()+texte.slice(1);
+}
+const jourLong=j=>dateTexte(j,{weekday:'long',day:'numeric',month:'long'});
+const etat=n=>'<span class="etat '+['libre','rare','complet','externe'][n]+'">'+statuts[n]+'</span>';
+const visuel=a=>'images/'+a.image+'.webp';
+function detailActivite(a){
+ const tarif=a.prix===null?'Auprès de l’intervenante':(a.prix/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+(a.type===1?' par enfant':' par personne');
+ const suite=a.type===3?'Intervention extérieure à titre informatif. Les inscriptions sont gérées directement par l’intervenante.':
+  a.statut===2?'Liste d’attente':'Demande de réservation';
+ fiche.classList.add('activite');
+ document.querySelector('#titre').textContent=a.nom;
+ document.querySelector('#contenu').innerHTML=`
+ <figure><img src="${visuel(a)}" alt=""><figcaption>Projection d’ambiance · Exemple fictif</figcaption></figure>
+ ${etat(a.statut)}
+ <p>${a.texte}</p>
+ <dl><dt>Date</dt><dd>${jourLong(a.jour)} 2027</dd>
+ <dt>Horaire</dt><dd>${a.heure} · ${a.duree} min</dd>
+ <dt>Âge indicatif</dt><dd>${a.age}</dd>
+ <dt>Tarif fictif</dt><dd>${tarif}</dd></dl>
+ ${a.type===3?'<p class="avertissement">'+suite+'</p>':`
+ <div class="simulation">
+ <div class="participants" role="group" aria-label="Nombre de participants">
+ <span>${a.type===1?'Enfants':'Personnes'}</span>
+ <button type="button" aria-label="Retirer une place" disabled>−</button>
+ <output aria-label="Nombre de places">1</output>
+ <button type="button" aria-label="Ajouter une place">+</button></div>
+ <button type="button" class="pill">${suite} · Démo</button>
+ <output class="bilan"></output></div>`}`;
+ if(a.type!==3){
+  const nombre=fiche.querySelector('.participants output');
+  const [moins,plus]=fiche.querySelectorAll('.participants button');
+  const bilan=fiche.querySelector('.bilan');
+  let places=1;
+  function modifier(delta){
+   places+=delta;
+   nombre.value=places;
+   moins.disabled=places===1;
+   bilan.textContent='';
+  }
+  moins.onclick=()=>modifier(-1);
+  plus.onclick=()=>modifier(1);
+  fiche.querySelector('.simulation .pill').onclick=()=>{
+   const total=(places*a.prix/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+   bilan.textContent='Total indicatif pour '+places+(places===1?' place':' places')+' · '+total+'. Un compte sera nécessaire à l’ouverture. Aucune demande envoyée.';
+   bilan.scrollIntoView({block:'nearest'});
+  };
+ }
+ fiche.showModal();
+ fiche.scrollTop=0;
+}
+fiche.addEventListener('close',()=>fiche.classList.remove('activite'));
+function boutonActivite(a,enListe){
+ const b=document.createElement('button');
+ b.className=enListe?'ligne':'seance '+['','atelier','soiree','intervention'][a.type];
+ b.setAttribute('aria-label',[a.nom,statuts[a.statut],jourLong(a.jour),a.heure].join(', '));
+ b.setAttribute('aria-haspopup','dialog');
+ const corps=`<strong><svg class="picto-activite" aria-hidden="true"><use href="#${a.icone}"/></svg>${a.nom}</strong>${etat(a.statut)}<span>${a.heure}</span>`;
+ b.innerHTML=enListe?`<img src="${visuel(a)}" alt=""><span class="texte"><small>${categories[a.type]}</small>${corps}</span><svg aria-hidden="true"><use href="#fleche"/></svg>`:corps;
+ b.onclick=()=>detailActivite(a);
+ return b;
+}
+function agendaDuJour(selection){
+ const activites=selection.filter(a=>a.jour===jourChoisi);
+ programme.replaceChildren();
+ const titre=document.createElement('h3');
+ titre.className='jour-liste';
+ titre.textContent=jourLong(jourChoisi);
+ programme.append(titre);
+ for(const a of activites)programme.append(boutonActivite(a,true));
+ if(!activites.length)programme.append('Aucune activité pour cette sélection. Choisissez un jour avec une pastille.');
+}
+function calendrierMobile(selection){
+ if(jourChoisi===null)jourChoisi=selection[0]?.jour??1;
+ jours.replaceChildren();
+ for(const nom of ['Lu','Ma','Me','Je','Ve','Sa','Di']){
+  const label=document.createElement('span');
+  label.textContent=nom;
+  jours.append(label);
+ }
+ const fin=new Date(Date.UTC(2027,4+mois,0)).getUTCDate();
+ for(let j=1;j<=fin;j++){
+  const activites=selection.filter(a=>a.jour===j);
+  const b=document.createElement('button');
+  if(j===1)b.style.gridColumnStart=(dateJour(1).getUTCDay()+6)%7+1;
+  b.setAttribute('aria-pressed',String(j===jourChoisi));
+  b.setAttribute('aria-controls','programme');
+  b.setAttribute('aria-label',jourLong(j)+', '+(activites.map(a=>categories[a.type]+' '+a.nom).join(', ')||'aucune activité'));
+  b.innerHTML='<span>'+j+'</span><small aria-hidden="true">'+activites.map(a=>'<i class="point type'+a.type+'"></i>').join('')+'</small>';
+  b.onclick=()=>{
+   jours.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+   b.setAttribute('aria-pressed','true');
+   jourChoisi=j;
+   agendaDuJour(selection);
+  };
+  jours.append(b);
+ }
+ agendaDuJour(selection);
+}
+function rendrePlanning(){
+ const mobile=compact.matches&&!liste;
+ jours.hidden=!mobile;
+ vues[0].lastChild.textContent=compact.matches?'Calendrier':'Mois';
+ const selection=exemples[mois].map(([jour,id,heure,statut])=>({...modeles[id],jour,heure,statut}))
+  .filter(a=>!categorie||a.type===categorie);
+ document.querySelector('#mois').textContent=dateTexte(1,{month:'long',year:'numeric'});
+ fleches[0].disabled=mois===0;
+ fleches[1].disabled=mois===exemples.length-1;
+ filtres.forEach((b,i)=>b.setAttribute('aria-pressed',String(categorie===i)));
+ vues.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(liste))));
+ programme.replaceChildren();
+ programme.className=mobile||liste?'agenda':'calendrier';
+ programme.setAttribute('aria-live',mobile?'polite':'off');
+ if(mobile)return calendrierMobile(selection);
+ if(liste){
+  let precedent;
+  for(const a of selection){
+   if(a.jour!==precedent){
+    const titre=document.createElement('h3');
+    titre.className='jour-liste';
+    titre.textContent=jourLong(a.jour);
+    programme.append(titre);
+    precedent=a.jour;
+   }
+   programme.append(boutonActivite(a,true));
+  }
+  return;
+ }
+ for(const jour of ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']){
+  const label=document.createElement('div');
+  label.className='semaine';
+  label.textContent=jour;
+  programme.append(label);
+ }
+ const debut=(dateJour(1).getUTCDay()+6)%7;
+ const fin=new Date(Date.UTC(2027,4+mois,0)).getUTCDate();
+ for(let j=1-debut;j<=Math.ceil((debut+fin)/7)*7-debut;j++){
+  const caseJour=document.createElement('div');
+  caseJour.className='case';
+  if(j<1||j>fin)caseJour.classList.add('vide');
+  else{
+   caseJour.innerHTML='<span class="numero">'+j+'</span>';
+   for(const a of selection.filter(a=>a.jour===j))caseJour.append(boutonActivite(a,false));
+  }
+  programme.append(caseJour);
+ }
+}
+fleches.forEach((b,i)=>b.onclick=()=>{mois+=i?1:-1;jourChoisi=null;rendrePlanning()});
+filtres.forEach((b,i)=>b.onclick=()=>{categorie=i;jourChoisi=null;rendrePlanning()});
+vues.forEach((b,i)=>b.onclick=()=>{liste=Boolean(i);rendrePlanning()});
+document.querySelector('#soirees-publiques').onclick=()=>filtres[2].click();
+compact.addEventListener('change',rendrePlanning);
+rendrePlanning();
+
+// Simulations privées sans stockage ni envoi. Prix en centimes.
+const fetesDemo=[
+ {nom:'Anniversaire',base:15000,texte:'Un goûter autour de la grande table, avec un gâteau à partager et des jus de fruits.',options:[['Décoration à thème',2500],['Atelier créatif',4000]],dates:['Samedi 17 avril 2027 à 15 h','Samedi 24 avril 2027 à 15 h']},
+ {nom:'Soirée privée',base:22000,texte:'Une soirée entre proches autour de planches à partager et de boissons sans alcool.',options:[['Buffet de desserts',4500],['Animation musicale',8000]],dates:['Vendredi 16 avril 2027 à 19 h','Vendredi 23 avril 2027 à 19 h']}
+];
+const euros=centimes=>(centimes/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0});
+const formules=document.querySelector('.formules'), devis=document.querySelector('#devis-fete');
+const optionsFete=document.querySelector('#options-fete'), dateFete=document.querySelector('#date-fete');
+const demandeFete=document.querySelector('#demande-fete'), resultatFete=document.querySelector('#resultat-fete');
+const adultes=document.querySelector('#adultes'), enfants=document.querySelector('#enfants');
+for(const champ of [adultes,enfants]){
+ for(let i=champ===adultes?1:0;i<=20;i++)champ.add(new Option(String(i)));
+ champ.add(new Option('Plus de 20'));
+}
+function actualiserFete(){
+ resultatFete.textContent='';
+ const resume=document.querySelector('#resume-fete'), total=document.querySelector('#total-fete');
+ if(!devis.hidden){
+  const type=devis.querySelector('select');
+  const date=document.querySelector('#date-devis').value.trim()||'Date à définir';
+  document.querySelector('#ages-fete').hidden=enfants.value==='0';
+  resume.textContent=[type.value,date,adultes.value+' adulte'+(adultes.value==='1'?'':'s'),enfants.value+' enfant'+(enfants.value==='1'?'':'s')].join(' · ');
+  total.textContent='Tarif sur devis';
+  return;
+ }
+ const formule=fetesDemo[formules.querySelector('[aria-pressed=true]').dataset.index];
+ const extras=formule.options.filter((_,i)=>optionsFete.children[i].getAttribute('aria-pressed')==='true');
+ resume.textContent=[formule.nom,...extras.map(o=>o[0]),dateFete.value].join(' · ');
+ total.textContent='Total indicatif · '+euros(formule.base+extras.reduce((s,o)=>s+o[1],0));
+}
+devis.oninput=actualiserFete;
+dateFete.onchange=actualiserFete;
+[...formules.children].forEach((b,i)=>{
+ const f=fetesDemo[i];
+ b.dataset.index=i;
+ if(f)b.querySelector('span').textContent='À partir de '+euros(f.base);
+ b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true' && dateFete.options.length)return;
+  for(const item of formules.children)item.setAttribute('aria-pressed',String(item===b));
+  devis.hidden=Boolean(f);
+  document.querySelector('#note-devis').hidden=Boolean(f);
+  document.querySelector('#formule-fete').hidden=!f;
+  demandeFete.textContent=f?'Simuler la demande':'Simuler la demande de devis';
+  if(f){
+   document.querySelector('#nom-fete').textContent=f.nom;
+   document.querySelector('#description-fete').textContent=f.texte;
+   dateFete.replaceChildren(...f.dates.map(d=>new Option(d)));
+   optionsFete.replaceChildren();
+   for(const [nom,prix] of f.options){
+    const option=document.createElement('button');
+    option.textContent=nom+' · '+euros(prix);
+    option.setAttribute('aria-pressed','false');
+    option.onclick=()=>{
+     option.setAttribute('aria-pressed',String(option.getAttribute('aria-pressed')!=='true'));
+     actualiserFete();
+    };
+    optionsFete.append(option);
+   }
+  }
+  actualiserFete();
+ };
+});
+formules.firstElementChild.click();
+demandeFete.onclick=()=>{
+ resultatFete.textContent='Simulation terminée. Aucune demande transmise, aucune date réservée.';
+ resultatFete.scrollIntoView({block:'nearest'});
+};
+</script>
+</body>
+</html>

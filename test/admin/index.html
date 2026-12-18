@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Administration · Tendre Parenthèse</title>
 <style>
 :root{--rose:#89555c;--lin:#eaded4;--creme:#faf7f1;--bord:#e9dfd6;--encre:#423732;--doux:#70635c;--vert:#496248;--titre:"Iowan Old Style",Palatino,Georgia,serif}
@@ -95,11 +95,6 @@ dialog .outil{margin-top:18px}
 .maquette{color:var(--rose);font-size:13px}
 #avis:not(:empty){scroll-margin-top:82px;background:#e6eddf;color:#394e37;margin-bottom:20px;border-radius:13px;padding:13px}
 #ouvrir,aside .fermer,#voile{display:none}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:16px;text-align:center}
-.cal button{background:var(--creme);border-radius:12px;text-align:center;min-height:54px}
-.cal button[aria-pressed=true]{background:var(--rose);color:white}
-.cal button b{display:block;font-size:12px}
-.cal button b:before{content:'• ';color:inherit}
 @media(max-width:1220px){
  .stats{grid-template-columns:1fr 1fr}
  .colonnes{grid-template-columns:1fr}
@@ -135,10 +130,409 @@ dialog .outil{margin-top:18px}
  .titre{margin-bottom:18px}
  dialog{padding:18px}
  .icones{grid-template-columns:repeat(3,1fr)}
- .cal{gap:2px;font-size:13px}
- .cal button b{font-size:11px}
 }
 @media(max-width:390px){.stat .pastille{display:none}.stat{padding:11px}.stat small{font-size:12px}}
+/* Planning interne */
+.commandes,.periodes,.switch,.legende,.actions-plan{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.commandes{justify-content:space-between;margin-bottom:18px}
+.periodes h2{font-size:clamp(22px,2.1vw,31px);text-align:center}
+.periodes .btn{padding:0;width:44px;font-size:24px}
+button:disabled{opacity:.44;cursor:default}
+.switch{background:#eee5dd;padding:4px;border-radius:30px;gap:0}
+.switch button{padding:6px 16px;min-height:40px;font-size:15px;border-radius:26px}
+.switch [aria-pressed=true]{background:#fffefa;box-shadow:0 2px 4px #4f362618;color:var(--rose);font-weight:600}
+.legende{gap:6px;margin-bottom:16px}
+.legende button{display:flex;align-items:center;gap:7px;font-size:14px;padding:5px 11px;border:1px solid transparent;border-radius:30px}
+.legende [aria-pressed=true]{border-color:#bf9592;background:white}
+.legende button:hover,.cal button:hover{background:#f9efea}
+.legende i,.marques i{display:inline-block;width:9px;height:9px;background:var(--trait);border-radius:50%}
+.atelier{--trait:#c17c83;--fond:#f7e5e3}
+.massage{--trait:#789374;--fond:#e5eee1}
+.soiree{--trait:#c39040;--fond:#f9edd6}
+.blocage{--trait:#8d818e;--fond:#ede8ee}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#e7ddd5;border:1px solid #e7ddd5;border-radius:18px;overflow:hidden;margin-bottom:20px}
+.cal>span{text-align:center;background:#f4ece5;font-size:14px;padding:10px 0;font-weight:600}
+.cal button,.cal .hors{background:#fffefa;padding:7px;min-height:94px;display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:start}
+.cal .hors{background:#f6f0e9}
+.cal button[aria-pressed=true]{background:#fff7f5;box-shadow:inset 0 0 0 2px var(--rose)}
+.cal button:focus-visible{outline-offset:-4px}
+.cal .num{width:32px;height:32px;line-height:32px;border-radius:50%;text-align:center;align-self:center}
+.cal [aria-pressed=true] .num{background:var(--rose);color:white}
+.cal .creneau{display:block;font-size:13px;font-weight:500;text-align:left;background:var(--fond);border-left:3px solid var(--trait);border-radius:7px;padding:6px;overflow-wrap:anywhere}
+.creneau b{display:block;font-size:12px}
+.cal .marques,.court{display:none}
+.cal.semaine button{min-height:164px}
+.cal.semaine .creneau{font-size:14px}
+.journee .plage{border-color:var(--trait)}
+.journee .rang{gap:16px}
+.journee .heure{display:grid;gap:2px}
+.journee .heure small{font-weight:400}
+.journee .plage strong{display:flex;align-items:center;gap:9px}
+.journee .plage small{margin-top:5px}
+.journee h2:first-letter,.periodes h2:first-letter{text-transform:uppercase}
+#edition-plage input,#edition-plage select{max-width:100%;min-width:0;box-sizing:border-box}
+#edition-plage label{min-width:0}
+#conflit:not(:empty){background:#f6e3df;color:#773d45;padding:12px;border-radius:12px}
+#edition-plage .champs{gap:0 12px}
+.periodes .btn:not(:disabled):hover{background:#f4e3e0}
+@media(max-width:1150px){
+ .cal button{padding:4px}
+ .cal .creneau,.cal.semaine .creneau{font-size:12px;padding:4px}
+}
+@media(max-width:800px){
+ .cal button,.cal.semaine button,.cal .hors{min-height:56px;padding:5px 0;gap:3px}
+ .cal .creneau,.long{display:none}
+ .cal .marques{display:flex;justify-content:center;gap:3px;flex-wrap:wrap}
+ .marques i{width:7px;height:7px}
+ .court{display:inline}
+ .legende{justify-content:center;gap:4px}
+ .legende button{padding:4px 8px;min-height:40px}
+ .periodes{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:4px}
+ .commandes{justify-content:center;gap:12px}
+ .journee .rang{gap:8px}
+ .journee .plage{padding-left:9px}
+ .journee .plage strong svg{display:none}
+ .journee .rang>svg{width:16px}
+ .journee .ligne{display:block}
+ .actions-plan{width:100%;gap:6px}
+ .actions-plan button:first-child{order:3}
+ .actions-plan button{flex:1;padding:8px 10px;font-size:14px}
+}
+@media(max-width:450px){
+ .actions-plan button:first-child{flex:1 0 100%}
+ .journee{padding:13px}
+ .journee .rang{font-size:15px}
+ .journee .heure{min-width:43px;font-size:14px}
+ .periodes h2{font-size:21px}
+ .commandes>.btn{padding:7px 12px;font-size:14px}
+ .switch button{padding:4px 10px;font-size:14px}
+ .cal{border-radius:14px}
+}
+/* Suivi des réservations */
+.suivi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.suivi button{display:flex;gap:13px;align-items:center;background:#fffefa;border:1px solid var(--bord);border-radius:18px;padding:16px;font-size:15px;font-weight:500}
+.suivi button[aria-pressed=true]{background:#f7e8e3;box-shadow:inset 0 0 0 1px var(--rose);border-color:var(--rose)}
+.suivi button:hover,.resa:hover{background:#f9f1eb}
+.suivi strong{display:block;font:400 32px/1.1 var(--titre)}
+.outils-resa{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.outils-resa :is(select,input){border-color:#d9cdc3;font-size:15px;min-width:0;width:auto;flex:1;padding:9px 10px}
+.outils-resa input{flex:1.5}
+.outils-resa .lien{padding:0 4px}
+.resa{display:grid;align-items:center;grid-template-columns:1fr 1.35fr .85fr .84fr 20px;gap:14px;width:100%;border-top:1px solid var(--bord);padding:16px 6px}
+.resa strong{font-weight:600}
+.resa small,.fiche-info small{display:block;font-size:14px;color:var(--doux)}
+.resa .pastille{width:38px;height:38px}
+.resa .pastille svg{width:19px}
+.resa .service{display:flex;gap:10px;align-items:center}
+.resa.entete{color:var(--doux);font-size:13px;font-weight:600;padding-block:9px}
+.resa .insigne{justify-self:start}
+.resa>svg{color:var(--rose)}
+.fiche-info{background:#f3e9e1;border-radius:18px;padding:16px;margin:14px 0}
+.fiche-info .ligne{flex-wrap:wrap;gap:6px}
+.fiche-info strong{font-weight:600}
+.fiche-info progress{margin:12px 0 6px;background:white}
+.fiche-info progress::-webkit-progress-bar{background:white}
+.histo{margin-top:18px;border-top:1px solid var(--bord);padding-top:14px}
+.histo summary{cursor:pointer;color:var(--rose);font-weight:600;padding:8px 0}
+.histo small{margin:10px 0}
+#detail .danger{color:#8b3844}
+#detail .avert{padding:12px;border-radius:13px;background:#f6e9da;color:#785320}
+#detail .avert:empty{display:none}
+#detail .outils-fiche{display:flex;gap:16px;flex-wrap:wrap}
+#detail .lien{font-size:15px}
+#detail .lien:disabled{color:var(--doux)}
+#detail .info-client{margin-bottom:12px}
+#detail select{min-width:0;max-width:100%}
+@media(max-width:1170px){.suivi button{gap:8px;padding:12px}.suivi .pastille{width:34px;height:34px}.resa{gap:8px;font-size:15px}.resa .pastille{display:none}}
+@media(max-width:850px){
+ .suivi{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .suivi button{font-size:14px}
+ .suivi strong{font-size:26px}
+ .outils-resa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .outils-resa :is(input,select){width:100%;font-size:16px}
+ .outils-resa input{grid-column:1/-1}
+ .resa.entete{display:none}
+ .resa{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-inline:0}
+ .resa .service{grid-column:1;grid-row:2}
+ .resa .insigne{grid-column:2;grid-row:1;justify-self:end}
+ .resa .montant{text-align:right;grid-column:2;grid-row:2}
+ .resa>svg{display:none}
+ .resa small{font-size:13px}
+}
+@media(max-width:420px){.suivi .pastille{display:none}.outils-resa select{padding-inline:5px}.resa .insigne{padding:5px 7px;font-size:12px}.outils-resa .lien{justify-content:center}}
+#detail .btn.lien{background:none;border:none;text-decoration:underline;padding:0 3px}
+.familles{display:grid;grid-template-columns:minmax(270px, .72fr) minmax(0,1.28fr);gap:20px;align-items:start}
+.familles .bloc{margin:0}
+.familles input,.familles select{margin:12px 0}
+#listefam .rang{padding:12px 8px;border:0;border-radius:15px;margin:4px 0}
+#listefam .rang:hover,#listefam [aria-pressed=true]{background:#f6ebe6}
+#listefam [aria-pressed=true] .pastille{background:var(--rose);color:white}
+.identite{display:flex;align-items:center;gap:14px}
+.identite>.pastille{font:400 25px var(--titre);width:64px;height:64px}
+.identite h2{margin-bottom:6px}
+#dossier .coord{margin:16px 0;font-size:15px}
+.enfants{border-block:1px solid var(--bord);padding:5px 0;margin-bottom:16px}
+.enfants summary{cursor:pointer;font-weight:600;padding:12px 0}
+.enfants[open]{padding-bottom:16px}
+#dossier .solde{margin:12px 0 20px;background:#f4ede5;padding:12px;border-radius:14px}
+#dossier>h3{margin:18px 0 10px}
+.retour-fam{display:none}
+@media(max-width:740px){
+ .familles{display:block}
+ .familles.ouverte>section:first-child,.familles:not(.ouverte) #dossier{display:none}
+ .retour-fam{display:block;margin-bottom:8px}
+ #dossier .rang{flex-wrap:wrap}
+ #dossier .rang>span:nth-child(2){min-width:125px}
+}
+.onglets-at{width:fit-content;margin:0 0 22px}
+.catalogue{grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr))}
+.catalogue .bloc{display:flex;flex-direction:column;padding:12px}
+.catalogue .illustration{height:auto;aspect-ratio:1.75;margin:0}
+.corps-at{display:flex;flex-direction:column;gap:14px;padding:18px 8px 6px;flex:1}
+.corps-at h2{font-size:26px;flex:1;min-width:120px}
+.corps-at small,.corps-at p{color:var(--doux);font-size:15px}
+.corps-at p{flex:1}
+.donnees-at{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px 0;border-block:1px solid var(--bord);font-size:14px;font-weight:600}
+.corps-at .btn.lien{background:none;border:0;padding:0}
+.corps-at .outil:last-child{gap:12px;justify-content:space-between}
+#moisat{width:auto;text-transform:capitalize}
+.ligne-at[hidden]{display:none}
+.erreur-at{display:block;color:#8b3844;font-size:14px}
+#edition .champs{gap:0 12px}
+#edition input{max-width:100%}
+#edition label{min-width:0}
+@media(max-width:540px){
+ .onglets-at button{padding:6px 9px;font-size:14px}
+ .ligne-at>svg{display:none}
+ .ligne-at .pastille{width:30px;height:30px}
+ .ligne-at .pastille svg{width:17px}
+ .ligne-at>span:nth-child(2){min-width:140px}
+ .corps-at .outil:last-child{gap:8px}
+ .corps-at .btn{font-size:14px;padding-inline:12px}
+}
+.accord-at{display:flex;align-items:center;gap:8px;min-height:44px}
+.accord-at input{width:20px;height:20px;margin:0;accent-color:var(--rose)}
+.corps-at .gestion-at{border-top:1px solid var(--bord);justify-content:space-between}
+.gestion-at .danger{color:#8b3844}
+.onglets-at{border-radius:18px}
+.calendrier-at h2:first-letter{text-transform:uppercase}
+.palette-at,.cle-at{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.choix-at{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:14px;border:1px solid #dbc8bc;background:#fcf5ef;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.choix-at svg,.poignee{color:var(--rose)}
+.choix-at small{display:block;color:var(--doux);font-weight:400}
+.calendrier-at [draggable=true]{cursor:grab}
+.poignee{font-size:22px;margin-left:auto}
+.cle-at{font-size:13px;gap:7px 16px;margin-bottom:12px}
+.cle-at span,.points-at{display:flex;align-items:center;gap:6px}
+[data-etat="Publiée"]{--ton:#647954;--teinte:#e8efe2}
+[data-etat="Brouillon"]{--ton:#a67429;--teinte:#fcf0d6}
+[data-etat="Conflit"]{--ton:#a13f50;--teinte:#f9dfe0}
+[data-etat="Annulée"]{--ton:#8b8080;--teinte:#efebeb;text-decoration:line-through}
+[data-etat="Indisponible"]{--ton:#776093;--teinte:#eee8f5}
+.calendrier-at i{height:9px;width:9px;background:var(--ton);border-radius:50%}
+.grille-at{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--bord);gap:1px;border:1px solid var(--bord);border-radius:16px;overflow:hidden}
+.grille-at>strong,.autre-mois,.case-at{background:#fffefa;min-width:0}
+.grille-at>strong,.autre-mois{background:#f6efe9}
+.grille-at>strong{text-align:center;padding:8px 0;color:var(--doux);font-weight:600;font-size:14px}
+.case-at{position:relative;min-height:86px;padding:4px}
+.case-at.passee{background:#faf7f3;color:var(--doux)}
+.case-at:hover,.choix-at:hover{background:#f9eee9}
+.case-at.cible-at{background:#f8e1df;box-shadow:inset 0 0 0 2px var(--rose)}
+.date-at{width:100%;text-align:center;min-height:32px;font-weight:600}
+.date-at:after{content:'';position:absolute;inset:0}
+.date-at:focus-visible{outline-offset:-2px}
+.points-at{display:none}
+.evt-at{position:relative;display:flex;gap:4px;align-items:start;margin-top:3px;font-size:12px;line-height:1.35;padding:6px;border-left:3px solid var(--ton);background:var(--teinte);border-radius:8px;width:100%;overflow-wrap:anywhere}
+.evt-at svg{width:15px;height:15px;color:var(--ton)}
+span.evt-at{pointer-events:none}
+#detail .palette-at{display:grid}
+#detail .poignee{display:none}
+#placement [hidden]{display:none}
+#placement .champs{gap:0 12px}
+#placement label{min-width:0}
+#placement input{max-width:100%}
+#datescal .ligne{border-bottom:1px solid var(--bord);padding:8px 0;font-size:15px}
+@media(max-width:1190px){.evt-at svg{display:none}}
+@media(max-width:800px){
+ .reserve-at,.evt-at{display:none}
+ .points-at{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin-top:5px}
+ .points-at i{width:7px;height:7px}
+ .case-at{padding:0;min-height:52px}
+ .date-at{min-height:48px;font-size:15px}
+ .grille-at>strong{font-size:12px}
+ .calendrier-at .commandes{justify-content:center}
+ .onglets-at{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .onglets-at button{text-align:center;padding:6px 3px;min-height:44px}
+}
+.visuel-at{min-width:0;border:1px solid var(--bord);border-radius:16px;padding:12px;margin:0 0 16px;background:#fffefa}
+.visuel-at legend{font-weight:600;font-size:15px;padding:0 5px}
+.visuel-at .illustration{aspect-ratio:1.75;height:auto;max-height:220px}
+.visuel-at #photo{margin:0 0 9px}
+#fichier-at[hidden]{display:none}
+#etat-photo:not(:empty){margin-top:8px;color:var(--rose);font-weight:600}
+.soins{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(290px,1fr);gap:20px}
+.photo-soin{display:block;width:100%;aspect-ratio:2;object-fit:cover;border-radius:15px;margin-bottom:6px}
+.presta-soin{border-bottom:1px solid var(--bord);padding:16px 0}
+.presta-soin:last-child{border:none;padding-bottom:0}
+.presta-soin .outil:first-child>div{min-width:100px;flex:1}
+.presta-soin .outil+.outil{margin-top:10px}
+.soins .btn.lien{background:none;border:0;padding:0}
+.soins .periodes h2{font-size:24px}
+.jours-soin{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.jours-soin button{border:1px solid var(--bord);border-radius:14px;padding:8px 0;font-size:14px;text-align:center}
+.jours-soin strong{font:400 24px/1.4 var(--titre);display:block}
+.jours-soin button:hover,.jours-soin [aria-pressed=true]{background:#f5e1df;border-color:var(--rose)}
+.jours-soin i{display:block;height:7px;width:7px;border-radius:50%;margin:3px auto}
+.jours-soin .occupe{background:var(--vert)}
+.filtres-soin{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:15px 0}
+.filtres-soin select{width:auto;max-width:100%}
+.date-soin{font-size:16px;color:var(--rose);margin:14px 0 7px}
+.date-soin:first-letter{text-transform:uppercase}
+.rdv-soin .heure{border-right:2px solid #b8c8ab;padding-right:10px}
+.rdv-soin .heure small{font-weight:400}
+#creneausoin .champs,#prestation .champs{gap:0 12px}
+#creneausoin input,#prestation input{max-width:100%}
+#creneausoin label,#prestation label{min-width:0}
+#resumesoin p{margin:6px 0 0}
+@media(max-width:1160px) and (min-width:1021px),(max-width:920px){.soins{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:530px){
+ .jours-soin{gap:2px}
+ .jours-soin button{font-size:12px;border-radius:9px}
+ .jours-soin strong{font-size:21px}
+ .rdv-soin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px}
+ .rdv-soin .insigne{grid-column:2;justify-self:start}
+ .rdv-soin .heure{align-self:start}
+ .filtres-soin{gap:4px}
+ .soins .periodes h2{font-size:21px}
+}
+.texte-soin{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;color:var(--doux);margin:10px 0}
+#prestation textarea{margin-bottom:4px}
+#prestation small{margin-bottom:14px}
+#prestation .compteur{text-align:right;display:block}
+#prestation .compteur output{font-weight:400}
+.fermee-garde{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:#f3eae1;margin-bottom:20px}
+.fermee-garde .pastille{background:#fffaf5}
+#simulateur-garde{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#simulateur-garde .bloc{margin:0}
+#simulateur-garde [hidden]{display:none}
+#simulateur-garde label{min-width:0}
+#simulateur-garde input,#simulateur-garde select{max-width:100%}
+#simulateur-garde .champs{gap:0 10px}
+.type-garde{padding:0;border:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0;margin:18px 0}
+.type-garde legend{font-size:15px;font-weight:600;margin-bottom:7px}
+.type-garde label,.controle-garde{display:flex;align-items:center;gap:9px;border-radius:14px;cursor:pointer;min-height:44px}
+.type-garde label{flex:1 1 165px;justify-content:center;border:1px solid var(--bord);padding:9px;font-size:14px}
+.type-garde label:has(:checked){background:#f6e7e4;border-color:var(--rose);color:var(--rose)}
+.type-garde input,.controle-garde input{accent-color:var(--rose);width:18px;height:18px;min-height:0;flex:none;margin:0}
+.controle-garde{font-weight:500}
+#interne-garde,#externe-garde{margin-bottom:20px}
+.tarif-garde,.bilan-garde{padding:16px;border-radius:16px;margin-top:14px}
+.tarif-garde{background:#f8eee8}
+.tarif-garde .ligne{margin:8px 0 2px}
+.tarif-garde .ligne strong{font:400 30px var(--titre);color:var(--rose)}
+.tarif-garde small,.bilan-garde small{display:block;font-size:14px}
+.ligne-garde{display:flex;gap:12px;align-items:start;margin-top:16px}
+.ligne-garde .insigne{min-width:48px;text-align:center}
+@media(max-width:880px),(min-width:1021px) and (max-width:1130px){#simulateur-garde{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fermee-garde{align-items:start;padding:13px;gap:10px}.fermee-garde .pastille{width:32px;height:32px}.type-garde label{justify-content:start}}
+.intervention{--trait:#8b7a96;--fond:#f2ebf5}
+.plage.intervention{border-color:#8b7a96}
+.note-part{margin:0 0 18px}
+.carte-part.bloc{padding:12px;display:flex;flex-direction:column}
+.carte-part .illustration{height:auto;aspect-ratio:2.35;margin:0}
+.corps-part{display:flex;flex-direction:column;flex:1;padding:18px 10px 8px}
+.corps-part>strong{color:var(--rose);font-size:15px}
+.corps-part>p{white-space:pre-line;margin:8px 0;font-size:15px}
+.corps-part dl{margin:8px 0 12px;background:#f8f2eb;border-radius:14px;padding:10px 14px;font-size:14px}
+.corps-part dl>div{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:4px 0}
+.corps-part dd{margin:0;color:var(--doux)}
+.corps-part .btn.lien{background:none;border:0;padding-inline:4px}
+.corps-part>.outil{margin-top:auto;padding-top:18px;justify-content:space-between}
+.corps-part .date-part{padding:8px 0}
+#formpart .champs{gap:0 12px}
+#formpart input{max-width:100%}
+#formpart label{min-width:0}
+@media(max-width:800px){.liste-part{grid-template-columns:1fr}.corps-part{padding:14px 4px 6px}}
+.formules-admin .bloc{padding:12px;display:flex;flex-direction:column}
+.formules-admin .illustration{height:auto;aspect-ratio:2.1;margin:0}
+.corps-fete{display:flex;flex-direction:column;padding:18px 10px 8px;flex:1}
+.corps-fete p{flex:1;color:var(--doux);white-space:pre-line;margin-bottom:18px}
+.corps-fete h3{font-size:16px;margin-bottom:8px}
+.corps-fete .option-fete{border-top:1px solid var(--bord);margin:0;padding:10px 0;font-size:15px}
+.corps-fete .option-fete strong{color:var(--rose)}
+.corps-fete .outil{margin-top:12px;justify-content:space-between}
+.corps-fete .lien{background:none;border:none;padding:4px}
+.fete-admin label{min-width:0}
+.fete-admin input{max-width:100%}
+.fete-admin .champs{gap:0 12px}
+.edit-option{display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 34px}
+.edit-option button{text-align:center;color:var(--rose);font-size:24px}
+@media(max-width:800px){
+ .formules-admin{grid-template-columns:minmax(0,1fr)}
+ .onglets-fete{display:flex;flex-wrap:wrap}
+ .onglets-fete button{flex:1 1 118px}
+ .ligne-fete{flex-wrap:wrap}
+ .ligne-fete>span:nth-child(2){min-width:140px}
+ .ligne-fete{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+ .ligne-fete>.insigne{grid-column:2;justify-self:start}
+ .ligne-fete>svg{grid-column:3;grid-row:1}
+}
+#listeDV .alerteDV{color:#8b3844;font-weight:600}
+.ligneDV{overflow-wrap:anywhere}
+.ligneDV .montant{font-size:16px}
+.ligneprixDV{flex-wrap:wrap;border-bottom:1px solid var(--bord);padding:8px 0}
+.ligneprixDV:last-child{border:none;font-size:19px;color:var(--rose)}
+.enteteDV small{margin-top:6px}
+#formDV [hidden]{display:none}
+#formDV .primaire{margin-top:14px}
+#formDV h3{margin:16px 0 8px}
+@media(max-width:480px){.ligneDV .montant{font-size:14px}.ligneDV .insigne{font-size:12px}}
+#choixMoisNL[hidden]{display:none}
+.lettreNL{display:flex;flex-direction:column;gap:14px}
+.lettreNL .illustration{margin:0;height:clamp(135px,15vw,210px)}
+.lettreNL h2,.lettreNL p{margin:10px 0 0}
+.lettreNL p{color:var(--doux)}
+.lettreNL small{margin-top:auto}
+.emailNL>img:first-child{display:block;margin:0 auto 16px}
+.emailNL h2{padding:0;text-align:center}
+.emailNL small{margin-top:16px}
+#listeNL .rang{flex-wrap:wrap}
+#listeNL strong{margin-right:auto;min-width:0}
+#listeNL .rang>.insigne{flex:none;white-space:nowrap}
+.emailNL .rang>span{flex:0 0 48%}
+@media(max-width:600px){
+ #listeNL strong{flex-basis:100%}
+ #rechercheNL,#statutNL{width:100%}
+ .emailNL .rang>span{flex-basis:100%}
+}
+.filtresStats{justify-content:space-between}
+.filtresStats .switch{gap:0}
+.chiffresStats .stat{display:block;padding:16px}
+.chiffresStats .ligne{justify-content:start;gap:8px;font-size:14px}
+.chiffresStats .pastille{position:static;width:32px;height:32px}
+.chiffresStats strong{margin:12px 0 4px;white-space:normal}
+.panneauxStats .bloc{min-width:0}
+.ventesStats{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:6%}
+.ventesStats i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.ventesStats .rang:first-child{border:0}
+.anneauStats{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;max-width:200px;width:100%;margin:auto}
+.anneauStats span{background:#fffefa;border-radius:50%;width:76%;height:76%;display:grid;place-items:center;text-align:center;font:400 clamp(17px,1.65vw,27px) var(--titre)}
+.rangsStats summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--rose)}
+.rangsStats summary strong{float:right;color:var(--encre)}
+.rangsStats details:not([open]){border-bottom:1px solid var(--bord)}
+.rangsStats details::after{content:'';display:block;clear:both}
+.rangsStats .rang{font-size:14px;padding:9px}
+@media(max-width:1220px){.panneauxStats{grid-template-columns:1fr}.ventesStats{max-width:560px;margin:auto}.chiffresStats .pastille{display:none}}
+@media(max-width:600px){
+ .chiffresStats .stat{padding:12px}
+ .chiffresStats .ligne{font-size:13px}
+ .chiffresStats strong{margin:6px 0}
+ .ventesStats{grid-template-columns:1fr;gap:0}
+ .anneauStats{max-width:152px;margin:10px auto}
+ .anneauStats span{font-size:22px}
+ .filtresStats .switch{width:100%;flex-wrap:nowrap}
+ .filtresStats .switch button{padding:6px 2px;flex:auto;font-size:13px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -203,24 +597,33 @@ const activites=[
  ['Peinture végétale','palette',14,'15:00',6,1500],['Petites mains','main',21,'10:00',6,1200],
  ['Soirée contes','lune',23,'18:00',10,1000],['Massage du dos','massages',16,'14:00',1,3500]
 ].map(([nom,ico,jour,heure,capacite,tarif])=>({nom,ico,jour,heure,capacite,tarif}));
-const clients=['Camille M.','Alex D.','Louise R.','Jules P.','Sarah L.','Léa F.','Kim B.','Sacha N.'];
+activites.forEach((a,i)=>{
+ a.type=a.ico==='massages'?'massage':a.ico==='lune'?'soiree':'atelier';
+ a.espace=a.type==='massage'?'maeva':'salle';
+ a.duree=[45,60,60,60,60,30][i];
+});
+const clients=['Camille M.','Alex D.','Louise R.','Jules P.','Sarah L.','Léa F.','Kim B.','Sacha N.','Famille démo (sans compte)'];
 const demandes=[[0,0,2],[2,1,1],[5,2,1],[0,3,3],[0,4,2],[1,5,1],[2,6,3],[3,2,3],[3,0,3],[4,7,4],[4,5,2]]
  .map(([activite,client,q],i)=>({activite,client,q,statut:i<3?'En attente':'Confirmée',regle:false}));
 const images={Eveil:'Espace d’éveil',Atelier:'Table de l’atelier','02_Cafe_et_dessin':'Café et dessin'};
 const modeles=[0,2,3].map(i=>({...activites[i],age:i===0?'6 mois à 3 ans':i===2?'3 à 6 ans':'2 à 4 ans',duree:i===0?45:60,
  photo:i===0?'Eveil':'Atelier',texte:i===0?'Comptines et instruments à découvrir en duo.':i===2?'Créer une fresque en famille.':'Explorer les formes et les textures.'}));
+// Séances libres de démonstration, indépendantes des modèles.
+for(const [source,j,heure] of [[0,13,'10:00'],[2,15,'14:30'],[5,15,'11:00'],[4,16,'18:30'],[3,17,'10:00'],[0,20,'10:00'],[2,28,'15:00'],[0,35,'10:00'],[1,37,'14:00'],[4,44,'18:00'],[2,63,'15:00']]){
+ activites.push({...activites[source],jour:j,heure});
+}
 const historique=[];
 const devis=[{titre:'Anniversaire',client:0,date:'24 avril',etat:'Nouveau'},{titre:'Privatisation',client:3,date:'14 avril',etat:'En cours'}];
-const attente=['En attente','Confirmée','Refusée'];
+const attente=['En attente','Confirmée','Refusée','Annulée','Terminée','Absent'];
 const statut=d=>badge(d.statut,d.statut==='Confirmée'?'sauge':d.statut==='En attente'?'miel':'rose');
 const demandesDe=i=>demandes.filter(d=>d.activite===i);
 const somme=(liste,f)=>liste.reduce((n,d)=>n+f(d),0);
 const places=(i,confirme=false)=>somme(demandesDe(i).filter(d=>d.statut==='Confirmée'||(!confirme&&d.statut==='En attente')),d=>d.q);
 const enCours=()=>demandes.filter(d=>d.statut==='En attente');
 const montant=d=>activites[d.activite].tarif*d.q;
-const total=()=>somme(demandes.filter(d=>d.statut==='Confirmée'),montant);
-const ateliers=()=>activites.map((a,i)=>i).filter(i=>!['massages','lune'].includes(activites[i].ico));
-let jour=14,vue='Jour',filtre='Toutes',filtreJour='',avis='';
+const total=()=>somme(demandes.filter(facturable),montant);
+const ateliers=()=>activites.map((a,i)=>i).filter(i=>activites[i].type==='atelier'&&!activites[i].annulation);
+let jour=14,vue='Semaine',filtre='Toutes',filtreJour='',avis='';
 const page=()=>Object.hasOwn(rubriques,location.hash.slice(1))?location.hash.slice(1):'accueil';
 function navigation(){
  const groupes={accueil:'Organisation',ateliers:'Prestations',newsletter:'Gestion'};
@@ -250,23 +653,151 @@ function indicateurs(){
 function ligneDemande(d){
  const a=activites[d.activite];
  return '<button class="rang demande" data-action="demande-'+demandes.indexOf(d)+'">'+pastille(a.ico,a.ico==='massages'?'sauge':'')+
- '<span><strong>'+clients[d.client]+'</strong><small>'+a.nom+' · '+d.q+' pl.</small><small>'+a.jour+' avril · '+a.heure+' · '+d.statut+'</small></span>'+icone('fleche')+'</button>';
+ '<span><strong>'+clients[d.client]+'</strong><small>'+a.nom+' · '+d.q+' pl.</small><small>'+court(a.jour)+' · '+a.heure+' · '+d.statut+'</small></span>'+icone('fleche')+'</button>';
 }
 function occupation(){
- return ateliers().map(i=>{
+ return ateliers().filter(i=>page()!=='accueil'||activites[i].jour>=14).sort((a,b)=>activites[a].jour-activites[b].jour).slice(0,page()==='accueil'?4:undefined).map(i=>{
   const a=activites[i],n=places(i);
-  return '<div class="ligne chiffre"><span>'+a.nom+' · '+a.jour+' avr.</span><strong>'+n+' / '+a.capacite+'</strong></div><progress aria-label="'+a.nom+'" value="'+n+'" max="'+a.capacite+'"></progress>';
+  return '<div class="ligne chiffre"><span>'+a.nom+' · '+court(a.jour)+'</span><strong>'+n+' / '+a.capacite+'</strong></div><progress aria-label="'+a.nom+'" value="'+n+'" max="'+a.capacite+'"></progress>';
  }).join('')+'<p class="muted">Places confirmées et en attente incluses.</p>';
 }
-function agenda(j){
- const lignes=activites.map((a,i)=>({...a,i})).filter(a=>a.jour===j);
- if(j===14)lignes.push({nom:'Pause déjeuner',heure:'13:00',bloc:true});
- return lignes.sort((a,b)=>a.heure.localeCompare(b.heure)).map(a=>{
-  const type=a.bloc?'blocage':a.ico==='massages'?'massage':a.ico==='lune'?'soiree':'';
-  const texte=a.bloc?'Indisponible jusqu’à 14 h':type==='massage'?'Maëva · '+etatMassage(a.i):places(a.i)+' / '+a.capacite+' places occupées';
-  const tag=a.bloc?'div':'button';
-  return '<'+tag+' class="rang" '+(a.bloc?'':'data-action="seance-'+a.i+'"')+'><span class="heure">'+a.heure+'</span><span class="plage '+type+'"><strong>'+a.nom+'</strong><small>'+texte+'</small></span>'+(a.bloc?'':icone('fleche'))+'</'+tag+'>';
- }).join('')||'<p class="muted">Aucune activité ce jour.</p>';
+// Identifiants des jours civils de la démo, du 1er avril au 30 juin.
+const civil=j=>new Date(Date.UTC(2027,3,j,12));
+const iso=j=>civil(j).toISOString().slice(0,10);
+const court=j=>civil(j).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'Europe/Paris'});
+const numero=j=>civil(j).getUTCDate();
+const debutMois=j=>j-numero(j)+1;
+const finMois=j=>j+new Date(Date.UTC(2027,civil(j).getUTCMonth()+1,0)).getUTCDate()-numero(j);
+const lundi=j=>j-(civil(j).getUTCDay()+6)%7;
+const minutes=h=>Number(h.slice(0,2))*60+Number(h.slice(3,5));
+const hh=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const fin=a=>minutes(a.heure)+a.duree;
+const marge=a=>a.type==='massage'?30:0;
+const espaces={lieu:'Tout le lieu',salle:'Salle d’atelier',maeva:'Maëva'};
+const categories={tout:'Tout',atelier:'Ateliers',massage:'Massages',soiree:'Soirées',intervention:'Interventions',blocage:'Indisponibilités'};
+let categorie='tout';
+const indispos=[{nom:'Pause déjeuner',jour:14,heure:'13:00',duree:60,espace:'lieu',type:'blocage'},
+ {nom:'Réunion d’équipe',jour:13,heure:'09:00',duree:60,espace:'lieu',type:'blocage'},
+ {nom:'Salle indisponible',jour:16,heure:'10:00',duree:90,espace:'salle',type:'blocage'}];
+function lignesJour(j,filtrer=true){
+ return [...infosJour(j),...activites.map((a,i)=>({...a,i})),...indispos.map((a,i)=>({...a,i}))]
+  .filter(a=>!a.annulation&&a.jour===j&&(!filtrer||categorie==='tout'||a.type===categorie))
+  .sort((a,b)=>a.heure.localeCompare(b.heure));
+}
+function description(a){
+ if(a.type==='intervention')return 'Information uniquement · Intervenant externe';
+ if(a.type==='blocage')return espaces[a.espace]+' · Indisponible';
+ if(a.type==='massage')return 'Maëva · '+etatMassage(a.i)+' · marge jusqu’à '+hh(fin(a)+30);
+ if(closeResa(a.i))return 'Inscriptions closes';
+ const n=places(a.i),att=n-places(a.i,true);
+ return n+' / '+a.capacite+' places occupées'+(att?' · '+att+' en attente':'')+(n===a.capacite?' · Complet':'');
+}
+function agenda(j,prive=false){
+ const lignes=lignesJour(j,prive);
+ return lignes.map(a=>{
+  const action=a.type==='intervention'?'annonce':a.type==='blocage'?'blocage':'seance';
+  return '<button class="rang" data-action="'+action+'-'+a.i+'"><span class="heure">'+a.heure+(prive?'<small>'+hh(fin(a))+'</small>':'')+'</span><span class="plage '+a.type+'"><strong>'+(prive?icone(a.ico||'garde'):'')+a.nom+'</strong><small>'+description(a)+'</small></span>'+icone('fleche')+'</button>';
+ }).join('')||'<p class="muted">'+(lignesJour(j,false).length?'Aucun résultat pour ce filtre.':'Aucune activité ce jour.')+'</p>';
+}
+function bornes(){
+ if(vue==='Mois')return [debutMois(jour),finMois(jour)];
+ if(vue==='Semaine')return [lundi(jour),lundi(jour)+6];
+ return [jour,jour];
+}
+function grille(min,max){
+ let html='<div class="cal '+(vue==='Semaine'?'semaine':'mois')+'">';
+ for(const nom of ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche']){
+  html+='<span><span class="long">'+nom+'</span><span class="court">'+nom.slice(0,2)+'</span></span>';
+ }
+ for(let j=lundi(min);j<=lundi(max)+6;j++){
+  if(j<min||j>max||j<1||j>91){html+='<div class="hors"></div>';continue}
+  const lignes=lignesJour(j);
+  const texte=lignes.map(a=>a.heure+' '+a.nom).join(', ')||'Aucun élément';
+  html+='<button aria-label="'+date(j)+', '+texte+'" data-action="jour-'+j+'" aria-pressed="'+(j===jour)+'">'+
+   '<span class="num">'+numero(j)+'</span><span class="marques">'+lignes.map(a=>'<i class="'+a.type+'"></i>').join('')+'</span>'+
+   lignes.map(a=>'<span class="creneau '+a.type+'"><b>'+a.heure+' – '+hh(fin(a))+'</b>'+a.nom+'</span>').join('')+'</button>';
+ }
+ return html+'</div>';
+}
+function planning(){
+ const [min,max]=bornes();
+ const periode=vue==='Jour'?date(jour):vue==='Semaine'?court(min)+' au '+court(max):civil(jour).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'Europe/Paris'});
+ const nav=(sens,label,signe,inactif)=>'<button class="btn" data-action="'+sens+'" aria-label="'+label+'" '+(inactif?'disabled':'')+'>'+signe+'</button>';
+ const lignes=lignesJour(jour);
+ return '<div class="commandes"><div class="periodes">'+nav('avant','Période précédente','‹',min<=1)+'<h2>'+periode+'</h2>'+nav('apres','Période suivante','›',max>=91)+'</div>'+
+ '<div class="switch" role="group" aria-label="Vue du planning">'+['Jour','Semaine','Mois'].map(v=>'<button data-action="vue-'+v+'" aria-pressed="'+(vue===v)+'">'+v+'</button>').join('')+'</div>'+
+ bouton('aujourdhui','Aujourd’hui')+'</div>'+
+ '<div class="legende" role="group" aria-label="Filtrer les activités">'+Object.entries(categories).map(([k,v])=>'<button class="'+k+'" data-action="filtrer-'+k+'" aria-pressed="'+(categorie===k)+'">'+(k==='tout'?'':'<i></i>')+v+'</button>').join('')+'</div>'+
+ (vue==='Jour'?'<div class="outil"><input type="date" aria-label="Date du planning" id="jour" min="2027-04-01" max="2027-06-30" value="'+iso(jour)+'"></div>':grille(min,max))+
+ '<div class="journee" aria-live="polite">'+bloc(date(jour),agenda(jour,true),'<span class="muted">'+lignes.length+' élément'+(lignes.length>1?'s':'')+' · Heure de Paris</span>')+'</div>'+
+ '<p class="muted">Démo du 1er avril au 30 juin 2027 · Aujourd’hui correspond au 14 avril. Les filtres ne modifient pas les disponibilités.</p>';
+}
+function naviguer(action){
+ const [min,max]=bornes();
+ const sens=action==='avant'?-1:1;
+ if(vue==='Mois'){
+  const cible=sens===1?max+1:min-1;
+  jour=Math.min(debutMois(cible)+numero(jour)-1,finMois(cible));
+ }else jour=Math.max(1,Math.min(91,jour+sens*(vue==='Jour'?1:7)));
+}
+const depuisDate=v=>Math.round((Date.parse(v+'T12:00:00Z')-civil(1).getTime())/86400000)+1;
+function conflit(plage,edition,source){
+ return lignesJour(plage.jour,false).find(a=>
+  !(source&&a.type!=='blocage'&&activites[a.i]===source)&&
+  !(a.type==='blocage'&&a.i===edition)&&
+  (a.espace===plage.espace||a.espace==='lieu'||plage.espace==='lieu')&&
+  minutes(a.heure)<fin(plage)+marge(plage)&&minutes(plage.heure)<fin(a)+marge(a));
+}
+function editerPlage(index,activite=false){
+ const initial=indispos[index];
+ if(initial?.projet!==undefined){projetFete(initial.projet);return}
+ const propositions=[...modeles.filter(m=>!m.archive).map(m=>({...m,nom:echapper(m.nom),type:'atelier',espace:'salle'})),...prestations,activites[4]];
+ montrer(initial?'Modifier le blocage':activite?'Nouveau créneau':'Bloquer une plage',
+ '<form id="edition-plage"><label>Type<select id="type-plage" '+(initial?'disabled':'')+'><option value="blocage">Indisponibilité</option>'+
+ propositions.map((a,k)=>'<option value="'+k+'">'+categories[a.type]+' · '+a.nom+'</option>').join('')+'</select></label>'+
+ '<label>Date<input type="date" id="date-plage" min="2027-04-01" max="2027-06-30" value="'+iso(initial?.jour??jour)+'" required></label>'+
+ '<div class="champs"><label>Début<input type="time" id="debut-plage" value="'+(initial?.heure??'09:00')+'" required></label>'+
+ '<label>Fin<input type="time" id="fin-plage" value="'+(initial?hh(fin(initial)):'10:00')+'" required></label></div>'+
+ '<div id="bloc-champs"><label>Ressource<select id="ressource">'+Object.entries(espaces).map(([k,v])=>'<option value="'+k+'" '+(k===initial?.espace?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
+ '<label>Motif fictif<input id="raison" maxlength="60" value="'+(initial?initial.nom:'Indisponibilité')+'"></label></div>'+
+ '<p class="muted" id="resume-plage"></p><div role="alert" id="conflit"></div>'+
+ '<div class="outil"><button class="btn primaire">Enregistrer</button>'+(initial?'<button type="button" class="btn" id="liberer">Libérer la plage</button>':'')+'</div></form>');
+ const form=$('#edition-plage'),type=$('#type-plage'),debut=$('#debut-plage'),finChamp=$('#fin-plage');
+ function verifier(){
+  const a=propositions[type.value],j=depuisDate($('#date-plage').value);
+  const heure=debut.value,depart=minutes(heure);
+  $('#bloc-champs').hidden=Boolean(a);
+  finChamp.readOnly=Boolean(a);
+  if(a)finChamp.value=depart+a.duree<1440?hh(depart+a.duree):'';
+  $('#resume-plage').textContent=a?espaces[a.espace]+' · '+a.duree+' min'+(marge(a)?' + 30 min de marge pour Maëva':' · '+a.capacite+' places'):'Ce blocage privé ne supprime aucune réservation.';
+  const plage=a?{...a,jour:j,heure}:{nom:echapper($('#raison').value.trim()||'Indisponibilité'),jour:j,heure,duree:minutes(finChamp.value)-depart,espace:$('#ressource').value,type:'blocage'};
+  let erreur='';
+  if(!(j>=1&&j<=91))erreur='Choisissez une date entre avril et juin 2027.';
+  else if(!heure||!finChamp.value||plage.duree<=0||fin(plage)+marge(plage)>1440)erreur='La fin doit suivre le début et la plage doit tenir dans la journée, marge comprise.';
+  else{
+   const autre=conflit(plage,index);
+   if(autre)erreur='Conflit avec '+autre.nom+' de '+autre.heure+' à '+hh(fin(autre))+(marge(autre)?' (marge jusqu’à '+hh(fin(autre)+30)+')':'')+'. Choisissez un autre horaire.';
+  }
+  $('#conflit').innerHTML=erreur;
+  return erreur?null:plage;
+ }
+ if(activite)type.value="0";
+ form.oninput=verifier;
+ form.onchange=verifier;
+ verifier();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const a=verifier();
+  if(!a)return;
+  if(a.type==='blocage')indispos[index??indispos.length]=a;
+  else activites.push(a);
+  jour=a.jour;categorie='tout';
+  if(page()==='massages'){jourSoin=jour;filtreSoin='tout'}
+  enregistrer('Planning privé mis à jour · '+date(jour)+' à '+a.heure+' · aucune publication');
+ };
+ if(initial)$('#liberer').onclick=()=>{
+  montrer('Libérer cette plage ?','<p>'+initial.nom+' · '+date(initial.jour)+' à '+initial.heure+'</p>'+bouton('liberer-'+index,'Confirmer la libération','primaire'));
+ };
 }
 function accueil(){
  return indicateurs()+'<div class="colonnes"><div>'+
@@ -275,58 +806,1356 @@ function accueil(){
  bloc('Ma journée',agenda(14),lien('planning','Planning'))+
  bloc('Places occupées',occupation())+'</div></div>';
 }
-function planning(){
- const debut=jour-(new Date(Date.UTC(2027,3,jour)).getUTCDay()+6)%7;
- let html='<div class="outil">'+['Jour','Semaine','Mois'].map(v=>'<button class="btn" data-action="vue-'+v+'" aria-pressed="'+(vue===v)+'">'+v+'</button>').join('')+'</div>';
- if(vue==='Jour')html+='<div class="outil"><select aria-label="Jour du planning" id="jour">'+Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'" '+(jour===i+1?'selected':'')+'>'+date(i+1)+'</option>').join('')+'</select></div>';
- else{
-  let grille='<div class="cal">'+['Lu','Ma','Me','Je','Ve','Sa','Di'].map(n=>'<span>'+n+'</span>').join('');
-  const min=vue==='Mois'?1:Math.max(1,debut),max=vue==='Mois'?30:Math.min(30,debut+6);
-  for(let i=min;i<=max;i++){
-   const n=activites.filter(a=>a.jour===i).length;
-   grille+='<button style="grid-column:'+((i+2)%7+1)+'" aria-pressed="'+(jour===i)+'" data-action="jour-'+i+'">'+i+(n?'<b>'+n+'</b>':'')+'</button>';
-  }
-  html+=bloc('Avril 2027',grille+'</div>',vue==='Semaine'?'<div class="outil">'+(debut>1?bouton('jour-'+Math.max(1,debut-7),'← Précédente'):'')+(debut+7<=30?bouton('jour-'+(debut+7),'Suivante →'):'')+'</div>':'');
- }
- return html+bloc(date(jour),agenda(jour));
+// Données de test en mémoire. Chaque file est ordonnée par inscription et par séance.
+const fileAttente=[
+ {client:4,activite:3,q:1,inscription:'12 avril à 09:10'},
+ {client:1,activite:3,q:2,inscription:'13 avril à 11:45'},
+ {client:7,activite:0,q:2,inscription:'13 avril à 15:20'}
+];
+const references=d=>'TP-'+String(101+demandes.indexOf(d));
+const ouvert=d=>['En attente','Confirmée'].includes(d.statut);
+const facturable=d=>['Confirmée','Terminée'].includes(d.statut);
+// Le pointage de présence simule la fin de la séance du jour.
+const closeResa=i=>activites[i].retiree||!!activites[i].annulation||activites[i].jour<14||demandesDe(i).some(d=>['Terminée','Absent'].includes(d.statut));
+const libres=i=>closeResa(i)?0:activites[i].capacite-places(i);
+const quantite=n=>n+' place'+(n>1?'s':'');
+const journalDate=()=>new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
+const filesActives=()=>fileAttente.filter(f=>!f.sortie);
+const premier=f=>filesActives().find(t=>t.activite===f.activite)===f;
+const paiement=d=>d.regle?'Réglé · '+d.regle:facturable(d)?'À régler':d.statut==='En attente'?'Prévision':'—';
+const cle=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let recherche='',typeResa='',modeResa='',fileVisible=false;
+function razResa(){
+ filtre='Toutes';filtreJour='';recherche='';typeResa='';modeResa='';fileVisible=false;
+}
+function selectResa(id,label,options,valeur){
+ return '<select id="'+id+'" aria-label="'+label+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(String(v)===valeur?'selected':'')+'>'+t+'</option>').join('')+'</select>';
 }
 function reservations(){
- const liste=demandes.filter(d=>(filtre==='Toutes'||filtre===d.statut)&&(!filtreJour||activites[d.activite].jour===Number(filtreJour)));
- return '<div class="outil"><select aria-label="Statut" id="filtre">'+['Toutes',...attente].map(t=>'<option '+(filtre===t?'selected':'')+'>'+t+'</option>').join('')+'</select><select aria-label="Date" id="filtreJour"><option value="">Toutes les dates</option>'+
- [...new Set(activites.map(a=>a.jour))].sort((a,b)=>a-b).map(j=>'<option value="'+j+'" '+(j===Number(filtreJour)?'selected':'')+'>'+date(j)+'</option>').join('')+'</select></div>'+
- bloc(liste.length+' réservation'+(liste.length>1?'s':''),liste.map(ligneDemande).join('')||'<p>Aucun résultat.</p>')+
- bloc('Liste d’attente','<p>Sarah L. · Petites mains · 21 avril · 1 place souhaitée</p><small>Aucune place décomptée. Contact manuel par l’équipe.</small>');
+ const cartes=[['Toutes','Toutes les demandes',demandes.length,'reservations','lin'],
+ ['En attente','À valider',enCours().length,'discussion','miel'],
+ ['Confirmée','Confirmées',demandes.filter(d=>d.statut==='Confirmée').length,'planning','sauge'],
+ ['file','Liste d’attente',filesActives().length,'clients','rose']];
+ const choix=cartes.map(([val,t,n,ico,c],i)=>'<button data-action="onglet-'+i+'" aria-pressed="'+((fileVisible?'file':filtre)===val)+'">'+pastille(ico,c)+'<span><strong>'+n+'</strong>'+t+'</span></button>').join('');
+ const dates=[...new Set(activites.filter(a=>!a.retiree).map(a=>a.jour))].sort((a,b)=>a-b).map(j=>[j,date(j)]);
+ const filtres='<div class="outils-resa"><input type="search" aria-label="Rechercher une famille, une activité ou une référence" id="recherche" placeholder="Famille, activité, référence…" value="'+echapper(recherche)+'">'+
+ selectResa('filtreJour','Date',[['','Dates'],...dates],filtreJour)+
+ selectResa('typeResa','Activité',[['','Activités'],['atelier','Ateliers'],['massage','Massages'],['soiree','Soirées']],typeResa)+
+ (fileVisible?'':selectResa('filtre','Statut',['Toutes',...attente].map(t=>[t,t==='Toutes'?'Statuts':t]),filtre)+
+ selectResa('modeResa','Règlement',[['','Règlement'],['du','À régler'],['paye','Réglé']],modeResa))+
+ '<button class="lien" data-action="effacer">Réinitialiser</button></div>';
+ return '<div class="suivi" role="group" aria-label="Suivi des demandes">'+choix+'</div>'+
+ bloc(fileVisible?'Liste <em>d’attente</em>':'Suivi des <em>réservations</em>',
+ (fileVisible?'<p class="muted">Appeler la première famille de chaque séance avant de créer une demande. Aucune place n’est bloquée par la liste.</p>':'')+
+ filtres+'<div id="resultats">'+resultatsResa()+'</div>', '<span class="muted">Avril – juin 2027</span>');
+}
+function resultatsResa(){
+ const source=fileVisible?filesActives():demandes;
+ const items=source.filter(d=>{
+  const a=activites[d.activite];
+  return (!filtreJour||a.jour===Number(filtreJour))&&(!typeResa||typeResa===a.type)&&
+   (!recherche||cle(clients[d.client]+' '+a.nom+' '+(fileVisible?'':references(d))).includes(cle(recherche.trim())))&&
+   (fileVisible||((filtre==='Toutes'||filtre===d.statut)&&(!modeResa||(modeResa==='paye'?d.regle:facturable(d)&&!d.regle))));
+ });
+ if(!fileVisible)items.sort((d,e)=>Number(e.statut==='En attente')-Number(d.statut==='En attente')||activites[d.activite].jour-activites[e.activite].jour||activites[d.activite].heure.localeCompare(activites[e.activite].heure));
+ const entetes=fileVisible?['Famille','Séance','Démarche','Disponibilité']:['Famille','Séance','Statut','Montant'];
+ return '<span role="status" class="muted">'+items.length+' résultat'+(items.length>1?'s':'')+'</span>'+
+ (items.length?'<div class="resa entete">'+entetes.map(t=>'<span>'+t+'</span>').join('')+'</div>'+items.map(d=>{
+  const a=activites[d.activite],n=libres(d.activite);
+  const id=fileVisible?'file-'+fileAttente.indexOf(d):'demande-'+demandes.indexOf(d);
+  const position=filesActives().filter(t=>t.activite===d.activite).indexOf(d)+1;
+  const etat=fileVisible?badge(closeResa(d.activite)?'Séance passée':!premier(d)?'Rang '+position:n<d.q?'Places insuffisantes':d.contact?'Contactée':'À contacter',premier(d)&&n>=d.q?'sauge':'miel'):statut(d);
+  return '<button class="resa" data-action="'+id+'"><span><strong>'+clients[d.client]+'</strong><small>'+(fileVisible?d.inscription:references(d))+'</small></span>'+
+   '<span class="service">'+pastille(a.ico,a.type==='massage'?'sauge':a.type==='soiree'?'miel':'')+'<span>'+a.nom+'<small>'+court(a.jour)+' · '+a.heure+' · '+quantite(d.q)+'</small></span></span>'+etat+
+   '<span class="montant">'+(fileVisible?n+' / '+a.capacite+' libres':prix(montant(d))+'<small>'+paiement(d)+'</small>')+'</span>'+icone('fleche')+'</button>';
+ }).join(''):'<p>Aucune demande pour ces critères.</p>');
+}
+function tracer(d,texte,motif=''){
+ (d.journal??=[]).unshift({date:journalDate(),texte:motif?texte+' · '+motif:texte});
+ enregistrer(references(d)+' · '+clients[d.client]+' · '+texte);
+}
+function infoResa(d){
+ const a=activites[d.activite],n=places(d.activite);
+ return '<div class="info-client"><strong>'+clients[d.client]+'</strong> · '+date(a.jour)+' à '+a.heure+'</div>'+
+ '<div class="fiche-info"><div class="ligne"><span>'+quantite(d.q)+' × '+prix(a.tarif)+'</span><strong>'+prix(montant(d))+'</strong></div>'+
+ '<progress aria-label="Places occupées" value="'+n+'" max="'+a.capacite+'"></progress><small>'+places(d.activite,true)+' confirmée(s) · '+(n-places(d.activite,true))+' en attente · '+libres(d.activite)+' libre(s)</small></div>';
+}
+function fiche(i){
+ const d=demandes[i],a=activites[d.activite];
+ let html=infoResa(d)+'<div class="ligne">'+statut(d)+'<small>'+references(d)+' · '+(d.origine||'Site')+'</small></div>';
+ if(d.motif)html+='<p>'+echapper(d.motif)+'</p>';
+ if(d.statut==='En attente'){
+  html+='<p>Les places sont déjà décomptées.</p><label>Motif en cas de refus<textarea id="motif" maxlength="220" placeholder="Message fictif pour la famille"></textarea></label><div class="outil">'+bouton('confirmer-'+i,'Confirmer','primaire')+bouton('refuser-'+i,'Refuser')+'</div>';
+ }
+ if(d.regle)html+='<p>Réglé sur place · '+prix(montant(d))+' · '+d.regle+'</p>'+bouton('correction-'+i,'Corriger le règlement','lien');
+ else if(facturable(d))html+='<p>Règlement sur place · '+prix(montant(d))+'</p><select id="mode" aria-label="Mode de règlement"><option>Carte</option><option>Espèces</option></select><div class="outil">'+bouton('regler-'+i,'Simuler le règlement','primaire')+'</div>';
+ if(d.statut==='Confirmée'&&a.jour===14&&!demandesDe(d.activite).some(t=>t.statut==='En attente'))html+='<p>Fin de séance · Le premier pointage ferme les inscriptions.</p>'+'<div class="outil">'+bouton('fin-'+i,'Prestation terminée')+bouton('absent-'+i,'Absence')+'</div>';
+ if(ouvert(d)&&!closeResa(d.activite))html+='<div class="outils-fiche">'+(!d.regle&&a.capacite>1?bouton('quantite-'+i,'Modifier les places','lien'):'')+bouton('annuler-'+i,'Annuler la réservation','lien danger')+'</div>';
+ html+='<details class="histo"><summary>Historique de la demande</summary>'+(d.journal||[]).map(h=>'<small>Gérante démo · '+h.date+'</small>'+echapper(h.texte)).join('')+'<small>Origine · '+(d.origine||'Site')+' · Exemple fictif</small></details>';
+ montrer(a.nom,html);
+}
+function motifAction(i,action){
+ const d=demandes[i];
+ const correction=action==='correction';
+ montrer(correction?'Corriger le règlement':'Annuler la réservation',infoResa(d)+
+ (correction?'<p>Une écriture inverse de '+prix(montant(d))+' sera ajoutée à l’historique. Aucun remboursement réel.</p>':
+ '<p>Les places seront libérées immédiatement. Aucun message ne sera envoyé.</p>'+(d.regle?'<p class="avert">Le règlement reste enregistré et doit être traité séparément.</p>':''))+
+ '<label>Motif fictif<textarea id="raison-resa" maxlength="220" '+(correction?'required':'')+'></textarea></label><div class="outil">'+bouton((correction?'inverse-':'annulation-')+i,correction?'Contrepasser le règlement':'Confirmer l’annulation','primaire')+bouton('demande-'+i,'Retour')+'</div>');
+}
+function ficheFile(i){
+ const f=fileAttente[i],a=activites[f.activite],n=libres(f.activite);
+ const suite=closeResa(f.activite)?'<p>Inscriptions closes.</p>':!premier(f)?'<p>Traitez d’abord la première inscription pour cette séance.</p>':
+ (n<f.q?'<p class="avert">Places insuffisantes pour la demande complète. Aucune attribution partielle.</p>':
+ f.contact?bouton('convertir-'+i,'Créer la demande en attente','primaire'):bouton('contacter-'+i,'Simuler le contact manuel','primaire'))+
+ bouton('decline-'+i,'La famille renonce','lien');
+ montrer(a.nom,infoResa(f)+'<p>Inscription le '+f.inscription+' · '+quantite(f.q)+' souhaitée(s)</p><div class="outil">'+suite+'</div>');
+}
+function creerDemande(client,activite,q,origine){
+ if(!Number.isSafeInteger(q)||q<1||q>libres(activite)||closeResa(activite))return false;
+ const d={client,activite,q,statut:'En attente',regle:false,origine};
+ demandes.push(d);
+ razResa();
+ tracer(d,'Demande créée · '+quantite(q));
+ return true;
+}
+function ajouterFile(){
+ const client=+$('#client').value,activite=+$('#seance').value,q=+$('#nombre').value;
+ if(!$('#seance').value||!$('#nombre').reportValidity()||q<=libres(activite)||q>activites[activite].capacite||closeResa(activite))return;
+ if(filesActives().some(f=>f.client===client&&f.activite===activite)){
+  $('#erreur').textContent='Cette famille est déjà inscrite sur la liste de cette séance.';return;
+ }
+ fileAttente.push({client,activite,q,inscription:journalDate()});
+ razResa();fileVisible=true;
+ enregistrer('Liste d’attente · '+clients[client]+' · '+quantite(q)+' · aucune place décomptée');
+}
+function ajouterResume(){
+ const a=activites[$('#seance').value],q=+$('#nombre').value;
+ $('#erreur').textContent='';
+ $('#option-file').hidden=true;
+ $('#estimation').textContent=a&&Number.isSafeInteger(q)&&q>0?quantite(q)+' · '+prix(a.tarif*q)+' · '+libres(activites.indexOf(a))+' place(s) libre(s)':'';
 }
 function listeDevis(){
- return devis.map((d,i)=>'<button class="rang" data-action="devis-'+i+'">'+pastille('devis','lin')+'<span><strong>'+d.titre+'</strong><small>'+clients[d.client]+' · '+d.date+'</small></span>'+badge(d.etat,'miel')+'</button>').join('');
+ return devis.map((d,i)=>'<button class="rang" data-action="devis-'+i+'">'+pastille('devis','lin')+'<span><strong>'+d.titre+'</strong><small>'+clients[d.client]+' · '+d.date+'</small></span>'+badge(d.confirme?'Date confirmée':d.etat,'miel')+'</button>').join('');
 }
+// Les brouillons sont isolés du planning privé et des réservations.
+const themes=['Éveil','Créativité','Motricité','Parentalité','Autre'];
+let prochainModeleStats=0;
+modeles.forEach((m,i)=>{m.modeleStats=prochainModeleStats++;m.theme=themes[i];if(i===1)m.photo='02_Cafe_et_dessin'});
+const programme=activites.filter(a=>a.type==='atelier').map(a=>{
+ const m=modeles.find(t=>t.nom===a.nom);
+ a.modeleStats=m.modeleStats;
+ return {...m,...a,source:a};
+});
+let moisAt=1,vueAt=new URLSearchParams(location.search).get('vue')==='calendrier'?'calendrier':'catalogue';
+const nomMois=j=>civil(j).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'Europe/Paris'});
+const duMois=()=>programme.filter(a=>debutMois(a.jour)===moisAt).sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure));
+const brouillons=()=>duMois().filter(a=>!a.source);
+const photoLocale=photo=>photo?.startsWith('blob:');
+const sourcePhoto=photo=>photoLocale(photo)?photo:'../images/'+photo+'.webp';
+const imageAt=a=>'<img class="illustration" src="'+echapper(sourcePhoto(a.photo))+'" alt="'+echapper(images[a.photo]||a.nom)+'">';
+function champVisuel(m,photos=images){
+ const choix=Object.entries(photos);
+ if(photoLocale(m.photo))choix.push([m.photo,'Image locale']);
+ choix.push(['import','+ Insérer une photo…']);
+ return '<fieldset class="visuel-at"><legend>Visuel</legend>'+selectResa('photo','Image de présentation',choix,m.photo)+
+ '<input type="file" id="fichier-at" accept="image/jpeg,image/png,image/webp" hidden>'+
+ '<small id="aide-at">JPG, PNG ou WebP · 10 Mo maximum. L’image reste sur cet appareil jusqu’au rechargement.</small>'+
+ '<small id="etat-photo" role="status"></small><div id="preview-at"></div></fieldset>';
+}
+async function verifierPhoto(f){
+ if(f.size>10*1024*1024)throw Error('Cette image dépasse 10 Mo.');
+ const octets=new Uint8Array(await f.slice(0,12).arrayBuffer());
+ const signature=Array.from(octets,n=>n.toString(16).padStart(2,'0')).join('');
+ const formats={'image/jpeg':/^ffd8ff/,'image/png':/^89504e470d0a1a0a/,'image/webp':/^52494646.{8}57454250/};
+ if(!formats[f.type]?.test(signature))throw Error('Choisissez une image JPG, PNG ou WebP valide.');
+ const url=URL.createObjectURL(f);
+ try{
+  const img=new Image();
+  img.src=url;
+  await img.decode();
+  return url;
+ }catch{
+  URL.revokeObjectURL(url);
+  throw Error('Image illisible. Choisissez un autre fichier.');
+ }
+}
+function gererVisuel(m){
+ const select=$('#photo'),champ=$('#fichier-at'),etat=$('#etat-photo'),sauver=$('#edition .primaire');
+ let temporaire,selection=select.value;
+ function afficher(){
+  selection=select.value;
+  $('#preview-at').innerHTML=imageAt({photo:select.value,nom:'Aperçu du visuel choisi'});
+ }
+ function liberer(){
+  if(temporaire)URL.revokeObjectURL(temporaire);
+  temporaire=undefined;
+ }
+ fenetre.addEventListener('close',liberer,{once:true});
+ select.setAttribute('aria-describedby','aide-at');
+ select.onchange=()=>{
+  if(select.value==='import'){
+   select.value=selection;
+   champ.click();
+   return;
+  }
+  etat.textContent='';afficher();
+ };
+ afficher();
+ champ.onchange=async()=>{
+  const fichier=champ.files[0];
+  if(!fichier)return;
+  champ.value='';
+  champ.disabled=select.disabled=sauver.disabled=true;
+  etat.textContent='Vérification de l’image…';
+  try{
+   const url=await verifierPhoto(fichier);
+   if(!fenetre.open||!champ.isConnected){URL.revokeObjectURL(url);return}
+   if(temporaire)Array.from(select.options).find(o=>o.value===temporaire)?.remove();
+   liberer();
+   temporaire=url;
+   select.add(new Option('Nouvelle image locale',url),select.options.length-1);
+   select.value=url;
+   afficher();
+   etat.textContent='Image prête à enregistrer.';
+  }catch(err){
+   etat.textContent=err.message+' Le visuel précédent est conservé.';
+  }finally{
+   champ.disabled=select.disabled=sauver.disabled=false;
+  }
+ };
+ return ()=>{
+  if(select.value===temporaire)temporaire=undefined;
+  return select.value;
+ };
+}
+function alerteAt(a,ignore=a,source){
+ if(a.source)return '';
+ if(a.dateARevoir)return 'Jour absent du mois cible, date à confirmer';
+ if(a.jour<14)return 'Date passée';
+ if(fin(a)>1440)return 'Fin après minuit';
+ const autre=conflit(a,undefined,source);
+ if(autre)return 'Conflit avec '+autre.nom+' à '+autre.heure;
+ const voisin=programme.find(b=>!b.source&&b!==ignore&&b.jour===a.jour&&minutes(a.heure)<fin(b)&&minutes(b.heure)<fin(a));
+ return voisin?'Chevauchement avec '+echapper(voisin.nom)+' à '+voisin.heure:'';
+}
+// Les deux étapes sont liées à la cible choisie. Fermer la fenêtre abandonne le parcours.
+function doubleConfirmation(titre,objet,consequence,executer){
+ montrer('Supprimer '+titre+' ?', '<p class="sur">Confirmation 1 sur 2</p><h3>'+objet+'</h3><p>'+consequence+'</p>'+
+  '<div class="outil">'+bouton('garder','Conserver')+'<button class="btn" id="premiere">Confirmer la suppression</button></div>');
+ $('#premiere').onclick=()=>{
+  montrer('Dernière confirmation','<p class="sur">Confirmation 2 sur 2</p><h3>'+objet+'</h3>'+
+   '<p class="avert">Cette suppression sera définitive pour cette session de démonstration.</p>'+
+   '<div class="outil">'+bouton('garder','Conserver')+'<button class="btn primaire" id="definitive" disabled>Supprimer définitivement</button></div>');
+  const valider=$('#definitive');
+  valider.insertAdjacentHTML('beforebegin','<label class="accord-at"><input type="checkbox" id="accord">Je confirme mon choix.</label>');
+  $('#accord').onchange=e=>{valider.disabled=!e.target.checked};
+  valider.onclick=()=>{if($('#accord').checked)executer()};
+  $('#accord').focus();
+ };
+ $('#detail [data-action=garder]').focus();
+}
+function supprimerModele(i){
+ const m=modeles[i];
+ doubleConfirmation('ce modèle',echapper(m.nom),'Les séances et les brouillons existants resteront inchangés. Pour réutiliser le modèle plus tard, préférez l’archivage.',()=>{
+  modeles.splice(i,1);
+  enregistrer('Modèle supprimé · '+m.nom);
+ });
+}
+const libelleAt=a=>a.nom+' · '+date(a.jour)+' à '+a.heure;
+const inscritsAt=i=>demandesDe(i).filter(ouvert);
+const attenteAt=i=>filesActives().filter(f=>f.activite===i);
+const protegeeAt=i=>demandesDe(i).length>0||fileAttente.some(f=>f.activite===i);
+function gestionSeance(i){
+ const a=activites[i];
+ if(a.type!=='atelier')return '';
+ if(a.annulation){
+  const {motif,notifications}=a.annulation;
+  return '<p class="avert">Séance annulée · '+echapper(motif)+'</p><p>Notifications simulées · '+notifications.length+'<br>Aucun e-mail envoyé.</p>';
+ }
+ if(closeResa(i))return '';
+ return '<div class="histo">'+(protegeeAt(i)?bouton('annulerat-'+i,'Annuler la séance','lien danger'):bouton('effacerat-'+i,'Supprimer la séance','lien danger'))+'</div>';
+}
+function supprimerSeance(i){
+ const a=activites[i];
+ if(a.type!=='atelier'||closeResa(i)||protegeeAt(i))return;
+ doubleConfirmation('cette séance',libelleAt(a),'Aucune inscription liée. Ce créneau sera retiré du programme et du planning privé. Le modèle reste disponible.',()=>{
+  if(protegeeAt(i)||closeResa(i))return;
+  // Garder les indices des autres séances stables dans les dossiers des familles.
+  activites[i]={retiree:true};
+  const k=programme.findIndex(p=>p.source===a);
+  if(k>=0)programme.splice(k,1);
+  enregistrer('Séance supprimée · '+libelleAt(a));
+ });
+}
+function annulerSeance(i){
+ const a=activites[i];
+ if(a.type!=='atelier'||closeResa(i)||!protegeeAt(i))return;
+ const actives=inscritsAt(i),file=attenteAt(i);
+ const destinataires=[...new Set([...actives,...file].map(d=>d.client))];
+ const regles=demandesDe(i).filter(d=>d.regle);
+ montrer('Annuler la séance','<h3>'+libelleAt(a)+'</h3>'+
+  '<p>'+actives.length+' réservation(s) en cours · '+file.length+' inscription(s) en liste d’attente. Les inscriptions seront closes et le créneau sera libéré.</p>'+
+  (regles.length?'<p class="avert">Règlements conservés · '+prix(somme(regles,montant))+'. À traiter séparément.</p>':'')+
+  '<label>Motif destiné aux familles<textarea required maxlength="220" rows="3" id="motifat" placeholder="Exemple fictif uniquement"></textarea></label>'+
+  (destinataires.length?'<details class="histo" open><summary>Aperçu de l’e-mail · '+destinataires.length+' famille(s)</summary><p>Bonjour, la séance '+libelleAt(a)+' est annulée. <span id="messageat"></span></p></details><small>Un e-mail simulé par famille, liste d’attente comprise. Aucun envoi réel.</small>':'<p>Aucune famille à prévenir. L’historique sera conservé.</p>')+
+  '<div class="outil">'+bouton('garder','Conserver')+'<button class="btn primaire" id="confirmerat">Confirmer l’annulation</button></div>');
+ const motif=$('#motifat');
+ motif.oninput=()=>{if($('#messageat'))$('#messageat').textContent=motif.value};
+ $('#confirmerat').onclick=()=>{
+  motif.value=motif.value.trim();
+  if(!motif.reportValidity()||closeResa(i))return;
+  const texte=motif.value,horodatage=journalDate();
+  a.annulation={motif:texte,notifications:destinataires.map(client=>({client,date:horodatage}))};
+  for(const d of actives){
+   d.statut='Annulée';d.motif=texte;
+   (d.journal??=[]).unshift({date:horodatage,texte:'Séance annulée · notification simulée'});
+  }
+  for(const f of file)f.sortie='Séance annulée';
+  enregistrer('Séance annulée · '+libelleAt(a)+' · notifications simulées pour '+destinataires.length+' famille(s)');
+ };
+}
+const vuesAt=['catalogue','mois','archives','calendrier'];
+const deplacable=a=>!a.source||(!closeResa(activites.indexOf(a.source))&&!protegeeAt(activites.indexOf(a.source)));
+const etatAt=a=>a.source?(a.source.annulation?'Annulée':'Publiée'):alerteAt(a)?'Conflit':'Brouillon';
+function obstaclesAt(j){
+ return lignesJour(j,false).filter(a=>a.type!=='intervention'&&a.espace!=='maeva'&&!programme.some(p=>p.source===activites[a.i]&&a.type==='atelier'));
+}
+function choixModeles(j){
+ return modeles.map((m,i)=>m.archive?'':'<button class="choix-at" data-action="placer-'+i+'" data-date="'+j+'" draggable="true">'+
+  icone(m.ico)+'<span>'+echapper(m.nom)+'<small>'+m.duree+' min</small></span><span class="poignee" aria-hidden="true">⠿</span></button>').join('')||'<p>Aucun modèle actif.</p>';
+}
+function calendrierAt(){
+ const liste=duMois(),finDuMois=finMois(moisAt),nb=brouillons().length;
+ let grille=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(j=>'<strong>'+j+'</strong>').join('');
+ for(let j=lundi(moisAt);j<=lundi(finDuMois)+6;j++){
+  if(j<moisAt||j>finDuMois){grille+='<div class="autre-mois"></div>';continue}
+  const items=liste.filter(a=>a.jour===j),obstacles=obstaclesAt(j);
+  const description=[...items.map(a=>a.heure+' '+echapper(a.nom)+' '+etatAt(a)),...obstacles.map(a=>a.heure+' '+a.nom)].join(', ');
+  const signes=items.map(a=>etatAt(a)).concat(obstacles.map(()=>'Indisponible'));
+  grille+='<div class="case-at '+(j<14?'passee':'')+'" data-jour="'+j+'">'+
+   '<button class="date-at" data-action="datecal-'+j+'" aria-label="'+date(j)+' · '+(description||'Aucun atelier')+'"><span>'+numero(j)+'</span>'+
+   '<span class="points-at">'+signes.map(t=>'<i data-etat="'+t+'"></i>').join('')+'</span></button>'+
+   items.map(a=>'<button class="evt-at" data-etat="'+etatAt(a)+'" data-action="ouvrirat-'+programme.indexOf(a)+'" draggable="'+deplacable(a)+'">'+icone(a.ico)+'<span>'+a.heure+'<br>'+echapper(a.nom)+'</span></button>').join('')+
+   obstacles.map(a=>'<span class="evt-at" data-etat="Indisponible">'+a.heure+' · '+a.nom+'</span>').join('')+'</div>';
+ }
+ const legende=['Publiée','Brouillon','Conflit','Annulée','Indisponible'].map(t=>'<span><i data-etat="'+t+'"></i>'+t+'</span>').join('');
+ return '<section class="bloc calendrier-at"><div class="commandes"><div class="periodes">'+
+ '<button class="btn" data-action="moiscal-'+(moisAt-1)+'" aria-label="Mois précédent" '+(moisAt===1?'disabled':'')+'>‹</button><h2>'+nomMois(moisAt)+'</h2>'+
+ '<button class="btn" data-action="moiscal-'+(finDuMois+1)+'" aria-label="Mois suivant" '+(finDuMois===91?'disabled':'')+'>›</button></div>'+
+ bouton('voirat',nb?'Aperçu avant publication · '+nb+' brouillon'+(nb>1?'s':''):'Aperçu familles')+'</div>'+
+ '<div class="reserve-at"><small class="muted">Glissez un modèle sur une date ou sélectionnez directement un jour.</small><div class="palette-at">'+choixModeles(Math.max(14,moisAt))+'</div></div>'+
+ '<div class="cle-at">'+legende+'</div><div class="grille-at">'+grille+'</div><p class="muted">Sélectionnez une date pour consulter la journée ou ajouter un atelier.</p></section>';
+}
+function jourAt(j){
+ const seances=duMois().filter(a=>a.jour===j);
+ montrer(date(j),obstaclesAt(j).map(a=>'<p class="avert">'+a.heure+' – '+hh(fin(a))+' · '+a.nom+'</p>').join('')+
+ seances.map(a=>'<button class="rang" data-action="ouvrirat-'+programme.indexOf(a)+'">'+pastille(a.ico)+'<span>'+echapper(a.nom)+'<small>'+a.heure+' – '+hh(fin(a))+' · '+etatAt(a)+'</small></span>'+icone('fleche')+'</button>').join('')+
+ (j<14?'<p>Journée passée</p>':'<h3>Ajouter un atelier</h3><div class="palette-at">'+choixModeles(j)+'</div>'));
+}
+function ouvrirAt(i){
+ const a=programme[i],k=activites.indexOf(a.source);
+ montrer(echapper(a.nom),'<p>'+date(a.jour)+' · '+a.heure+' – '+hh(fin(a))+' · '+etatAt(a)+'</p>'+
+ (alerteAt(a)?'<p class="avert">'+alerteAt(a)+'</p>':'')+
+ (a.source&&!deplacable(a)&&!closeResa(k)?'<p>Déplacement verrouillé pour conserver les inscriptions et leur historique.</p>':'')+
+ '<div class="outil">'+(deplacable(a)?bouton('deplacerat-'+i,'Déplacer','primaire'):'')+
+ (a.source?.annulation?'':bouton('repeterat-'+i,'Dupliquer sur d’autres dates'))+
+ (a.source?bouton('seance-'+k,'Détail de la séance'):bouton('brouillon-'+i,'Modifier le brouillon'))+'</div>');
+}
+function programmerAt(m,j,operation){
+ const mouvement=operation==='deplacer',publie=mouvement&&m.source;
+ if(mouvement&&!deplacable(m))return;
+ const depart=Math.max(14,j);
+ const autres=new Set();
+ montrer(publie?'Déplacer la séance publiée':mouvement?'Déplacer le brouillon':'Planifier un atelier',
+ '<div class="aperçu outil">'+icone(m.ico)+'<strong>'+echapper(m.nom)+'</strong> · '+m.duree+' min</div>'+
+ '<form id="placement"><div class="champs"><label>Date<input id="datecal" type="date" min="2027-04-14" max="2027-06-30" value="'+iso(depart)+'" required></label>'+
+ '<label>Début<input type="time" id="heurecal" required value="'+(m.heure||'10:00')+'"></label></div>'+
+ (mouvement?'':'<label>Répétition<select id="rythme"><option value="unique">Une seule fois</option><option value="semaine">Chaque semaine</option><option value="choix">Dates au choix</option></select></label>'+
+ '<label id="limitecal" hidden>Jusqu’au (inclus)<input id="fincal" type="date" max="2027-06-30" value="'+iso(finMois(depart))+'"></label>'+
+ '<div id="autrescal" hidden><label>Ajouter une date<input type="date" id="pluscal" min="2027-04-14" max="2027-06-30"></label><button type="button" class="btn" id="inclurecal">Ajouter la date</button><small>Ajoutez chaque date à la liste avant de valider.</small></div>')+
+ '<div id="datescal" aria-live="polite"></div><p class="muted">'+(publie?'Le planning privé sera mis à jour immédiatement dans cette démonstration.':'Les brouillons restent modifiables avant publication. Les conflits bloquent la publication.')+'</p>'+
+ '<button class="btn primaire" id="sauvercal"></button></form>');
+ const form=$('#placement'),rythme=$('#rythme');
+ function verifier(){
+  const debut=depuisDate($('#datecal').value),heure=$('#heurecal').value;
+  const hebdo=rythme?.value==='semaine',choix=rythme?.value==='choix';
+  if(rythme){
+   $('#limitecal').hidden=!hebdo;$('#autrescal').hidden=!choix;
+   $('#fincal').disabled=!hebdo;$('#fincal').required=hebdo;$('#fincal').min=$('#datecal').value;
+   $('#pluscal').disabled=!choix;
+  }
+  const jours=new Set([debut]);
+  if(hebdo)for(let n=debut+7;n<=Math.min(91,depuisDate($('#fincal').value));n+=7)jours.add(n);
+  if(choix)for(const n of autres)jours.add(n);
+  const copies=[];
+  let bloque=choix&&!!$('#pluscal').value;
+  $('#datescal').innerHTML=[...jours].sort((x,y)=>x-y).map(n=>{
+   if(!(n>=14&&n<=91&&heure)){bloque=true;return ''}
+   const {source,dateARevoir,...valeurs}=m;
+   const a={...valeurs,jour:n,heure,type:'atelier',espace:'salle'};
+   const alerte=alerteAt(a,mouvement?m:a,publie);
+   if(alerte&&publie)bloque=true;
+   copies.push(a);
+   return '<div class="ligne"><span>'+date(n)+' · '+heure+(alerte?'<span class="erreur-at">'+alerte+'</span>':'')+'</span>'+
+    (choix&&n!==debut?'<button type="button" class="lien" data-oter="'+n+'">Retirer</button>':'')+'</div>';
+  }).join('');
+  $('#sauvercal').textContent=mouvement?'Confirmer le déplacement':'Créer '+copies.length+' brouillon'+(copies.length>1?'s':'');
+  $('#sauvercal').disabled=bloque;
+  return bloque?[]:copies;
+ }
+ if(rythme){
+  rythme.onchange=verifier;
+  $('#inclurecal').onclick=()=>{
+   const champ=$('#pluscal');
+   if(champ.value&&champ.reportValidity()){autres.add(depuisDate(champ.value));champ.value='';verifier()}
+  };
+  $('#datescal').onclick=e=>{if(e.target.dataset.oter){autres.delete(+e.target.dataset.oter);verifier()}};
+  $('#datecal').onchange=()=>{if($('#fincal').value<$('#datecal').value&&$('#datecal').value)$('#fincal').value=iso(finMois(depuisDate($('#datecal').value)));verifier()};
+ }
+ form.oninput=verifier;verifier();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const copies=verifier();
+  if(!copies.length)return;
+  if(mouvement){
+   if(!deplacable(m))return;
+   Object.assign(m,copies[0],{dateARevoir:false});
+   if(publie)Object.assign(m.source,{jour:m.jour,heure:m.heure});
+  }else programme.push(...copies);
+  moisAt=debutMois(copies[0].jour);
+  enregistrer(mouvement?'Séance déplacée · '+libelleAt(m):copies.length+' brouillon'+(copies.length>1?'s créés':' créé')+' · '+m.nom);
+ };
+}
+let glisseAt=null;
+function finGlisse(){
+ glisseAt=null;
+ document.querySelector('.cible-at')?.classList.remove('cible-at');
+}
+document.addEventListener('dragstart',e=>{
+ const b=e.target.closest('.calendrier-at [draggable=true]');
+ if(!b)return;
+ const [type,id]=b.dataset.action.split('-');
+ glisseAt={item:type==='placer'?modeles[id]:programme[id],mode:type==='placer'?'creer':'deplacer'};
+ e.dataTransfer.effectAllowed=type==='placer'?'copy':'move';
+ e.dataTransfer.setData('text/plain',b.dataset.action);
+});
+document.addEventListener('dragover',e=>{
+ if(!glisseAt)return;
+ const cible=e.target.closest('.case-at:not(.passee)');
+ document.querySelector('.cible-at')?.classList.remove('cible-at');
+ if(!cible)return;
+ e.preventDefault();cible.classList.add('cible-at');
+ e.dataTransfer.dropEffect=glisseAt.mode==='creer'?'copy':'move';
+});
+document.addEventListener('drop',e=>{
+ if(!glisseAt)return;
+ e.preventDefault();
+ const cible=e.target.closest('.case-at:not(.passee)');
+ const {item,mode}=glisseAt;
+ finGlisse();
+ if(cible)programmerAt(item,+cible.dataset.jour,mode);
+});
+document.addEventListener('dragend',finGlisse);
 function bibliotheque(){
- return '<div class="grille">'+modeles.map((a,i)=>bloc( 'Modèle '+(i+1),
- '<img class="illustration" src="../images/'+a.photo+'.webp" alt="'+images[a.photo]+'"><div class="aperçu outil">'+icone(a.ico)+'<strong>'+echapper(a.nom)+'</strong></div><p>'+echapper(a.texte)+'</p><p>'+echapper(a.age||'Âge à préciser')+' · '+a.duree+' min<br>'+a.capacite+' places · '+prix(a.tarif)+' par enfant</p><div class="outil">'+bouton('modele-'+i,'Modifier')+bouton('copie-'+i,'Dupliquer')+'</div>')).join('')+'</div>';
+ const onglets='<div class="switch onglets-at">'+[0,3,1,2].map(i=>'<button data-action="vueat-'+i+'" aria-pressed="'+(vueAt===vuesAt[i])+'">'+['Modèles','Programme mensuel','Archives','Calendrier'][i]+'</button>').join('')+'</div>';
+ if(vueAt==='calendrier')return onglets+calendrierAt();
+ if(vueAt==='mois')return onglets+programmeAt();
+ const archives=vueAt==='archives';
+ if(!modeles.some(m=>!!m.archive===archives))return onglets+bloc(archives?'Archives':'Bibliothèque',archives?'Aucun modèle archivé.':'Aucun modèle actif. Créez un modèle ou réactivez-en un depuis les archives.');
+ return onglets+'<div class="grille catalogue">'+modeles.map((a,i)=>!!a.archive!==archives?'':
+ '<article class="bloc">'+imageAt(a)+'<div class="corps-at"><div class="outil">'+pastille(a.ico)+'<h2>'+echapper(a.nom)+'</h2></div>'+
+ '<div class="outil">'+badge(a.theme,'lin')+'<small>'+echapper(a.age||'Âge à préciser')+'</small></div><p>'+echapper(a.texte)+'</p>'+
+ '<div class="donnees-at"><span>'+a.duree+' min</span><span>'+quantite(a.capacite)+'</span><span>'+prix(a.tarif)+' / enfant</span></div>'+
+ (archives?'':'<div class="outil">'+bouton('planifier-'+i,'Planifier','primaire')+bouton('modele-'+i,'Modifier','lien')+bouton('copie-'+i,'Dupliquer','lien')+'</div>')+
+ '<div class="outil gestion-at">'+bouton('archiveat-'+i,archives?'Réactiver':'Archiver','lien')+bouton('supmodele-'+i,'Supprimer','lien danger')+'</div></div></article>').join('')+'</div>';
+}
+function programmeAt(){
+ const lignes=duMois(),nb=brouillons().length,publiees=lignes.filter(a=>a.source&&!a.source.annulation).length;
+ const corrections=lignes.filter(a=>alerteAt(a)).length;
+ return bloc('Programme <em>mensuel</em>',
+ '<div class="commandes">'+selectResa('moisat','Mois du programme',[1,31,62].map(j=>[j,nomMois(j)]),String(moisAt))+
+ (moisAt<62&&publiees?bouton('report','Dupliquer vers '+nomMois(finMois(moisAt)+1)):'')+(nb?bouton('filtreat','Brouillons uniquement','lien'):'')+'</div>'+
+ '<p class="muted">'+nb+' brouillon'+(nb>1?'s':'')+' · '+publiees+(publiees>1?' séances publiées':' séance publiée')+' dans la démo.'+(corrections?' <strong class="erreur-at">'+corrections+' à corriger avant publication.</strong>':'')+'</p>'+
+ lignes.map(a=>{
+  const erreur=alerteAt(a),i=programme.indexOf(a);
+  return '<button class="rang ligne-at '+(a.source?'enligne':'')+'" data-action="'+(a.source?'seance-'+activites.indexOf(a.source):'brouillon-'+i)+'">'+pastille(a.ico,a.source?'sauge':'miel')+
+   '<span><strong>'+echapper(a.nom)+'</strong><small>'+date(a.jour)+' · '+a.heure+' – '+hh(fin(a))+'</small>'+
+   '<small>'+prix(a.tarif)+' / enfant · '+(a.source?places(activites.indexOf(a.source))+' / '+a.capacite+' places occupées':quantite(a.capacite))+'</small>'+
+   (erreur?'<strong class="erreur-at">'+erreur+' · Modifier</strong>':'')+'</span>'+
+   (a.source?.annulation?badge('Annulée'):a.source?badge('Publiée','sauge'):badge(erreur?'À corriger':'Brouillon',erreur?'rose':'miel'))+icone('fleche')+'</button>';
+ }).join(''),bouton('voirat',nb?'Aperçu avant publication':'Aperçu familles','primaire'));
+}
+function reporterAt(){
+ const cible=finMois(moisAt)+1;
+ const copies=duMois().filter(a=>a.source&&!a.source.annulation).map(a=>{
+  const {source,...copie}=a;
+  return {...copie,jour:Math.min(finMois(cible),cible+numero(a.jour)-1),dateARevoir:numero(a.jour)>numero(finMois(cible))};
+ });
+ montrer('Préparer '+nomMois(cible),'<p>Les séances publiées de '+nomMois(moisAt)+' seront copiées aux mêmes numéros de jour et horaires. Vérifiez les jours de la semaine. Un jour absent du mois cible sera proposé au dernier jour et devra être confirmé.</p><p>Aucune réservation, liste d’attente ou donnée de règlement ne sera reprise.</p>'+
+ copies.map(a=>'<div class="rang">'+icone(a.ico)+'<span>'+echapper(a.nom)+'<small>'+date(a.jour)+' · '+a.heure+'</small></span></div>').join('')+
+ '<button id="copierat" class="btn primaire">Créer les brouillons</button>');
+ $('#copierat').onclick=()=>{
+  programme.push(...copies);moisAt=cible;
+  enregistrer(copies.length+' brouillon(s) créé(s) · vérifiez les dates et les conflits');
+ };
+}
+function apercuAt(){
+ const liste=brouillons(),bloque=liste.some(a=>alerteAt(a));
+ montrer('Aperçu familles · '+nomMois(moisAt),
+ '<p>Projection du programme après publication. Seuls les ateliers figurent ici.</p>'+
+ duMois().filter(a=>!a.source?.annulation).map(a=>'<div class="rang">'+pastille(a.ico)+'<span><strong>'+echapper(a.nom)+'</strong><small>'+date(a.jour)+' · '+a.heure+' · '+a.duree+' min</small><small>'+echapper(a.age||'')+' · '+prix(a.tarif)+' par enfant</small></span></div>').join('')+
+ (bloque?'<p class="avert">Publication bloquée. Corrigez les séances signalées dans le programme.</p>':liste.length?'<p>Les brouillons rejoindront le planning de démonstration. Aucun envoi ni changement en ligne.</p>'+bouton('publierat','Simuler la publication du mois','primaire'):'<p>Aucun brouillon à publier.</p>'));
+}
+function publierAt(){
+ const liste=brouillons();
+ if(!liste.length||liste.some(a=>alerteAt(a)))return;
+ for(const a of liste){
+  a.source={...a,nom:echapper(a.nom)};
+  activites.push(a.source);
+ }
+ enregistrer('Publication simulée · '+nomMois(moisAt)+' · '+liste.length+' nouvelle(s) séance(s) dans le planning privé');
 }
 function historiqueHTML(){
  return bloc('Historique des actions',historique.map(h=>'<div class="rang"><span>Gérante démo · '+h.date+'<br>'+echapper(h.texte)+'</span></div>').join('')||'<p>Les actions de cette session apparaîtront ici.</p>');
 }
+// Textes fictifs pour illustrer les fiches publiques.
+const textesSoins=['Un moment de calme pour tout le corps, au rythme de gestes lents et enveloppants.', 'Une pause dédiée au dos, aux épaules et à la nuque, avec des gestes adaptés à vos préférences.', 'Un massage des pieds, des talons aux orteils, pour savourer un moment de détente.'];
+
+const prestations=[activites[1],activites[5],{...activites[5],nom:'Massage des pieds'}]
+ .map(({nom,duree,tarif},idSoin)=>({nom,nomPublic:nom,descriptif:textesSoins[idSoin],duree,tarif,type:'massage',espace:'maeva',ico:'massages',capacite:1}));
+let jourSoin=14,filtreSoin='tout',dateSoin=false;
+const verrouSoin=i=>closeResa(i)||protegeeAt(i);
+function semaineSoins(){
+ const premier=Math.max(1,lundi(jourSoin)),dernier=Math.min(91,lundi(jourSoin)+6);
+ const jours=Array.from({length:dernier-premier+1},(_,k)=>premier+k);
+ const lignes=jours.flatMap(j=>lignesJour(j,false).filter(a=>a.type==='massage'||(a.type==='blocage'&&a.espace!=='salle')));
+ const joursHTML=jours.map(j=>{
+  const n=lignes.filter(a=>a.jour===j&&a.type==='massage').length;
+  const nom=civil(j).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'});
+  return '<button data-action="joursoin-'+j+'" aria-pressed="'+(dateSoin&&j===jourSoin)+'" aria-label="'+date(j)+' · '+n+' créneau(s)">'+nom+'<strong>'+numero(j)+'</strong><i class="'+(n?'occupe':'')+'"></i></button>';
+ }).join('');
+ const filtres=[['tout','Tous les statuts'],['Disponible','Disponibles'],['En attente','À valider'],['Confirmée','Confirmés'],['blocage','Indisponibilités']];
+ const visibles=lignes.filter(a=>(!dateSoin||a.jour===jourSoin)&&(filtreSoin==='tout'||(a.type==='blocage'?'blocage':etatMassage(a.i))===filtreSoin));
+ const contenu=jours.map(j=>{
+  const liste=visibles.filter(a=>a.jour===j);
+  if(!liste.length)return '';
+  return '<h3 class="date-soin">'+date(j)+'</h3>'+liste.map(a=>{
+   const debut='<span class="heure">'+a.heure+'<small>'+hh(fin(a))+'</small></span>';
+   if(a.type==='blocage')return '<button class="rang rdv-soin" data-action="blocage-'+a.i+'">'+debut+'<span>'+a.nom+'<small>'+espaces[a.espace]+'</small></span>'+badge('Indisponible','lin')+'</button>';
+   const d=demandesDe(a.i).find(ouvert),etat=etatMassage(a.i);
+   return '<button class="rang rdv-soin" data-action="seance-'+a.i+'">'+debut+'<span><strong>'+a.nom+'</strong><small>'+(d?clients[d.client]+' · ':'')+a.duree+' min · '+prix(a.tarif)+'</small><small>Marge jusqu’à '+hh(fin(a)+30)+'</small></span>'+
+    badge(etat,etat==='Disponible'?'sauge':etat==='En attente'?'miel':'rose')+'</button>';
+  }).join('');
+ }).join('');
+ return '<div class="commandes"><div class="periodes"><button class="btn" data-action="semsoin-'+(premier-1)+'" aria-label="Semaine précédente" '+(premier===1?'disabled':'')+'>‹</button>'+
+ '<h2>'+court(premier)+' – '+court(dernier)+'</h2><button class="btn" data-action="semsoin-'+(dernier+1)+'" aria-label="Semaine suivante" '+(dernier===91?'disabled':'')+'>›</button></div>'+
+ bouton('refsoin','Aujourd’hui','lien')+'</div><div class="jours-soin">'+joursHTML+'</div>'+
+ '<div class="filtres-soin">'+selectResa('statutsoin','Filtrer les créneaux',filtres,filtreSoin)+bouton('toussoins','Toute la semaine','lien')+'</div>'+
+ (contenu||'<p>Aucun créneau pour cette sélection.</p>')+
+ (dateSoin&&jourSoin>=14?bouton('creneausoin','+ Créneau le '+court(jourSoin)):'');
+}
+function massages(){
+ const catalogue='<img class="photo-soin" src="../images/08_Massage.webp" alt="Espace de massage de Maëva">'+
+ prestations.map((a,i)=>'<div class="presta-soin"><div class="outil">'+pastille('massages','sauge')+'<div><strong>'+a.nom+'</strong><small class="muted">'+a.duree+' min · '+prix(a.tarif)+'</small></div></div>'+
+ (a.descriptif?'<p class="texte-soin">'+echapper(a.descriptif)+'</p>':'')+
+ '<div class="outil">'+bouton('creneausoin-'+i,'+ Créneau')+bouton('presta-'+i,'Modifier','lien')+'</div></div>').join('');
+ return '<div class="soins"><div>'+bloc('Agenda de <em>Maëva</em>',
+ '<p class="muted">30 minutes réservées après chaque massage. La garde reste fermée.</p>'+semaineSoins())+'</div><div>'+
+ bloc('Prestations',catalogue,bouton('presta','+ Ajouter','lien'))+'</div></div>';
+}
+function editerSoin(i){
+ const m=prestations[i];
+ montrer(m?'Modifier le massage':'Nouveau massage','<form id="prestation"><label>Nom du massage<input id="nomsoin" required maxlength="55"></label>'+
+ '<label>Descriptif du massage<textarea rows="4" maxlength="500" id="descsoin" aria-describedby="aidesoin" placeholder="Décrivez le déroulement et l’ambiance du massage…"></textarea></label>'+
+ '<small id="aidesoin">Texte destiné à la page Massages. La maquette du site utilise des exemples fixes.<span class="compteur"><output id="nbsoin"></output> / 500</span></small>'+
+ '<div class="champs"><label>Durée en minutes<input id="dureesoin" type="number" required min="1" max="1410" value="'+(m?.duree??'')+'"></label>'+
+ '<label>Tarif en euros<input id="prixsoin" type="number" required min="0" step="0.01" value="'+(m?m.tarif/100:'')+'"></label></div>'+
+ '<p class="muted">Les changements s’appliquent aux prochains créneaux créés. Les rendez-vous existants gardent leur durée et leur tarif.</p>'+
+ '<button class="btn primaire">Enregistrer</button></form>');
+ const nom=$('#nomsoin'),desc=$('#descsoin');
+ nom.value=m?.nomPublic??'';
+ desc.value=m?.descriptif??'';
+ desc.oninput=()=>{$('#nbsoin').textContent=desc.value.length};
+ desc.oninput();
+ nom.oninput=()=>nom.setCustomValidity('');
+ $('#prestation').onsubmit=e=>{
+  e.preventDefault();
+  const titre=echapper(nom.value.trim()),tarif=Math.round(100*$('#prixsoin').value);
+  if(!titre||prestations.some((s,k)=>i!==k&&cle(s.nom)===cle(titre))){
+   nom.setCustomValidity(titre?'Ce massage existe déjà.':'Indiquez un nom.');nom.reportValidity();return;
+  }
+  if(!Number.isSafeInteger(tarif)){ $('#prixsoin').value='';$('#prixsoin').reportValidity();return }
+  prestations[i??prestations.length]={...prestations[0],nom:titre,nomPublic:nom.value.trim(),descriptif:desc.value.trim(),tarif,duree:+$('#dureesoin').value};
+  enregistrer('Prestation enregistrée · '+nom.value.trim());
+ };
+}
+function creneauSoin(choix=0,index){
+ const actuel=activites[index];
+ if(actuel&&verrouSoin(index))return;
+ const j=actuel?.jour??Math.max(14,jourSoin);
+ montrer(actuel?'Déplacer le créneau':'Nouveau créneau de massage','<form id="creneausoin">'+
+ (actuel?'<h3>'+actuel.nom+'</h3>':'<label>Massage'+selectResa('typesoin','Massage',prestations.map((s,i)=>[i,s.nom]),String(choix))+'</label>')+
+ '<div class="champs"><label>Date<input type="date" id="datesoin" required min="2027-04-14" max="2027-06-30" value="'+iso(j)+'"></label>'+
+ '<label>Début<input type="time" id="debutsoin" required value="'+(actuel?.heure||'')+'"></label></div>'+
+ '<div class="fiche-info" id="resumesoin" role="status"></div><div id="erreursoin" class="avert" role="alert"></div>'+
+ '<div class="outil"><button class="btn primaire" id="sauversoin">'+(actuel?'Confirmer le déplacement':'Créer le créneau')+'</button></div></form>');
+ const form=$('#creneausoin');
+ function verifier(){
+  const soin=actuel||prestations[$('#typesoin').value],heure=$('#debutsoin').value;
+  const a={...soin,jour:depuisDate($('#datesoin').value),heure};
+  const valide=heure&&a.jour>=14&&a.jour<=91;
+  const limite=fin(a)+marge(a),autre=valide&&conflit(a,undefined,actuel);
+  let erreur='';
+  if(valide&&limite>1440)erreur='Le soin et sa marge doivent tenir dans la journée.';
+  else if(autre)erreur='Conflit avec '+autre.nom+' · '+autre.heure+' – '+hh(fin(autre)+marge(autre))+(marge(autre)?' (marge incluse)':'')+'.';
+  $('#resumesoin').innerHTML=soin.duree+' min · '+prix(soin.tarif)+' · Maëva'+(valide&&limite<=1440?'<p>Fin du massage à <strong>'+hh(fin(a))+'</strong><br>Marge de 30 min jusqu’à <strong>'+hh(limite)+'</strong></p>':'<br>Prévoir 30 minutes après le soin.');
+  $('#erreursoin').innerHTML=erreur;
+  $('#sauversoin').disabled=!!erreur||!valide;
+  return erreur||!valide?null:a;
+ }
+ form.oninput=form.onchange=verifier;verifier();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const a=verifier();
+  if(!a||(actuel&&verrouSoin(index)))return;
+  activites[index??activites.length]=a;
+  jourSoin=jour=a.jour;filtreSoin='tout';categorie='tout';
+  enregistrer((actuel?'Créneau déplacé':'Créneau ajouté')+' · '+date(a.jour)+' à '+a.heure);
+ };
+}
+function actionsSoin(i){
+ if(activites[i].type!=='massage'||verrouSoin(i))return '';
+ return '<div class="outil histo">'+bouton('bougersoin-'+i,'Déplacer')+bouton('retirersoin-'+i,'Supprimer le créneau','lien danger')+'</div>';
+}
 function etatMassage(i){
- return demandesDe(i).find(d=>d.statut!=='Refusée')?.statut||'Disponible';
+ return demandesDe(i).find(d=>!['Refusée','Annulée'].includes(d.statut))?.statut||(closeResa(i)?'Inscriptions closes':'Disponible');
+}
+// Les coordonnées de démonstration ne sont ni joignables ni persistantes.
+const familles=clients.map((nom,i)=>({
+ compte:i<8,creationStats:[2,8,14][i],mail:cle(nom.split(' ')[0])+'@example.invalid',tel:'06 XX XX XX 0'+(i+1),
+ enfants:[['Lou','Milo'],['Inès'],['Noé'],['Alba'],['Léon'],[],['Lila'],[],[]][i]
+}));
+let famille=0,critere='',origineFamille='',ficheOuverte=false;
+const dossiers=i=>demandes.filter(d=>d.client===i).sort((a,b)=>{
+ const x=activites[a.activite],y=activites[b.activite];
+ return x.jour-y.jour||x.heure.localeCompare(y.heure);
+});
+const typeFamille=f=>f.compte?'Compte en ligne':'Fiche manuelle';
+function avatar(i){
+ const lettres=clients[i].split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+ return '<span aria-hidden="true" class="pastille '+['rose','sauge','miel','lin'][i%4]+'">'+lettres+'</span>';
+}
+function resultatsFamilles(){
+ return familles.map((f,i)=>i).filter(i=>{
+  const f=familles[i];
+  return (!origineFamille||origineFamille===(f.compte?'web':'cafe'))&&
+   cle([clients[i],f.mail,f.tel,...dossiers(i).map(references)].join(' ')).includes(cle(critere.trim()));
+ });
+}
+function listeFamilles(ids){
+ return '<small class="muted" role="status">'+ids.length+' fiche'+(ids.length>1?'s':'')+'</small>'+
+ (ids.map(i=>'<button class="rang" data-action="client-'+i+'" aria-pressed="'+(famille===i)+'">'+avatar(i)+'<span><strong>'+clients[i]+'</strong><small>'+typeFamille(familles[i])+'</small></span>'+icone('fleche')+'</button>').join('')||'<p>Aucune famille trouvée.</p>')+
+ (critere||origineFamille?'<button class="lien" data-action="toutvoir">Afficher toutes les familles</button>':'');
+}
+function dossierFamille(i){
+ if(i===undefined)return '<p>Modifiez la recherche ou créez une fiche manuelle.</p>';
+ const f=familles[i],liste=dossiers(i),actives=liste.filter(ouvert),passees=liste.filter(d=>!ouvert(d));
+ const file=filesActives().filter(d=>d.client===i),projets=devis.filter(d=>d.client===i);
+ const solde=somme(liste.filter(d=>facturable(d)&&!d.regle),montant);
+ const ligne=d=>{
+  const a=activites[d.activite];
+  return '<button class="rang" data-action="demande-'+demandes.indexOf(d)+'">'+pastille(a.ico,'lin')+'<span><strong>'+a.nom+'</strong><small>'+court(a.jour)+' · '+a.heure+' · '+quantite(d.q)+'</small><small>'+references(d)+' · '+prix(montant(d))+' · '+paiement(d)+'</small></span>'+statut(d)+'</button>';
+ };
+ return '<button class="lien retour-fam" data-action="annuaire">← Toutes les familles</button>'+
+ '<div class="identite">'+avatar(i)+'<div><h2 tabindex="-1">'+clients[i]+'</h2>'+badge(typeFamille(f),f.compte?'sauge':'lin')+'</div></div>'+
+ '<div class="ligne coord"><span>'+echapper(f.mail)+'<br>'+echapper(f.tel)+'</span>'+bouton('editionfam-'+i,'Modifier')+'</div>'+
+ '<details class="enfants"><summary>Enfants ('+f.enfants.length+')</summary>'+(f.enfants.map(n=>'<span class="insigne lin">'+n+'</span>').join(' ')||'Aucun profil renseigné.')+'</details>'+
+ '<div class="ligne"><h3>Réservations ('+actives.length+')</h3>'+bouton('reserverfam-'+i,'+ Réservation','primaire')+'</div>'+
+ (actives.map(ligne).join('')||'<p class="muted">Aucune réservation en cours.</p>')+
+ '<div class="ligne solde"><span>À régler sur place</span><strong>'+prix(solde)+'</strong></div>'+
+ '<h3>Liste d’attente ('+file.length+')</h3>'+file.map(d=>{
+  const a=activites[d.activite];
+  return '<button class="rang" data-action="file-'+fileAttente.indexOf(d)+'">'+pastille(a.ico,'miel')+'<span>'+a.nom+'<small>'+court(a.jour)+' · '+a.heure+' · '+quantite(d.q)+'</small></span>'+icone('fleche')+'</button>';
+ }).join('')+'<h3>Devis ('+projets.length+')</h3>'+projets.map(d=>'<button class="rang" data-action="devis-'+devis.indexOf(d)+'">'+pastille('devis','sauge')+'<span>'+d.titre+'<small>'+d.date+'</small></span>'+badge(d.confirme?'Date confirmée':d.etat,'lin')+'</button>').join('')+
+ '<details class="histo"><summary>Historique des réservations ('+passees.length+')</summary>'+(passees.map(ligne).join('')||'Aucune réservation passée.')+'</details>';
+}
+function annuaire(){
+ const ids=resultatsFamilles();
+ if(!ids.includes(famille)){famille=ids[0];ficheOuverte=false}
+ return '<div class="familles '+(ficheOuverte?'ouverte':'')+'"><section class="bloc"><h2>Les <em>familles</em></h2>'+
+ '<input type="search" id="rechfam" aria-label="Nom, e-mail, téléphone ou référence" placeholder="Nom, e-mail, téléphone, réf…" value="'+echapper(critere)+'">'+
+ selectResa('origfam','Type de fiche',[['','Toutes les fiches'],['web','Comptes en ligne'],['cafe','Fiches manuelles']],origineFamille)+
+ '<div id="listefam">'+listeFamilles(ids)+'</div></section><section class="bloc" id="dossier">'+dossierFamille(famille)+'</section></div>';
+}
+function filtrerFamilles(){
+ ficheOuverte=false;$('.familles').classList.remove('ouverte');
+ critere=$('#rechfam').value;origineFamille=$('#origfam').value;
+ const ids=resultatsFamilles();
+ if(!ids.includes(famille))famille=ids[0];
+ $('#listefam').innerHTML=listeFamilles(ids);
+ $('#dossier').innerHTML=dossierFamille(famille);
+}
+function editerFamille(i){
+ const f=familles[i];
+ montrer(f?'Modifier la fiche':'Nouvelle fiche manuelle',
+ '<p>Utilisez uniquement des exemples fictifs. Aucun compte ne sera créé.</p><form id="formfam" autocomplete="off">'+
+ '<label>Prénom et nom fictifs<input id="nomfam" maxlength="45" required value="'+(clients[i]||'')+'" placeholder="Anna P."></label>'+
+ '<label>E-mail fictif en @example.invalid<input type="email" id="mailfam" maxlength="70" required pattern=".+@example[.]invalid" value="'+(f?.mail||'')+'" placeholder="anna@example.invalid"></label>'+
+ '<label>Téléphone masqué · deux derniers chiffres<input id="telfam" required pattern="[0-9]{2}" maxlength="2" inputmode="numeric" value="'+(f?.tel.slice(-2)||'')+'" placeholder="10"></label>'+
+ '<p class="avert" role="alert" id="errfam"></p><button class="btn primaire">'+(f?'Enregistrer':'Créer la fiche')+'</button></form>');
+ $('#formfam').onsubmit=e=>{
+  e.preventDefault();
+  const nom=$('#nomfam').value.trim(),mail=$('#mailfam').value.toLowerCase(),tel='06 XX XX XX '+$('#telfam').value;
+  if(!/^[\p{L}][\p{L} .’'-]*$/u.test(nom)){$('#errfam').textContent='Vérifiez le nom fictif.';return}
+  if(familles.some((autre,k)=>i!==k&&autre.mail===mail)){
+   $('#errfam').textContent='Cet e-mail figure déjà dans l’annuaire. Recherchez la fiche existante.';return;
+  }
+  famille=i??familles.length;
+  familles[famille]={...(f||{compte:false,enfants:[]}),mail,tel};
+  clients[famille]=nom;
+  critere=origineFamille='';ficheOuverte=true;
+  enregistrer('Fiche n° '+(famille+1)+(f?' modifiée':' créée sans compte'));
+  $('#dossier h2').focus({preventScroll:true});scrollTo(0,0);
+ };
+}
+// Simulateur isolé en lecture seule. Ces plages ne sont jamais des disponibilités réelles.
+const plagesGarde=[
+ {jour:14,heure:'11:30',duree:60,capacite:3,attente:1,confirme:0},
+ {jour:15,heure:'11:00',duree:30,capacite:3,attente:0,confirme:1},
+ {jour:16,heure:'14:00',duree:30,capacite:2,attente:1,confirme:0},
+ {jour:37,heure:'14:00',duree:60,capacite:3,attente:0,confirme:0}
+];
+const enfantsGarde=n=>n+' enfant'+(n>1?'s':'');
+const plageGarde=a=>plagesGarde.find(p=>p.jour===a.jour&&minutes(p.heure)<=minutes(a.heure)&&fin(p)>=fin(a));
+const libresGarde=p=>p.capacite-p.attente-p.confirme;
+const fermetureGarde=a=>indispos.some(b=>b.espace==='lieu'&&b.jour===a.jour&&minutes(a.heure)<fin(b)&&minutes(b.heure)<fin(a));
+const horaireDate=a=>date(a.jour)+' · '+a.heure+' – '+hh(fin(a));
+function garde(){
+ const massages=activites.map((a,i)=>[i,a]).filter(([i,a])=>a.type==='massage'&&!closeResa(i))
+  .sort(([,a],[,b])=>a.jour-b.jour||a.heure.localeCompare(b.heure));
+ const options=massages.map(([i,a])=>[i,court(a.jour)+' · '+a.heure+' · '+a.nom]);
+ const exemple=massages.find(([i])=>libres(i)>0)??massages[0];
+ const type='<fieldset class="type-garde"><legend>Type de soin</legend>'+
+ ['Massage de Maëva','Soin externe'].map((t,i)=>'<label><input type="radio" name="typegarde" value="'+i+'" '+(!i?'checked':'')+'>'+icone(i?'intervenants':'massages')+t+'</label>').join('')+'</fieldset>';
+ const interne='<div id="interne-garde"><label>Créneau du planning privé'+selectResa('massage-garde','Créneau du planning privé',options,String(exemple?.[0]))+'</label><small class="muted" id="details-garde"></small></div>';
+ const externe='<div id="externe-garde" hidden><label>Intervenant déclaré'+selectResa('partenaire-garde','Intervenant déclaré',[...partenaires.flatMap((p,i)=>p.soin&&!p.archive?[[i,echapper(p.nom)+' · partenaire fictif']]:[]),['autre','Autre partenaire fictif'] ],'')+'</label>'+
+ '<label>Date du soin<input type="date" id="date-garde" required min="2027-04-14" max="2027-06-30" value="2027-04-14"></label>'+
+ '<div class="champs"><label>Heure de début<input type="time" id="heure-garde" required value="11:30"></label><label>Durée en minutes<input type="number" id="duree-garde" min="1" max="1440" required value="60"></label></div>'+
+ '<label class="controle-garde"><input type="checkbox" id="verifie-garde">Horaire vérifié avec le partenaire fictif</label><small class="muted">Le partenaire gère le rendez-vous. Seule la garde est étudiée ici.</small></div>';
+ const parametres=type+interne+externe+'<label>Nombre d’enfants'+selectResa('nombre-garde','Nombre d’enfants',[1,2,3,4].map(n=>[n,enfantsGarde(n)]),'2')+'</label>'+
+ '<label class="controle-garde"><input type="checkbox" id="absence-garde">Simuler l’absence de la personne qualifiée</label>';
+ const conditions='<details class="histo"><summary>Conditions à valider avant ouverture</summary><ul><li>Âges et conditions d’accueil</li><li>Capacité et encadrement qualifié</li><li>Assurance et cadre légal</li><li>Organisation et disponibilités de l’équipe</li></ul></details>';
+ return '<div class="fermee-garde">'+pastille('garde','lin')+'<div><strong>Réservations fermées</strong><small class="muted">Simulation uniquement · Les effectifs, horaires et capacités sont fictifs. Aucun rendez-vous ne sera modifié.</small></div></div>'+
+ '<div id="simulateur-garde" class="colonnes">'+bloc('Garde pendant <em>le soin</em>',parametres)+
+ bloc('Vérification <em>de la garde</em>','<div id="resultat-garde" role="status" aria-live="polite"></div>'+conditions)+'</div>';
+}
+function verifierGarde(){
+ const externe=$('#externe-garde'),partenaire=$('input[name=typegarde]:checked').value==='1';
+ externe.hidden=!partenaire;
+ $('#interne-garde').hidden=partenaire;
+ const cible=$('#resultat-garde'),n=+$('#nombre-garde').value,absent=$('#absence-garde').checked;
+ const index=$('#massage-garde').value;
+ const a=partenaire?{jour:depuisDate($('#date-garde').value),heure:$('#heure-garde').value,duree:+$('#duree-garde').value}:activites[index];
+ if(!a||(partenaire&&([...externe.querySelectorAll('input')].some(e=>!e.validity.valid)||fin(a)>1440))){
+  cible.textContent=partenaire?'Vérifiez la date et les horaires. Le soin doit se terminer dans la journée.':'Aucun créneau de massage à étudier.';return;
+ }
+ const p=plageGarde(a),ferme=fermetureGarde(a),couvert=!!p&&!absent;
+ const verifie=!partenaire||$('#verifie-garde').checked;
+ if(!partenaire){
+  const d=demandesDe(+index).find(ouvert);
+  $('#details-garde').textContent=(d?'Exemple lié à une demande '+d.statut.toLowerCase()+'. ':'')+'La garde se termine à '+hh(fin(a))+'. La marge de Maëva jusqu’à '+hh(fin(a)+30)+' ne prolonge pas la garde.';
+ }
+ const place=p&&libresGarde(p)>=n;
+ const ligne=(titre,ok,texte)=>'<div class="ligne-garde">'+badge(ok?'Oui':'Non',ok?'sauge':'miel')+'<div><strong>'+titre+'</strong><small class="muted">'+texte+'</small></div></div>';
+ const controles=ligne('Présence qualifiée',couvert,couvert?'Toute la durée du soin est couverte dans cet exemple.':absent?'Absence simulée.':'Aucune plage fictive ne couvre tout le soin.')+
+ ligne('Capacité suffisante',place,p?libresGarde(p)+' sur '+p.capacite+' places libres · '+p.attente+' en attente · '+p.confirme+' confirmée(s)':'Capacité non renseignée pour cette période.')+
+ (ferme?ligne('Lieu disponible',false,'Une indisponibilité concerne tout le lieu.'):'')+
+ (partenaire?ligne('Horaire vérifié',verifie,verifie?'Vérification manuelle simulée.':'Vérifier les horaires avec le partenaire.'):'');
+ const compatible=couvert&&place&&!ferme;
+ let bilan=compatible?(verifie?'À valider manuellement':'Horaire à vérifier'):'Garde indisponible';
+ let suite=partenaire?'Le soin reste géré par le partenaire.':'Massage et garde devront être validés ensemble.';
+ if(!compatible){
+  const possible=b=>{const plage=plageGarde(b);return plage&&libresGarde(plage)>=n&&!fermetureGarde(b)&&(!absent||b.jour!==a.jour||minutes(b.heure)>=fin(a)||fin(b)<=minutes(a.heure))};
+  const candidats=partenaire?plagesGarde.map(b=>({...b,duree:a.duree})):activites.filter((b,i)=>b.type==='massage'&&b.idSoin===a.idSoin&&b.duree===a.duree&&b.tarif===a.tarif&&libres(i)>0);
+  const autre=candidats.filter(possible).sort((x,y)=>x.jour-y.jour||x.heure.localeCompare(y.heure))[0];
+  suite=autre?'Autre horaire à proposer · '+horaireDate(autre)+(partenaire?' (à vérifier avec le partenaire).':'.'):'Aucun autre horaire compatible dans les exemples.';
+ }
+ cible.innerHTML='<div class="tarif-garde"><strong>'+horaireDate(a)+'</strong><div class="ligne"><span>'+enfantsGarde(n)+' × 10 €</span><strong>'+prix(n*1000)+'</strong></div><small>Forfait garde pour toute la durée du soin · '+a.duree+' min</small></div>'+
+ controles+'<div class="bilan-garde '+(compatible&&verifie?'sauge':'miel')+'"><strong>'+bilan+'</strong><small>'+suite+'</small></div>';
+}
+// Les annonces informatives sont distinctes des activités réservables.
+const partenaires=[
+ {nom:'Manucure',specialite:'Soin des mains',soin:true,photo:'10_Manucure',texte:'Une pause beauté pour prendre soin de ses mains et choisir une nouvelle couleur de vernis.'},
+ {nom:'Rencontre parents',specialite:'Premières lectures',soin:false,photo:'03_Bar',texte:'Échanger avec une intervenante sur les premières lectures en famille.'}
+];
+const annonces=[{partenaire:1,jour:22,heure:'14:00',duree:60}];
+let archivesPart=false;
+function infosJour(j){
+ return annonces.flatMap((a,i)=>{
+  const p=partenaires[a.partenaire];
+  if(a.jour!==j||p.archive)return [];
+  return [{...a,i,type:'intervention',ico:'intervenants',nom:echapper(p.nom)}];
+ });
+}
+function intervenants(){
+ const onglets='<div class="switch onglets-at choix-part">'+['Intervenants','Archives'].map((nom,i)=>
+  '<button aria-pressed="'+(archivesPart===!!i)+'" data-action="listepart-'+i+'">'+nom+' ('+partenaires.filter(p=>!!p.archive===!!i).length+')</button>').join('')+'</div>';
+ const fiches=partenaires.map((p,i)=>{
+  if(!!p.archive!==archivesPart)return '';
+  const liste=annonces.filter(a=>a.partenaire===i).sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure));
+  return '<article class="bloc carte-part">'+imageAt(p)+'<div class="corps-part">'+
+   '<div class="ligne"><h2>'+echapper(p.nom)+'</h2>'+badge(p.soin?'Bien-être':'Rencontre',p.soin?'sauge':'lin')+'</div>'+
+   '<strong>'+echapper(p.specialite)+'</strong><p>'+echapper(p.texte)+'</p>'+
+   '<dl>'+[['Téléphone',p.tel],['Instagram',p.insta],['Réservation externe',p.lien]].map(([label,v])=>'<div><dt>'+label+'</dt><dd>'+echapper(v||'Non renseigné')+'</dd></div>').join('')+'</dl>'+
+   (archivesPart?bouton('archpart-'+i,'Réactiver','primaire'):
+   '<div class="ligne"><h3>Interventions</h3>'+bouton('datepart-'+i,'+ Date','lien')+'</div>'+
+   (liste.map(a=>'<button class="rang date-part" data-action="annonce-'+annonces.indexOf(a)+'">'+pastille('planning','lin')+'<span>'+date(a.jour)+'<small>'+a.heure+' – '+hh(fin(a))+' · Information uniquement</small></span>'+icone('fleche')+'</button>').join('')||'<small class="muted">Aucune date annoncée.</small>')+
+   '<div class="outil"><div>'+bouton('modpart-'+i,'Modifier la fiche','primaire')+'</div>'+bouton('archpart-'+i,'Archiver','lien')+'</div>')+
+  '</div></article>';
+ }).join('');
+ return onglets+'<p class="muted note-part">Exemples fictifs · Les partenaires gèrent leurs rendez-vous. Les dates du planning sont informatives.</p>'+
+ (fiches?'<div class="grille liste-part">'+fiches+'</div>':bloc('Archives','Aucune fiche archivée.'));
+}
+function editerPart(i){
+ const p=partenaires[i]||{photo:'10_Manucure',soin:true};
+ const champ=(id,nom,valeur,attrs)=>'<label>'+nom+'<input id="'+id+'" value="'+echapper(valeur||'')+'" '+attrs+'></label>';
+ montrer(p.nom?'Modifier la fiche':'Nouvel intervenant','<form id="edition" autocomplete="off">'+
+ champ('nompart','Nom public ou enseigne',p.nom,'required maxlength="65"')+
+ champ('specialitepart','Spécialité',p.specialite,'required maxlength="80"')+
+ '<label>Catégorie'+selectResa('typepart','Catégorie',[['soin','Bien-être · soin externe'],['rencontre','Rencontre · intervention']],p.soin?'soin':'rencontre')+'</label>'+
+ '<label>Présentation<textarea id="textepart" rows="3" maxlength="500">'+echapper(p.texte||'')+'</textarea></label>'+
+ champ('telpart','Téléphone professionnel',p.tel,'type="tel" maxlength="24" pattern="[0-9 +.]{6,24}"')+
+ champ('instapart','Lien Instagram',p.insta,'type="url" maxlength="250" placeholder="Adresse HTTPS"')+
+ champ('lienpart','Lien de réservation externe (Planity ou autre)',p.lien,'type="url" maxlength="400" placeholder="Adresse HTTPS"')+
+ '<p class="muted">Coordonnées fictives uniquement. Les liens restent inactifs dans la démo.</p>'+
+ champVisuel(p,{'10_Manucure':'Soin des mains','03_Bar':'Café',Atelier:'Atelier'})+
+ '<button class="btn primaire">Enregistrer la fiche</button></form>');
+ const photo=gererVisuel(p);
+ for(const id of ['nompart','specialitepart','instapart','lienpart']){
+  const input=$('#'+id);
+  input.oninput=()=>input.setCustomValidity('');
+ }
+ $('#edition').onsubmit=e=>{
+  e.preventDefault();
+  if($('#photo').disabled)return;
+  for(const id of ['nompart','specialitepart']){
+   const input=$('#'+id);
+   if(!input.value.trim()){input.setCustomValidity('Complétez ce champ.');input.reportValidity();return}
+  }
+  for(const id of ['instapart','lienpart']){
+   const input=$('#'+id);
+   if(!input.value)continue;
+   let url;
+   try{url=new URL(input.value)}catch{url=null}
+   if(!url||url.protocol!=='https:'||url.username||url.password||
+     (id==='instapart'&&!['www.instagram.com','instagram.com'].includes(url.hostname))){
+    input.setCustomValidity(id==='instapart'?'Utilisez une adresse Instagram en https.':'Utilisez une adresse en https sans identifiants.');
+    input.reportValidity();return;
+   }
+  }
+  partenaires[i??partenaires.length]={nom:$('#nompart').value.trim(),specialite:$('#specialitepart').value.trim(),soin:$('#typepart').value==='soin',texte:$('#textepart').value.trim(),tel:$('#telpart').value.trim(),insta:$('#instapart').value,lien:$('#lienpart').value,photo:photo()};
+  archivesPart=false;
+  enregistrer('Fiche partenaire enregistrée · aucune publication');
+ };
+}
+function datePart(i,index){
+ const a=annonces[index],p=partenaires[i];
+ montrer('Intervention · '+echapper(p.nom),'<p>Information uniquement. Aucune place ni réservation interne.</p>'+
+ '<form id="formpart"><label>Date<input id="jourpart" type="date" min="2027-04-14" max="2027-06-30" value="'+iso(a?.jour??Math.max(14,jour))+'" required></label>'+
+ '<div class="champs"><label>Début<input type="time" required id="heurepart" value="'+(a?.heure||'')+'"></label>'+
+ '<label>Durée en minutes<input id="dureepart" type="number" required min="1" max="1440" value="'+(a?.duree||'')+'"></label></div>'+
+ '<p id="errpart" class="avert" role="alert"></p><button class="btn primaire">Enregistrer la date</button></form>'+
+ (a?bouton('retirerpart-'+index,'Supprimer cette date','lien danger'):''));
+ $('#formpart').onsubmit=e=>{
+  e.preventDefault();
+  const b={partenaire:i,jour:depuisDate($('#jourpart').value),heure:$('#heurepart').value,duree:+$('#dureepart').value};
+  const croise=t=>t.jour===b.jour&&minutes(t.heure)<fin(b)&&minutes(b.heure)<fin(t);
+  let erreur='';
+  if(fin(b)>1440)erreur='L’intervention doit se terminer dans la journée.';
+  else if(indispos.some(t=>t.espace==='lieu'&&croise(t)))erreur='Le lieu est indisponible à cette heure.';
+  else if(annonces.some(t=>t!==a&&t.partenaire===i&&croise(t)))erreur='Une intervention de ce partenaire est déjà prévue à cette heure.';
+  if(erreur){$('#errpart').textContent=erreur;return}
+  annonces[index??annonces.length]=b;
+  jour=b.jour;categorie='tout';
+  enregistrer('Intervention enregistrée · '+date(jour)+' à '+b.heure+' · planning privé');
+ };
+}
+// Formules et tarifs fictifs repris de la maquette 4. Chaque projet conserve son estimation.
+const formulesPrivees=[
+ {nom:'Anniversaire',photo:'Anniversaire',base:15000,texte:'Un goûter autour de la grande table, avec un gâteau à partager et des jus de fruits.',options:[['Décoration à thème',2500],['Atelier créatif',4000]]},
+ {nom:'Soirée privée',photo:'03_Bar',base:22000,texte:'Une soirée entre proches autour de planches à partager et de boissons sans alcool.',options:[['Buffet de desserts',4500],['Animation musicale',8000]]}
+];
+Object.assign(devis[0],{adultes:4,enfants:6,ages:'4 à 6 ans',theme:'Les couleurs du printemps',services:'Goûter, gâteau à partager et jus de fruits',jour:24,heure:'15:00',duree:120,espace:'salle',total:15000,options:[]});
+Object.assign(devis[1],{adultes:10,enfants:4,ages:'3 à 7 ans',services:'Privatisation du café pour une fête de famille',jour:14,heure:'10:00',duree:120,espace:'lieu',options:[]});
+let ongletFete=0;
+const fotosFete={Anniversaire:'Anniversaire','03_Bar':'Comptoir',Atelier:'Atelier'};
+const tarifFete=(id,t,v)=>'<label>'+t+' (€)<input id="'+id+'" type="number" min="0" max="999999" step="0.01" required value="'+(v===undefined?'':v/100)+'"></label>';
+const centimesFete=id=>Math.round(100*$('#'+id).value);
+function evenements(){
+ const nav='<div class="switch onglets-at onglets-fete">'+['Formules privées','Projets et dates','Soirées publiques'].map((t,i)=>'<button data-action="vuefete-'+i+'" aria-pressed="'+(i===ongletFete)+'">'+t+'</button>').join('')+'</div>';
+ if(ongletFete===1)return nav+bloc('Projets des <em>familles</em>',
+  '<p class="muted">Un devis accepté ne bloque aucune date. Vérifiez les disponibilités avant de confirmer.</p>'+
+  devis.map((d,i)=>'<button class="rang ligne-fete" data-action="projetfete-'+i+'">'+pastille('evenements','lin')+'<span><strong>'+d.titre+'</strong><small>'+clients[d.client]+' · '+horaireDate(d)+'</small><small>'+espaces[d.espace]+' · '+(d.total==null?'Sur devis':prix(d.total))+'</small></span>'+
+  (d.confirme?badge('Date confirmée','sauge'):conflit(d)?badge('Conflit'):risqueFete(d)?badge('À vérifier','miel'):badge(d.etat,'miel'))+icone('fleche')+'</button>').join(''),lien('devis','Suivre les devis'));
+ if(ongletFete===2)return nav+bloc('Soirées <em>publiques</em>',
+  '<p class="muted">Ouvertes aux familles dans la démo. Les demandes en attente occupent déjà des places.</p>'+
+  activites.filter(a=>a.type==='soiree').sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure)).map(a=>{
+   const i=activites.indexOf(a);
+   return '<button class="rang ligne-fete" data-action="seance-'+i+'">'+pastille('lune','miel')+'<span><strong>'+a.nom+'</strong><small>'+horaireDate(a)+' · '+prix(a.tarif)+' par place</small><small>'+places(i,true)+' confirmée(s) · '+(places(i)-places(i,true))+' en attente</small></span>'+badge(closeResa(i)?'Clôturée':libres(i)?libres(i)+' / '+a.capacite+' libres':'Complet','sauge')+icone('fleche')+'</button>';
+  }).join(''));
+ return nav+'<div class="grille formules-admin">'+formulesPrivees.map((f,i)=>
+  '<article class="bloc">'+imageAt(f)+'<div class="corps-fete"><div class="ligne"><h2>'+echapper(f.nom)+'</h2>'+badge('Dès '+prix(f.base),'sauge')+'</div><p>'+echapper(f.texte)+'</p>'+
+  '<h3>Options</h3>'+ (f.options.map(([t,v])=>'<div class="ligne option-fete"><span>'+echapper(t)+'</span><strong>+ '+prix(v)+'</strong></div>').join('')||'<small class="muted">Aucune option</small>')+
+  '<div class="outil">'+bouton('preparerfete-'+i,'Préparer un projet','primaire')+bouton('formule-'+i,'Modifier','lien')+'</div></div></article>').join('')+'</div>';
+}
+function editerFormule(i){
+ const f=formulesPrivees[i]||{nom:'',texte:'',photo:'Anniversaire',options:[]};
+ montrer(i===undefined?'Nouvelle formule':'Modifier la formule','<form id="edition" class="fete-admin"><label>Intitulé<input id="nomfete" required maxlength="55" value="'+echapper(f.nom)+'"></label>'+
+ champVisuel(f,fotosFete)+'<label>Présentation<textarea id="textefete" rows="3" maxlength="500">'+echapper(f.texte)+'</textarea></label>'+tarifFete('basefete','Prix de base',f.base)+
+ '<h3>Options</h3><div id="optionsfete"></div><button type="button" class="lien" id="plusoption">+ Ajouter une option</button>'+
+ '<button class="btn primaire">Enregistrer la formule</button></form>');
+ const photo=gererVisuel(f);
+ let numero=0;
+ function ajouter(t='',v){
+  const ligne=document.createElement('div');
+  ligne.className='edit-option';
+  ligne.innerHTML='<label>Option<input required maxlength="55" value="'+echapper(t)+'"></label>'+tarifFete('supplement'+numero++,'Prix',v)+'<button type="button" aria-label="Retirer cette option">×</button>';
+  ligne.querySelector('button').onclick=()=>ligne.remove();
+  $('#optionsfete').append(ligne);
+ }
+ f.options.forEach(o=>ajouter(...o));
+ $('#plusoption').onclick=()=>{ajouter();$('#optionsfete .edit-option:last-child input').focus()};
+ $('#edition').onsubmit=e=>{
+  e.preventDefault();
+  if($('#photo').disabled)return;
+  const champs=[$('#nomfete'),...document.querySelectorAll('.edit-option input:not([type])')];
+  for(const champ of champs)if(!champ.value.trim()){champ.value='';champ.reportValidity();return}
+  const options=Array.from(document.querySelectorAll('.edit-option'),ligne=>[ligne.querySelector('input').value.trim(),centimesFete(ligne.querySelector('input[type=number]').id)]);
+  formulesPrivees[i??formulesPrivees.length]={nom:$('#nomfete').value.trim(),texte:$('#textefete').value.trim(),base:centimesFete('basefete'),options,photo:photo()};
+  enregistrer('Formule enregistrée · les projets existants conservent leur tarif');
+ };
+}
+function champsDateFete(d){
+ return '<label>Date souhaitée<input type="date" id="datefete" min="2027-04-14" max="2027-06-30" required value="'+(d?iso(d.jour):'')+'"></label>'+
+ '<div class="champs"><label>Début<input type="time" id="heurefete" required value="'+(d?.heure||'')+'"></label><label>Durée en minutes<input id="dureefete" type="number" min="1" max="1440" required value="'+(d?.duree||'')+'"></label></div>';
+}
+function plageFete(){
+ return {jour:depuisDate($('#datefete').value),heure:$('#heurefete').value,duree:+$('#dureefete').value,espace:$('#lieufete')?.value||'salle'};
+}
+function risqueFete(a,ignore=a){
+ if(!a.jour||!a.heure||!a.duree)return '';
+ const autre=devis.find(d=>d!==ignore&&!d.confirme&&d.etat!=='Refusé'&&d.jour===a.jour&&
+  minutes(a.heure)<fin(d)&&minutes(d.heure)<fin(a));
+ return autre?'Autre demande au même horaire · '+autre.titre+'. Aucune date bloquée.':'';
+}
+function alerteFete(a){
+ if(!a.heure||!a.jour||!a.duree)return '';
+ if(fin(a)>1440)return 'La fin doit rester dans la journée.';
+ const autre=conflit(a);
+ return autre?'Conflit avec '+autre.nom+' · '+autre.heure+' – '+hh(fin(autre)+marge(autre))+(marge(autre)?' (marge incluse)':''):'';
+}
+function preparerFete(i){
+ const f=formulesPrivees[i];
+ montrer(f?echapper(f.nom):'Privatisation sur mesure','<form id="projetfete" class="fete-admin"><label>Famille fictive'+selectResa('clientfete','Famille',clients.map((c,k)=>[k,c]),'0')+'</label>'+
+ (f?'<div class="ligne">Base <strong>'+prix(f.base)+'</strong></div>'+f.options.map(([t,v],k)=>'<label class="controle-garde"><input type="checkbox" value="'+k+'">'+echapper(t)+' · + '+prix(v)+'</label>').join('')+'<div class="fiche-info ligne">Estimation<strong id="totalfete" aria-live="polite"></strong></div>':'<p>Projet sur devis · tout le lieu</p>')+
+ '<label>Espace demandé'+selectResa('lieufete','Espace',f?[['salle','Salle d’atelier'],['lieu','Privatisation du lieu']]:[['lieu','Privatisation du lieu']],'')+'</label>'+
+ champsDateFete()+'<p class="avert" id="risquefete" role="status"></p><p class="muted">Ce projet sera ajouté aux devis fictifs sans bloquer de date.</p><button class="btn primaire">Créer le projet</button></form>');
+ const form=$('#projetfete');
+ function calcul(){
+  const options=Array.from(form.querySelectorAll(':checked[type=checkbox]'),c=>f.options[c.value]);
+  const total=f?f.base+somme(options,o=>o[1]):null;
+  if(f)$('#totalfete').textContent=prix(total);
+  const a=plageFete();
+  $('#risquefete').innerHTML=alerteFete(a)||risqueFete(a);
+  return {...a,total,options};
+ }
+ form.oninput=calcul;calcul();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const d=calcul();
+  if(fin(d)>1440)return;
+  devis.push({...d,titre:f?echapper(f.nom):'Privatisation',client:+$('#clientfete').value,date:court(d.jour),etat:'Nouveau'});
+  ongletFete=1;
+  enregistrer('Projet ajouté aux devis · aucun créneau bloqué');
+ };
+}
+function projetFete(i){
+ const d=devis[i];
+ const entete='<p>'+clients[d.client]+' · '+espaces[d.espace]+'<br>'+horaireDate(d)+'</p>'+
+ '<p>'+d.options.map(([t,v])=>echapper(t)+' · + '+prix(v)+'<br>').join('')+'<strong>'+(d.total==null?'Sur devis':'Estimation · '+prix(d.total))+'</strong></p>';
+ if(d.confirme){
+  montrer(d.titre,entete+badge('Date confirmée','sauge')+'<p>Créneau bloqué dans le planning privé.</p>');return;
+ }
+ const err=alerteFete(d);
+ montrer(d.titre,entete+badge('Devis · '+d.etat,'lin')+'<p class="avert">'+(err||risqueFete(d))+'</p>'+
+  (d.etat==='Accepté'&&!err?'<p>La confirmation bloquera '+(d.espace==='lieu'?'tout le lieu':'la salle d’atelier')+' pour la durée prévue.</p>'+bouton('confirmerfete-'+i,'Confirmer la date','primaire'):
+  '<p>La date nécessite un devis accepté et un créneau sans conflit.</p>')+
+  '<div class="outil">'+bouton('devis-'+i,'Suivre le devis')+bouton('reportfete-'+i,'Proposer une autre date')+'</div>');
+}
+function reporterFete(i){
+ const d=devis[i];
+ montrer('Proposer une autre date','<form id="reportfete" class="fete-admin">'+champsDateFete(d)+'<p id="risquefete" class="avert"></p><p>Le projet repassera au statut « En cours » pour faire valider la nouvelle date.</p><button class="btn primaire">Enregistrer la proposition</button></form>');
+ const form=$('#reportfete');
+ form.oninput=()=>$('#risquefete').innerHTML=alerteFete({...plageFete(),espace:d.espace})||risqueFete(plageFete(),d);
+ form.oninput();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const a={...plageFete(),espace:d.espace};
+  if(d.confirme||alerteFete(a))return;
+  Object.assign(d,a,{date:court(a.jour),etat:'En cours'});
+  noterDevis(d,'Nouvelle date proposée · '+horaireDate(d)+' · validation du devis à renouveler');
+ };
+}
+function nouvelleSoiree(){
+ montrer('Soirée publique','<form id="soireefete" class="fete-admin"><label>Nom de la soirée<input required maxlength="55" id="nomfete"></label>'+champsDateFete()+
+ '<label>Capacité<input id="capafete" type="number" required min="1" max="9999"></label>'+tarifFete('tariffete','Prix par place')+
+ '<p id="risquefete" class="avert"></p><button class="btn primaire">Créer dans le planning privé</button></form>');
+ const form=$('#soireefete');
+ form.oninput=()=>$('#risquefete').innerHTML=alerteFete(plageFete());
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const a=plageFete(),nom=$('#nomfete').value.trim();
+  if(!nom){$('#nomfete').value='';$('#nomfete').reportValidity();return}
+  if(alerteFete(a))return;
+  activites.push({...a,nom:echapper(nom),type:'soiree',ico:'lune',capacite:+$('#capafete').value,tarif:centimesFete('tariffete')});
+  jour=a.jour;categorie='tout';
+  enregistrer('Soirée créée dans le planning de démonstration');
+ };
+}
+// Suivi fictif partagé par les événements, les familles et le tableau de bord.
+const etatsDevis=['Nouveau','En cours','Devis envoyé','Accepté','Refusé'];
+const refDevis=d=>'DV-'+String(devis.indexOf(d)+1).padStart(3,'0');
+const montantDV=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:n%100?2:0});
+const prixDevis=d=>d.total==null?'À chiffrer':montantDV(d.total);
+const etatDevis=d=>badge(d.etat,({'Nouveau':'miel','Accepté':'sauge','Refusé':'rose'})[d.etat]||'lin');
+const alerteDevis=d=>d.confirme||d.etat==='Refusé'?'':alerteFete(d)||risqueFete(d);
+let filtreDevis='',rechercheDevis='';
+function noterDevis(d,texte){
+ (d.suivi??=[]).unshift({date:journalDate(),texte});
+ enregistrer(refDevis(d)+' · '+texte);
+}
+function tableauDevis(){
+ const groupes=[['','Tous les devis','devis','lin'],['Nouveau','À traiter','discussion','miel'],['En cours','En cours','evenements','rose'],['Accepté','Acceptés','planning','sauge']];
+ const cartes=groupes.map(([v,nom,ico,c],i)=>'<button data-action="groupeDV-'+i+'" aria-pressed="'+(filtreDevis===v)+'">'+pastille(ico,c)+'<span><strong>'+devis.filter(d=>!v||d.etat===v).length+'</strong>'+nom+'</span></button>').join('');
+ return '<div class="suivi">'+cartes+'</div>'+bloc('Demandes des <em>familles</em>',
+ '<div class="outils-resa"><input type="search" id="rechDV" placeholder="Famille, événement, référence…" aria-label="Rechercher un devis" value="'+echapper(rechercheDevis)+'">'+
+ selectResa('statutDV','Statut du devis',[['','Tous les statuts'],...etatsDevis.map(t=>[t,t])],filtreDevis)+
+ bouton('groupeDV-0','Réinitialiser','lien')+'</div><div id="listeDV">'+resultatsDevis()+'</div>'+
+ '<p class="muted">Accepter un devis ne réserve pas la date. La confirmation se fait dans le projet.</p>',lien('evenements','Événements'));
+}
+function resultatsDevis(){
+ const liste=devis.filter(d=>(!filtreDevis||d.etat===filtreDevis)&&cle(clients[d.client]+' '+d.titre+' '+refDevis(d)).includes(cle(rechercheDevis.trim())));
+ return liste.map(d=>{
+  const risque=alerteDevis(d);
+  return '<button class="resa ligneDV" data-action="devis-'+devis.indexOf(d)+'"><span><strong>'+clients[d.client]+'</strong><small>'+refDevis(d)+'</small></span>'+
+  '<span class="service">'+pastille('evenements','lin')+'<span>'+d.titre+'<small>'+court(d.jour)+' · '+d.heure+'</small><small class="'+(risque?'alerteDV':'')+'">'+
+  (d.confirme?'Date confirmée':d.etat==='Refusé'?'Projet refusé':risque?(alerteFete(d)?'Conflit horaire':'Date à vérifier'):'Date à confirmer')+'</small></span></span>'+
+  etatDevis(d)+'<strong class="montant">'+prixDevis(d)+'</strong>'+icone('fleche')+'</button>';
+ }).join('')||'<p role="status">Aucun devis pour cette recherche.</p>';
+}
+function ficheDevis(i,apercu=false){
+ const d=devis[i],editable=!d.confirme;
+ const base=d.total==null?null:d.total-somme(d.options,o=>o[1]);
+ const ligne=(t,v)=>'<div class="ligne ligneprixDV"><span>'+t+'</span><strong>'+v+'</strong></div>';
+ const detail='<div class="enteteDV">'+(apercu?'<h3>Tendre Parenthèse</h3>':'')+'<strong>'+clients[d.client]+' · '+d.titre+'</strong><small>'+horaireDate(d)+' · '+espaces[d.espace]+'</small></div>'+
+ (d.adultes!=null?'<p>'+d.adultes+' adulte'+(d.adultes>1?'s':'')+' · '+enfantsGarde(d.enfants)+(d.enfants&&d.ages?' · '+echapper(d.ages):'')+'</p>':'')+
+ (d.theme?'<p><strong>Thème et décoration</strong><br>'+echapper(d.theme)+'</p>':'')+
+ (d.services?'<p><strong>Prestations</strong><br>'+echapper(d.services)+'</p>':'')+
+ (!apercu&&d.message?'<p><strong>Message de la famille</strong><br>'+echapper(d.message)+'</p>':'')+
+ '<div class="fiche-info">'+(base==null?'':ligne('Prix de base',montantDV(base))+d.options.map(([t,v])=>ligne(echapper(t),montantDV(v))).join(''))+
+ ligne('Total',prixDevis(d))+'</div>';
+ if(apercu){
+  montrer('Devis '+refDevis(d),detail+'<p>'+(d.confirme?'Date confirmée.':'La date reste à confirmer par l’équipe.')+'</p><small>Exemple fictif sans valeur contractuelle. Aucun e-mail envoyé.</small>'+
+  '<div class="outil">'+(editable&&['En cours','Nouveau'].includes(d.etat)&&d.total!=null?bouton('envoiDV-'+i,'Simuler l’envoi','primaire'):'')+bouton('devis-'+i,'Retour')+'</div>');
+  return;
+ }
+ const suivi='<details class="histo"><summary>Historique du devis</summary>'+(d.suivi||[]).map(h=>'<small>Gérante démo · '+h.date+'</small>'+echapper(h.texte)).join('')+'<small>Demande fictive · '+refDevis(d)+'</small></details>';
+ montrer('Devis '+refDevis(d),detail+'<p class="avert">'+alerteDevis(d)+'</p>'+
+ '<div class="outil">'+(editable?bouton('editDV-'+i,'Modifier et chiffrer','primaire'):'')+bouton('apercuDV-'+i,'Aperçu du devis')+'</div>'+
+ (editable?'<div class="histo"><label>Statut du devis'+selectResa('etat','Statut du devis',etatsDevis.map(t=>[t,t]),d.etat)+'</label>'+
+ '<p class="avert" role="alert" id="errDV"></p>'+bouton('etat-'+i,'Appliquer le statut')+'</div>':badge('Date confirmée','sauge'))+
+ '<p class="muted">Aucun envoi réel. Le statut du devis ne bloque pas le planning.</p>'+bouton('projetfete-'+i,'Voir le projet et la date','lien')+suivi);
+}
+function editerDevis(i){
+ const d=devis[i];
+ if(d?.confirme)return;
+ const champ=(id,label,v,max)=>'<label>'+label+'<textarea rows="2" id="'+id+'" maxlength="'+max+'">'+echapper(v||'')+'</textarea></label>';
+ const nombre=(id,t,v)=>'<label>'+t+'<input type="number" min="0" max="999" id="'+id+'" value="'+(v??'')+'"></label>';
+ const base=d?.total==null?undefined:d.total-somme(d.options,o=>o[1]);
+ montrer(d?'Modifier '+refDevis(d):'Nouveau devis','<form class="fete-admin" id="formDV">'+
+ (d?'<p>'+clients[d.client]+' · '+d.titre+'<br>'+horaireDate(d)+'</p>':
+ '<label>Famille fictive'+selectResa('familleDV','Famille',clients.map((nom,k)=>[k,nom]),'0')+'</label>'+
+ '<label>Événement'+selectResa('typeDV','Événement',['Anniversaire','Soirée privée','Privatisation','Autre fête'].map(t=>[t,t]),'Anniversaire')+'</label>'+
+ '<label>Espace'+selectResa('lieufete','Espace',[['salle','Salle d’atelier'],['lieu','Tout le lieu']],'salle')+'</label>'+champsDateFete()+'<p id="risqueDV" role="status" class="avert"></p>')+
+ '<div class="champs">'+nombre('adultesDV','Adultes',d?.adultes)+nombre('enfantsDV','Enfants',d?.enfants)+'</div>'+
+ '<label id="blocagesDV">Âges des enfants<input id="agesDV" maxlength="100" value="'+echapper(d?.ages||'')+'"></label>'+
+ champ('themeDV','Thème et décoration',d?.theme,150)+champ('servicesDV','Prestations souhaitées',d?.services,250)+champ('messageDV','Message de la famille',d?.message,400)+
+ '<h3>Chiffrage</h3>'+tarifFete('baseDV','Prix de base',base)+'<div id="optionsDV"></div>'+
+ '<button type="button" class="lien" id="ajoutDV">+ Ajouter une prestation</button>'+
+ '<div class="fiche-info ligne">Total<strong id="totalDV" aria-live="polite"></strong></div>'+
+ (d?'<small>Une modification remet le devis en cours pour validation.</small>':'')+
+ '<button class="btn primaire">Enregistrer le devis</button></form>');
+ const form=$('#formDV');
+ let compteur=0;
+ function ajouter(t='',v){
+  const row=document.createElement('div');
+  row.className='edit-option';
+  row.innerHTML='<label>Prestation<input required maxlength="80" value="'+echapper(t)+'"></label>'+tarifFete('valDV'+compteur++,'Prix',v)+'<button type="button" aria-label="Retirer la prestation">×</button>';
+  row.querySelector('button').onclick=()=>{row.remove();calcul()};
+  $('#optionsDV').append(row);
+ }
+ d?.options.forEach(o=>ajouter(...o));
+ $('#ajoutDV').onclick=()=>{ajouter();$('#optionsDV .edit-option:last-child input').focus()};
+ function calcul(){
+  if(!d){
+   const prive=$('#typeDV').value==='Privatisation';
+   if(prive)$('#lieufete').value='lieu';
+   $('#lieufete').disabled=prive;
+   $('#risqueDV').innerHTML=alerteFete(plageFete())||risqueFete(plageFete());
+  }
+  $('#blocagesDV').hidden=+$('#enfantsDV').value<=0;
+  const options=Array.from(document.querySelectorAll('#optionsDV .edit-option'),r=>[r.querySelector('input').value.trim(),centimesFete(r.querySelector('input[type=number]').id)]);
+  const total=centimesFete('baseDV')+somme(options,o=>o[1]);
+  $('#totalDV').textContent=montantDV(total);
+  return {options,total};
+ }
+ form.oninput=calcul;calcul();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('.edit-option input:not([type])'))if(!input.value.trim()){input.value='';input.reportValidity();return}
+  const projet=d||{...plageFete(),client:+$('#familleDV').value,titre:$('#typeDV').value};
+  if(fin(projet)>1440)return;
+  const enfants=+$('#enfantsDV').value;
+  Object.assign(projet,calcul(),{adultes:+$('#adultesDV').value,enfants,ages:enfants?$('#agesDV').value.trim():'',theme:$('#themeDV').value.trim(),services:$('#servicesDV').value.trim(),message:$('#messageDV').value.trim(),etat:d?'En cours':'Nouveau',date:court(projet.jour)});
+  if(!d)devis.push(projet);
+  filtreDevis=rechercheDevis='';
+  noterDevis(projet,(d?'Devis révisé · en cours':'Devis créé')+' · '+prix(projet.total));
+ };
+}
+// Newsletter de démonstration, indépendante des comptes clients et des messages de service.
+const themesNL=['Planning mensuel','Nouveaux ateliers','Soirées et événements','Promotions'];
+const lettresNL=[
+ {theme:0,mois:1,photo:'Atelier',objet:'Avril chez Tendre Parenthèse',texte:'Bonjour,\n\nEntre peinture végétale et soirée contes, voici quelques idées pour partager un moment en famille. Retrouvez nos prochains rendez-vous ci-dessous.'},
+ {theme:1,photo:'Eveil',objet:'Une première rencontre en musique',texte:'Des comptines, des sons et des instruments à explorer ensemble. Découvrez notre atelier d’éveil musical en duo.'}
+];
+const statutsNL=['Confirmé','En attente','Désinscrit'];
+const abonnesNL=['lilas','olive','lin','rose','miel'].map((nom,i)=>({email:nom+'@example.invalid',etat:[0,0,0,1,2][i]}));
+const audienceNL=()=>abonnesNL.filter(a=>a.etat===0).length;
+const nombreNL=n=>n+' destinataire'+(n===1?'':'s');
+let vueNL=0;
+function tableauNL(){
+ const groupes=['Brouillons','Envois simulés','Abonnés confirmés','En attente'];
+ const nombres=[lettresNL.filter(l=>!l.envoi).length,lettresNL.filter(l=>l.envoi).length,audienceNL(),abonnesNL.filter(a=>a.etat===1).length];
+ const cartes=groupes.map((t,i)=>'<button data-action="vueNL-'+i+'" aria-pressed="'+(vueNL===i)+'">'+pastille(['newsletter','fleche','clients','discussion'][i],['rose','lin','sauge','miel'][i])+'<span><strong>'+nombres[i]+'</strong>'+t+'</span></button>').join('');
+ const onglets='<div class="switch onglets-at onglets-fete">'+['Brouillons','Envois simulés','Abonnés'].map((t,i)=>'<button data-action="vueNL-'+(i===2?4:i)+'" aria-pressed="'+(Math.min(vueNL,2)===i)+'">'+t+'</button>').join('')+'</div>';
+ const haut='<div class="suivi">'+cartes+'</div>'+onglets;
+ if(vueNL>=2)return haut+bloc('Liste des <em>abonnés</em>',
+  '<p>Seules les adresses confirmées reçoivent la newsletter. Un compte client ne vaut pas inscription.</p>'+
+  '<div class="outil"><input id="rechercheNL" type="search" aria-label="Rechercher une adresse" placeholder="Rechercher une adresse…">'+
+  selectResa('statutNL','Statut de l’abonnement',[['','Tous les statuts'],...statutsNL.map((s,i)=>[i,s])],vueNL===3?'1':vueNL===2?'0':'')+'</div><div id="listeNL"></div>',
+  bouton('inscrireNL','Tester l’inscription'));
+ const cartesNL=lettresNL.map((l,i)=>{
+  if(Boolean(l.envoi)!==Boolean(vueNL))return '';
+  return '<article class="bloc lettreNL"><img class="illustration" src="'+echapper(sourcePhoto(l.photo))+'" alt=""><div>'+badge(themesNL[l.theme],l.envoi?'sauge':'rose')+
+   '<h2>'+echapper(l.objet)+'</h2><p>'+echapper(l.texte.slice(0,110))+(l.texte.length>110?'…':'')+'</p></div>'+
+   '<small class="muted">'+(l.envoi?'Gérante démo · '+l.envoi.date+' · '+nombreNL(l.envoi.nb):nombreNL(audienceNL())+' · Brouillon')+'</small>'+
+   '<div class="outil">'+(l.envoi?bouton('copieNL-'+i,'Dupliquer'):bouton('editionNL-'+i,'Modifier'))+bouton('voirNL-'+i,l.envoi?'Relire':'Aperçu','primaire')+'</div></article>';
+ }).join('');
+ return haut+(cartesNL?'<div class="grille">'+cartesNL+'</div>':bloc(groupes[vueNL],vueNL?'Aucun envoi simulé. Ouvrez l’aperçu d’un brouillon pour le valider.':'Aucun brouillon en cours.'))+
+ '<p class="muted">Simulation dans votre navigateur uniquement. Aucun e-mail ne sera envoyé.</p>';
+}
+function listeNL(){
+ const q=$('#rechercheNL').value.trim().toLowerCase(),filtre=$('#statutNL').value;
+ $('#listeNL').innerHTML=abonnesNL.map((a,i)=>{
+  if(!a.email.includes(q)||filtre!==''&&+filtre!==a.etat)return '';
+  return '<div class="rang"><strong>'+a.email+'</strong>'+badge(statutsNL[a.etat],['sauge','miel','lin'][a.etat])+
+   (a.etat===2?'':bouton('abonneNL-'+i,a.etat?'Simuler la confirmation':'Désinscrire'))+'</div>';
+ }).join('')||'<p>Aucune adresse correspondante.</p>';
+}
+function inscriptionNL(){
+ montrer('Tester l’inscription','<form id="inscriptionNL"><p>Simulation du formulaire côté famille. Utilisez une adresse fictive en @example.invalid.</p>'+
+ '<label>Adresse e-mail<input type="email" required maxlength="100" pattern=".+@example[.]invalid" placeholder="demo@example.invalid" autocomplete="off" id="emailNL"></label>'+
+ '<label class="accord-at"><input type="checkbox" required>Je souhaite recevoir la newsletter de Tendre Parenthèse.</label><button class="btn primaire">Simuler l’inscription</button></form>');
+ $('#inscriptionNL').onsubmit=e=>{
+  e.preventDefault();
+  const email=$('#emailNL').value.toLowerCase(),a=abonnesNL.find(a=>a.email===email);
+  if(a&&a.etat!==2){$('#emailNL').setCustomValidity('Cette adresse figure déjà dans la liste.');$('#emailNL').reportValidity();return}
+  if(a)a.etat=1;
+  else abonnesNL.push({email,etat:1});
+  vueNL=3;
+  enregistrer('Inscription fictive · Confirmation de la famille en attente');
+ };
+ $('#emailNL').oninput=e=>e.target.setCustomValidity('');
+}
+function editionNL(i,copie=false){
+ const l=lettresNL[i]||{objet:'',texte:'',theme:1,photo:'Atelier'};
+ if(l.envoi&&!copie)return;
+ montrer(i===undefined||copie?'Nouvelle newsletter':'Modifier le brouillon','<form id="edition">'+
+ '<label>Thème'+selectResa('themeNL','Thème',themesNL.map((t,k)=>[k,t]),String(l.theme))+'</label>'+
+ '<label id="choixMoisNL">Mois du planning'+selectResa('moisNL','Mois du planning',[1,31,62].map(j=>[j,nomMois(j)]),String(l.mois||1))+'<small>Les ateliers et soirées publiés à partir du 14 avril seront ajoutés à l’aperçu.</small></label>'+
+ '<label>Objet<input id="objet" required maxlength="90" value="'+echapper(l.objet)+'"></label>'+
+ '<label>Message<textarea id="lettre" required rows="5" maxlength="2000">'+echapper(l.texte)+'</textarea></label>'+
+ champVisuel(l,{...images,Anniversaire:'Anniversaire'})+
+ '<div class="outil"><button class="btn">Enregistrer le brouillon</button><button class="btn primaire" id="apercuNL">Enregistrer et voir l’aperçu</button></div></form>');
+ const photo=gererVisuel(l);
+ const changer=()=>$('#choixMoisNL').hidden=$('#themeNL').value!=='0';
+ $('#themeNL').onchange=changer;changer();
+ $('#edition').onsubmit=e=>{
+  e.preventDefault();
+  if($('#photo').disabled)return;
+  for(const champ of [$('#objet'),$('#lettre')])if(!champ.value.trim()){champ.value='';champ.reportValidity();return}
+  const index=copie||i===undefined?lettresNL.length:i;
+  lettresNL[index]={theme:+$('#themeNL').value,mois:+$('#moisNL').value,objet:$('#objet').value.trim(),texte:$('#lettre').value.trim(),photo:photo()};
+  vueNL=0;
+  enregistrer('Brouillon de newsletter enregistré');
+  if(e.submitter?.id==='apercuNL')apercuNL(index);
+ };
+}
+function programmeNL(l){
+ if(l.theme!==0)return '';
+ return activites.filter(a=>['atelier','soiree'].includes(a.type)&&!a.annulation&&!a.retiree&&a.jour>=14&&nomMois(a.jour)===nomMois(l.mois))
+  .sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure))
+  .map(a=>'<div class="rang"><strong>'+a.nom+'</strong><span>'+date(a.jour)+' · '+a.heure+'</span></div>').join('');
+}
+function apercuNL(i){
+ const l=lettresNL[i],programme=l.envoi?.programme??programmeNL(l),nb=l.envoi?.nb??audienceNL();
+ const probleme=!nb?'Aucun abonné confirmé.':l.theme===0&&!programme?'Aucun rendez-vous publié pour ce mois.':'';
+ montrer(l.envoi?'Envoi simulé':'Aperçu de la newsletter',
+ '<article class="bloc emailNL"><img width="85" src="../images/logo.jpg" alt="Tendre Parenthèse">'+
+ '<h2>'+echapper(l.objet)+'</h2>'+imageAt({...l,nom:'Illustration de la newsletter'})+'<p style="white-space:pre-wrap">'+echapper(l.texte)+'</p>'+programme+
+ '<small>Vous recevez ce message car vous êtes inscrit à notre newsletter. <u>Se désinscrire</u> (exemple)</small></article>'+
+ '<p>'+nombreNL(nb)+' · '+(l.envoi?'Simulation du '+l.envoi.date:'Adresses confirmées uniquement')+'</p>'+
+ (l.envoi?bouton('copieNL-'+i,'Dupliquer'):bouton('editionNL-'+i,'Modifier')+
+ (probleme?'<p class="avert">'+probleme+'</p>':'<label class="accord-at"><input type="checkbox" id="accordNL">Je valide le contenu et le nombre de destinataires.</label><button class="btn primaire" id="envoyerNL" disabled>Simuler l’envoi</button>')));
+ if(l.envoi||probleme)return;
+ $('#accordNL').onchange=e=>$('#envoyerNL').disabled=!e.target.checked;
+ $('#envoyerNL').onclick=()=>{
+  if(l.envoi||!$('#accordNL').checked)return;
+  if(nb!==audienceNL()||programme!==programmeNL(l))return apercuNL(i);
+  l.envoi={date:journalDate(),nb,programme};
+  vueNL=1;
+  enregistrer('Envoi simulé · '+nombreNL(nb)+' · Aucun e-mail envoyé');
+ };
+}
+// Jours civils du trimestre fictif. Les écritures suivent le jour du règlement.
+let plageStats=[1,30];
+const ecrituresStats=[];
+const periodesStats=[[1,30,'Avril'],[31,61,'Mai'],[62,91,'Juin'],[1,91,'Trimestre']];
+const dansStats=j=>j>=plageStats[0]&&j<=plageStats[1];
+function bilanStats(){
+ const dossiers=demandes.filter(d=>dansStats(activites[d.activite].jour));
+ const retenus=dossiers.filter(facturable);
+ const ventes=[['atelier','Ateliers','#b8757b'],['massage','Massages','#83977a'],['soiree','Soirées','#d9a664']].map(([type,nom,couleur])=>{
+  const liste=retenus.filter(d=>activites[d.activite].type===type);
+  return {nom,couleur,n:liste.length,ca:somme(liste,montant)};
+ });
+ const groupes=new Map();
+ for(const i of ateliers()){
+  const a=activites[i];
+  if(!dansStats(a.jour))continue;
+  const cle=a.modeleStats??a.nom;
+  const g=groupes.get(cle)||{nom:a.nom,capacite:0,n:0,seances:[]};
+  const n=somme(demandesDe(i).filter(facturable),d=>d.q);
+  g.n+=n;g.capacite+=a.capacite;
+  g.seances.push({jour:a.jour,heure:a.heure,n,capacite:a.capacite});
+  groupes.set(cle,g);
+ }
+ const classement=[...groupes.values()].sort((a,b)=>b.n-a.n);
+ const capacite=somme(classement,g=>g.capacite),prises=somme(classement,g=>g.n);
+ const paiements=ecrituresStats.filter(r=>dansStats(r.jour));
+ return {ventes,classement,capacite,prises,taux:capacite?Math.round(100*prises/capacite):null,
+  ca:somme(retenus,montant),nb:retenus.length,net:somme(paiements,r=>r.valeur),
+  modes:['Carte','Espèces'].map(t=>[t,somme(paiements.filter(r=>r.mode===t),r=>r.valeur)]),
+  statuts:attente.map(t=>[t,dossiers.filter(d=>d.statut===t).length]),
+  nouveaux:familles.filter(f=>f.compte&&dansStats(f.creationStats)).length};
+}
+const periodeStats=()=>court(plageStats[0])+' – '+court(plageStats[1])+' 2027';
+const ligneStats=(t,n)=>'<div class="rang"><span>'+t+'</span><strong>'+n+'</strong></div>';
+function tableauStats(){
+ const b=bilanStats();
+ const filtre='<div class="outil filtresStats"><div class="switch">'+periodesStats.map(([a,z,t],i)=>'<button data-action="periodeStats-'+i+'" aria-pressed="'+(a===plageStats[0]&&z===plageStats[1])+'">'+t+'</button>').join('')+'</div>'+
+ bouton('datesStats',icone('planning')+periodeStats())+'</div>';
+ const cartes=[['reservations','rose',b.nb,'Réservations','Confirmées ou terminées'],['statistiques','miel',montantDV(b.ca),'CA prévisionnel','Par date de prestation'],
+  ['devis','sauge',montantDV(b.net),'Encaissements nets','Par date de règlement'],['ateliers','lin',b.taux===null?'—':b.taux+' %','Remplissage ateliers',b.capacite?b.prises+' places sur '+b.capacite:'Aucune séance']];
+ const haut='<div class="stats chiffresStats">'+cartes.map(([ico,c,n,t,leg])=>'<div class="stat"><div class="ligne">'+pastille(ico,c)+'<b>'+t+'</b></div><strong>'+n+'</strong><small>'+leg+'</small></div>').join('')+'</div>';
+ let angle=0;
+ const secteurs=b.ventes.map(v=>{
+  const debut=angle;
+  angle+=b.ca?360*v.ca/b.ca:0;
+  return v.couleur+' '+debut+'deg '+angle+'deg';
+ });
+ const anneau='<div class="anneauStats" aria-hidden="true" style="background:'+(b.ca?'conic-gradient('+secteurs.join(',')+')':'var(--bord)')+'"><span>'+montantDV(b.ca)+'</span></div>';
+ const repartition=bloc('Répartition du <em>CA</em>','<div class="ventesStats">'+anneau+'<div>'+b.ventes.map(v=>ligneStats('<i style="background:'+v.couleur+'"></i>'+v.nom+'<small>'+v.n+' réservation'+(v.n===1?'':'s')+'</small>',montantDV(v.ca))).join('')+'</div></div>');
+ const rangs=b.classement.map(g=>'<details><summary>'+g.nom+'<strong>'+g.n+' / '+g.capacite+'</strong>'+
+  '<progress aria-label="Remplissage · '+g.nom+'" max="'+g.capacite+'" value="'+g.n+'"></progress></summary>'+
+  g.seances.sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure)).map(s=>ligneStats(court(s.jour)+' · '+s.heure,s.n+' / '+s.capacite)).join('')+'</details>').join('');
+ const ateliersHTML=bloc('Ateliers <em>populaires</em>','<p class="muted">Places confirmées ou terminées sur la capacité publiée. Ouvrez un atelier pour voir ses séances.</p><div class="rangsStats">'+(rangs||'Aucun atelier publié sur cette période.')+'</div>');
+ const suivi=bloc('Suivi des <em>demandes</em>',b.statuts.map(([t,n])=>ligneStats(t,n)).join(''),lien('reservations','Réservations'));
+ const caisse=bloc('Règlements sur <em>place</em>',b.modes.map(([t,n])=>ligneStats(t,montantDV(n))).join('')+'<p class="muted">Les corrections sont déduites à leur date d’enregistrement.</p>');
+ const comptes=bloc('Nouveaux <em>clients</em>',ligneStats('Comptes créés en ligne',b.nouveaux)+'<small class="muted">Hors fiches manuelles et abonnements à la newsletter.</small>',lien('clients','Clients'));
+ return filtre+haut+'<div class="grille panneauxStats">'+repartition+ateliersHTML+suivi+'<div>'+caisse+comptes+'</div></div>';
+}
+function datesStats(){
+ const champs=plageStats.map((j,i)=>'<label>'+(i?'Au':'Du')+'<input type="date" id="borne'+i+'" min="2027-04-01" max="2027-06-30" value="'+iso(j)+'" required></label>').join('');
+ montrer('Période personnalisée','<form id="datesStats"><p>Du 1ᵉʳ avril au 30 juin 2027, dates incluses.</p>'+champs+'<button class="btn primaire">Appliquer</button></form>');
+ $('#datesStats').oninput=()=>$('#borne1').setCustomValidity('');
+ $('#datesStats').onsubmit=e=>{
+  e.preventDefault();
+  const dates=[0,1].map(i=>depuisDate($('#borne'+i).value));
+  if(dates[0]>dates[1]){$('#borne1').setCustomValidity('Choisissez une fin à partir du premier jour sélectionné.');$('#borne1').reportValidity();return}
+  plageStats=dates;fenetre.close();rendre();
+ };
+}
+function celluleStats(v){
+ const t=String(v).replace(/[\r\n\t]/g,' ').replace(/^(\s*[=+@-])/,"'$1");
+ return '"'+t.replaceAll('"','""')+'"';
+}
+function exporterStats(){
+ const b=bilanStats(),euros=n=>(n/100).toFixed(2).replace('.',',');
+ const lignes=[['Statistiques fictives',periodeStats()],['Réservations confirmées ou terminées',b.nb],['CA prévisionnel EUR',euros(b.ca)],['Encaissements nets EUR',euros(b.net)],
+  ['Nouveaux comptes',b.nouveaux],['Remplissage ateliers (%)',b.taux??''],[],['Statut','Demandes'],...b.statuts,[],['Règlement','Net EUR'],...b.modes.map(([t,n])=>[t,euros(n)]),
+  [],['Activité','Réservations','CA prévisionnel EUR'],...b.ventes.map(v=>[v.nom,v.n,euros(v.ca)]),[],['Atelier','Places retenues','Capacité']];
+ for(const g of b.classement){
+  const texte=document.createElement('textarea');
+  texte.innerHTML=g.nom;
+  lignes.push([texte.value,g.n,g.capacite]);
+ }
+ const csv=lignes.map(l=>l.map(celluleStats).join(';')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ a.download='statistiques-demo-'+plageStats.map(iso).join('_')+'.csv';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ enregistrer('Export CSV de démonstration · '+periodeStats());
 }
 const vues={
  accueil,planning,reservations,ateliers:bibliotheque,
- clients:()=>bloc('Familles fictives',clients.map((c,i)=>'<button class="rang" data-action="client-'+i+'">'+pastille('clients')+'<span>'+c+'</span>'+icone('fleche')+'</button>').join('')),
- massages:()=>bloc('Créneaux de Maëva','<p>30 minutes de marge après chaque massage.</p>'+activites.map((a,i)=>a.ico==='massages'?'<button class="rang" data-action="seance-'+i+'">'+pastille('massages','sauge')+'<span>'+a.nom+'<small>'+date(a.jour)+' · '+a.heure+' · '+prix(a.tarif)+'</small></span>'+badge(etatMassage(i),"sauge")+'</button>':'').join('')),
- garde:()=>bloc('Garde pendant les soins',badge('Réservations fermées','lin')+'<p>Les conditions d’accueil, les âges et la capacité restent à valider. Aucune plage de garde ouverte.</p>'),
- intervenants:()=>bloc('Soins partenaires','<p>Manucure · Exemple de prestation extérieure</p><p class="muted">Coordonnées et lien externe à compléter. Les rendez-vous sont gérés par le partenaire.</p>'),
- evenements:()=>bloc('Formules privées','<div class="rang">Anniversaire · à partir de 150 €</div><div class="rang">Soirée privée · à partir de 220 €</div><p>Une privatisation confirmée bloque les activités incompatibles.</p>'+lien('devis','Suivre les devis')),
- devis:()=>bloc('Projets des familles',listeDevis()+'<p class="muted">Un devis accepté ne confirme aucune date.</p>'),
- newsletter:()=>bloc('Préparer une newsletter','<label>Objet<input id="objet" maxlength="90" value="Avril chez Tendre Parenthèse"></label><label>Message fictif<textarea id="lettre" rows="5" maxlength="1200">Découvrez les ateliers du mois et nos soirées en famille.</textarea></label>'+bouton('apercu','Aperçu sans envoi','primaire')),
- statistiques:()=>indicateurs()+bloc('Nouveaux clients','<p>3 comptes créés en avril · hors fiches manuelles</p>')+bloc('Fréquentation des ateliers',occupation()+ateliers().map(i=>'<div class="rang">'+activites[i].nom+' · '+places(i,true)+' places confirmées</div>').join(''))+bloc('Règlements sur place','<p>Encaissements simulés · '+prix(somme(demandes.filter(d=>d.regle),montant))+'</p><small>Les encaissements sont distincts du chiffre d’affaires prévisionnel.</small>'),
+ clients:annuaire,
+ massages,
+ garde,
+ intervenants,
+ evenements,
+ devis:tableauDevis,
+ newsletter:tableauNL,
+ statistiques:tableauStats,
  parametres:()=>bloc('Accès et paramètres','<p>Gérante de démonstration · droits communs aux gérantes.</p><p>Administration technique séparée. Aucun accès salarié ou intervenant.</p><p>Heure de Paris · Euro · Envois désactivés</p>'+bouton('reset','Réinitialiser la démo'))+historiqueHTML()
 };
 function rendre(){
  navigation();
  const id=page(),titre=id==='accueil'?'Tableau de <em>bord</em>':rubriques[id][0];
- const action=id==='ateliers'?bouton('modele','+ Créer un modèle','primaire'):['accueil','reservations','planning'].includes(id)?bouton('ajout','+ Réservation','primaire'):'';
- $('#contenu').innerHTML='<div class="titre"><div><span class="sur">Mercredi 14 avril 2027</span><h1 tabindex="-1">'+titre+'</h1></div>'+action+'</div><div role="status" id="avis">'+echapper(avis)+'</div>'+vues[id]();
+ const action=id==='statistiques'?bouton('exportStats','Exporter en CSV','primaire'):id==='newsletter'?bouton('editionNL','+ Newsletter','primaire'):id==='devis'?bouton('editDV','+ Nouveau devis','primaire'):id==='evenements'?[bouton('formule','+ Formule','primaire'),bouton('preparerfete','+ Privatisation','primaire'),bouton('soireefete','+ Soirée','primaire')][ongletFete]:id==='intervenants'?bouton('modpart','+ Intervenant','primaire'):id==='massages'?'<div class="actions-plan">'+bouton('pausesoin','Indisponibilité')+bouton('creneausoin','+ Créneau','primaire')+'</div>':id==='clients'?bouton('editionfam','+ Fiche manuelle','primaire'):id==='planning'?'<div class="actions-plan">'+bouton('bloquer',icone('garde')+'Bloquer')+bouton('ajout','+ Réservation')+bouton('plage','+ Créneau','primaire')+'</div>':id==='ateliers'?(vueAt!=='mois'?bouton('modele','+ Créer un modèle','primaire'):bouton('vueat-0','+ Depuis un modèle','primaire')):['accueil','reservations'].includes(id)?bouton('ajout','+ Réservation','primaire'):'';
+ $('#contenu').innerHTML='<div class="titre"><div><span class="sur">'+(id==='planning'?'Agenda de l’équipe':'Mercredi 14 avril 2027')+'</span><h1 tabindex="-1">'+titre+'</h1></div>'+action+'</div><div role="status" id="avis">'+echapper(avis)+'</div>'+vues[id]();
+ if(id==='newsletter'&&vueNL>=2){
+  $('#rechercheNL').oninput=listeNL;
+  $('#statutNL').onchange=listeNL;
+  listeNL();
+ }
+ if(id==='garde'){
+  $('#simulateur-garde').oninput=e=>{
+   if(e.target.closest('#externe-garde')&&e.target.id!=='verifie-garde')$('#verifie-garde').checked=false;
+   verifierGarde();
+  };
+  verifierGarde();
+ }
  avis='';
  document.title=rubriques[id][0]+' · Tendre Parenthèse · Démo';
 }
@@ -344,19 +2173,28 @@ function enregistrer(texte){
  rendre();
  $('#avis').scrollIntoView({block:'nearest'});
 }
-function fiche(i){
- const d=demandes[i],a=activites[d.activite];
- montrer(a.nom,'<p>'+clients[d.client]+' · '+date(a.jour)+' à '+a.heure+'<br>'+d.q+' place(s) · '+prix(montant(d))+'</p>'+statut(d)+
- (d.statut==='En attente'?'<p>Les places sont déjà décomptées.</p><label>Motif du refus, si nécessaire<textarea id="motif" maxlength="220" placeholder="Exemple fictif uniquement"></textarea></label><div class="outil">'+bouton('confirmer-'+i,'Confirmer','primaire')+bouton('refuser-'+i,'Refuser')+'</div>':
- d.statut==='Refusée'?'<p>'+echapper(d.motif)+'</p>':d.regle?'<p>Réglé sur place · '+d.regle+'</p>':'<p>Règlement sur place</p><select id="mode" aria-label="Mode de règlement"><option>Carte</option><option>Espèces</option></select><div class="outil">'+bouton('regler-'+i,'Simuler le règlement')+'</div>'));
-}
 function ajout(){
- montrer('Réservation manuelle','<label>Famille fictive<select id="client">'+clients.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('')+'</select></label><label>Créneau<select id="seance">'+activites.map((a,i)=>'<option value="'+i+'">'+a.jour+' avr. · '+a.nom+' · '+(a.capacite-places(i))+' libre(s)</option>').join('')+'</select></label><label>Places<input id="nombre" type="number" min="1" step="1" required value="1"></label><p id="erreur" role="alert"></p>'+bouton('creer','Créer une demande fictive','primaire'));
+ montrer('Réservation manuelle','<label>Famille fictive<select id="client">'+clients.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('')+'</select></label><label>Créneau<select id="seance">'+activites.map((a,i)=>a.retiree||a.annulation?'':'<option '+(closeResa(i)?'disabled ':'')+'value="'+i+'">'+court(a.jour)+' · '+a.heure+' · '+a.nom+' · '+(closeResa(i)?'Inscriptions closes':libres(i)+' libre(s)')+'</option>').join('')+'</select></label><label>Places<input id="nombre" type="number" min="1" step="1" required value="1"></label><p id="estimation" aria-live="polite"></p><p id="erreur" role="alert"></p><div id="option-file" hidden>'+bouton('inscrire','Inscrire sur liste d’attente')+'</div>'+bouton('creer','Créer une demande fictive','primaire'));
+ $('#nombre').oninput=ajouterResume;
+ ajouterResume();
 }
-function modele(i){
- const m=modeles[i]||{nom:'',age:'',ico:'musique',duree:45,capacite:6,tarif:1200};
- montrer('Modèle d’atelier','<form id="edition"><label>Intitulé<input id="nom" required maxlength="55" value="'+echapper(m.nom)+'"></label><div class="icones" role="group" aria-label="Icône">'+Object.entries(pictos).map(([k,v])=>'<button type="button" class="btn" aria-pressed="'+(k===m.ico)+'" data-icone="'+k+'">'+icone(k)+v+'</button>').join('')+'</div><div class="aperçu outil" id="visuel"></div><div class="champs">'+
- [['age','Âge indicatif',m.age],['duree','Durée en minutes',m.duree],['capacite','Capacité',m.capacite],['tarif','Prix par enfant (€)',m.tarif/100]].map(([id,t,v])=>'<label>'+t+'<input '+(id==='age'?'':'required')+' id="'+id+'" value="'+echapper(v)+'" '+(id==='age'?'maxlength="40"':'type="number" min="1" step="'+(id==='tarif'?'0.01':'1')+'"')+'></label>').join('')+'</div><label>Visuel<select id="photo">'+Object.entries(images).map(([k,v])=>'<option value="'+k+'" '+(k===m.photo?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Description<textarea id="description" rows="2" maxlength="500">'+echapper(m.texte||'')+'</textarea></label><button class="btn primaire">Enregistrer le modèle</button></form>');
+function modele(i,plan=false,index){
+ const m=programme[index]||modeles[i]||{nom:'',age:'',ico:'musique',duree:45,capacite:6,tarif:1200};
+ const j=index===undefined?Math.max(14,moisAt):m.jour;
+ const dateAt=plan?'<div class="champs"><label>Date<input type="date" required id="dateat" min="2027-04-14" max="2027-06-30" value="'+iso(j)+'"></label><label>Début<input type="time" id="heureat" value="'+(m.heure||'10:00')+'" required></label></div><p id="alerteat" class="avert" role="status"></p>':'';
+ montrer(plan?'Séance en brouillon':'Modèle d’atelier','<form id="edition">'+dateAt+'<label>Catégorie'+selectResa('themeat','Catégorie',themes.map(t=>[t,t]),m.theme||'Autre')+'</label><label>Intitulé<input id="nom" required maxlength="55" value="'+echapper(m.nom)+'"></label><div class="icones" role="group" aria-label="Icône">'+Object.entries(pictos).map(([k,v])=>'<button type="button" class="btn" aria-pressed="'+(k===m.ico)+'" data-icone="'+k+'">'+icone(k)+v+'</button>').join('')+'</div><div class="aperçu outil" id="visuel"></div><div class="champs">'+
+ [['age','Âge indicatif',m.age],['duree','Durée en minutes',m.duree],['capacite','Capacité',m.capacite],['tarif','Prix par enfant (€)',m.tarif/100]].map(([id,t,v])=>'<label>'+t+'<input '+(id==='age'?'':'required')+' id="'+id+'" value="'+echapper(v)+'" '+(id==='age'?'maxlength="40"':'type="number" min="1" step="'+(id==='tarif'?'0.01':'1')+'"')+'></label>').join('')+'</div>' +champVisuel(m)+'<label>Description<textarea id="description" rows="2" maxlength="500">'+echapper(m.texte||'')+'</textarea></label><button class="btn primaire">'+(plan?'Enregistrer le brouillon':'Enregistrer le modèle')+'</button></form>');
+ const photoChoisie=gererVisuel(m);
+ if(index!==undefined)$('#edition').insertAdjacentHTML('afterend',bouton('retirerat-'+index,'Retirer ce brouillon','lien'));
+ if(plan){
+  const verifier=()=>{
+   const jour=depuisDate($('#dateat').value),heure=$('#heureat').value;
+   if(!heure||!jour)return;
+   const test={jour,heure,duree:+$('#duree').value,espace:'salle',type:'atelier'};
+   $('#alerteat').innerHTML=alerteAt(test,m);
+  };
+  $('#edition').oninput=verifier;verifier();
+ }
  const choix=()=>$('.icones [aria-pressed=true]').dataset.icone;
  const apercu=()=>$('#visuel').innerHTML=icone(choix())+echapper($('#nom').value||'Votre atelier');
  $('.icones').onclick=e=>{
@@ -369,15 +2207,37 @@ function modele(i){
  apercu();
  $('#edition').onsubmit=e=>{
   e.preventDefault();
-  const a={photo:$('#photo').value,texte:$('#description').value.trim(),nom:$('#nom').value.trim(),ico:choix(),age:$('#age').value.trim(),duree:+$('#duree').value,capacite:+$('#capacite').value,tarif:Math.round(100*$('#tarif').value)};
+  if($('#photo').disabled)return;
+  const a={theme:$('#themeat').value,texte:$('#description').value.trim(),nom:$('#nom').value.trim(),ico:choix(),age:$('#age').value.trim(),duree:+$('#duree').value,capacite:+$('#capacite').value,tarif:Math.round(100*$('#tarif').value)};
   if(!a.nom){$('#nom').value='';$('#nom').reportValidity();return}
-  modeles[i??modeles.length]=a;
+  a.modeleStats=m.modeleStats??prochainModeleStats++;
+  a.photo=photoChoisie();
+  if(plan){
+   Object.assign(a,{jour:depuisDate($('#dateat').value),heure:$('#heureat').value,type:'atelier',espace:'salle'});
+   programme[index??programme.length]=a;
+   moisAt=debutMois(a.jour);if(vueAt!=='calendrier')vueAt='mois';
+   enregistrer('Brouillon enregistré · '+a.nom+' · '+date(a.jour));
+   return;
+  }
+  vueAt='catalogue';modeles[i??modeles.length]=a;
   enregistrer('Modèle enregistré · '+a.nom+' · aucune séance publiée');
  };
 }
+document.addEventListener('input',e=>{
+ if(e.target.id==='rechDV'){rechercheDevis=e.target.value;$('#listeDV').innerHTML=resultatsDevis()}
+ if(e.target.id==='rechfam')filtrerFamilles();
+ if(e.target.id==='recherche'){recherche=e.target.value;$('#resultats').innerHTML=resultatsResa()}
+});
 document.addEventListener('change',e=>{
  const id=e.target.id;
- if(id==='jour')jour=+e.target.value;
+ if(id==='statutDV'){filtreDevis=e.target.value;rendre();$('#statutDV').focus();return}
+ if(id==='statutsoin'){filtreSoin=e.target.value;rendre();$('#statutsoin').focus();return}
+ if(id==='moisat'){moisAt=+e.target.value;rendre();$('#moisat').focus();return}
+ if(id==='origfam'){filtrerFamilles();return}
+ if(id==='seance'){ajouterResume();return}
+ if(id==='jour'){if(!e.target.value||!e.target.validity.valid)return;jour=depuisDate(e.target.value)}
+ else if(id==='typeResa')typeResa=e.target.value;
+ else if(id==='modeResa')modeResa=e.target.value;
  else if(id==='filtre')filtre=e.target.value;
  else if(id==='filtreJour')filtreJour=e.target.value;
  else return;
@@ -389,15 +2249,72 @@ document.addEventListener('click',e=>{
  if(!b)return;
  const [action,arg]=b.dataset.action.split('-'),i=arg===undefined?undefined:Number(arg);
  switch(action){
- case 'vue':vue=arg;rendre();break;
- case 'jour':jour=i;rendre();break;
+ case 'aujourdhui':case 'vue':case 'jour':case 'filtrer':case 'avant':case 'apres':{
+  if(action==='aujourdhui')jour=14;
+  else if(action==='vue')vue=arg;
+  else if(action==='jour')jour=i;
+  else if(action==='filtrer')categorie=arg;
+  else naviguer(action);
+  rendre();
+  document.querySelector('[data-action="'+b.dataset.action+'"]')?.focus({preventScroll:true});
+  break;
+ }
+ case 'listepart':archivesPart=!!i;rendre();break;
+ case 'modpart':editerPart(i);break;
+ case 'datepart':datePart(i);break;
+ case 'annonce':datePart(annonces[i].partenaire,i);break;
+ case 'retirerpart':{
+  const a=annonces[i];
+  doubleConfirmation('cette date',echapper(partenaires[a.partenaire].nom)+' · '+horaireDate(a),'La fiche du partenaire sera conservée.',()=>{
+   annonces.splice(i,1);enregistrer('Intervention retirée du planning privé');
+  });
+  break;
+ }
+ case 'archpart':{
+  const p=partenaires[i];
+  if(p.archive){p.archive=false;archivesPart=false;enregistrer('Fiche réactivée avec ses dates');break}
+  montrer('Archiver cette fiche ?', '<p>'+echapper(p.nom)+' et ses dates seront masqués dans la démo. Vous pourrez les réactiver depuis les archives.</p>'+bouton('confpart-'+i,'Archiver','primaire')+bouton('garder','Conserver'));break;
+ }
+ case 'confpart':partenaires[i].archive=true;enregistrer('Fiche archivée · dates conservées');break;
+ case 'presta':editerSoin(i);break;
+ case 'joursoin':jourSoin=i;dateSoin=true;rendre();break;
+ case 'semsoin':jourSoin=i;dateSoin=false;rendre();break;
+ case 'refsoin':jourSoin=14;dateSoin=true;filtreSoin='tout';rendre();break;
+ case 'toussoins':dateSoin=false;filtreSoin='tout';rendre();break;
+ case 'pausesoin':
+  editerPlage();
+  $('#ressource').value='maeva';
+  $('#date-plage').value=iso(Math.max(14,jourSoin));
+  $('#date-plage').dispatchEvent(new Event('input',{bubbles:true}));break;
+ case 'creneausoin':creneauSoin(i);break;
+ case 'bougersoin':creneauSoin(0,i);break;
+ case 'retirersoin':{
+  const a=activites[i];
+  if(a.type==='massage'&&!verrouSoin(i))doubleConfirmation('ce créneau',libelleAt(a),'La prestation reste au catalogue. La marge sera libérée.',()=>{
+   if(verrouSoin(i))return;
+   activites[i]={retiree:true};
+   enregistrer('Créneau de massage retiré · '+date(a.jour)+' à '+a.heure);
+  });
+  break;
+ }
+ case 'plage':editerPlage(undefined,true);break;
+ case 'bloquer':editerPlage();break;
+ case 'blocage':editerPlage(i);break;
+ case 'liberer':indispos.splice(i,1);enregistrer('Indisponibilité levée');break;
  case 'demande':fiche(i);break;
  case 'seance':{
   const a=activites[i];
-  montrer(a.nom,'<p>'+date(a.jour)+' · '+a.heure+'<br>'+places(i)+' / '+a.capacite+' places occupées</p>'+demandesDe(i).map(ligneDemande).join(''));
+  montrer(a.nom,'<p>'+date(a.jour)+' · '+a.heure+' – '+hh(fin(a))+'<br>'+espaces[a.espace]+' · '+prix(a.tarif)+(marge(a)?'<br>Marge jusqu’à '+hh(fin(a)+30):'')+'</p><p>'+places(i,true)+' confirmée(s) · '+(places(i)-places(i,true))+' en attente · '+libres(i)+' libre(s)</p>'+demandesDe(i).map(ligneDemande).join('')+(closeResa(i)?badge('Inscriptions closes'):libres(i)?bouton('ajout-'+i,'+ Réservation','primaire'):badge('Complet'))+gestionSeance(i)+actionsSoin(i));
   break;
  }
- case 'client':montrer(clients[i],demandes.filter(d=>d.client===i).map(ligneDemande).join(''));break;
+ case 'client':
+  famille=i;ficheOuverte=true;rendre();
+  $('#dossier h2').focus({preventScroll:true});
+  scrollTo(0,0);break;
+ case 'annuaire':ficheOuverte=false;rendre();$('[data-action="client-'+famille+'"]').focus();break;
+ case 'toutvoir':critere=origineFamille='';rendre();$('#rechfam').focus();break;
+ case 'editionfam':editerFamille(i);break;
+ case 'reserverfam':ajout();$('#client').value=i;$('#client').disabled=true;break;
  case 'confirmer':
  case 'refuser':{
   const d=demandes[i];
@@ -410,32 +2327,188 @@ document.addEventListener('click',e=>{
    d.motif=motif.value;
   }
   d.statut=action==='confirmer'?'Confirmée':'Refusée';
-  enregistrer('Demande '+d.statut.toLowerCase()+' · '+clients[d.client]+' · '+activites[d.activite].nom);
+  tracer(d,'Demande '+d.statut.toLowerCase()+' · '+activites[d.activite].nom);
   break;
  }
- case 'regler':demandes[i].regle=$('#mode').value;enregistrer('Règlement simulé · '+clients[demandes[i].client]);break;
- case 'ajout':ajout();break;
+ case 'onglet':
+  razResa();fileVisible=i===3;filtre=['Toutes','En attente','Confirmée','Toutes'][i];rendre();break;
+ case 'effacer':{
+  const liste=fileVisible;razResa();fileVisible=liste;rendre();break;
+ }
+ case 'regler':{
+  const d=demandes[i];
+  if(!facturable(d)||d.regle)break;
+  d.regle=$('#mode').value;
+  ecrituresStats.push({jour:14,mode:d.regle,valeur:montant(d)});
+  tracer(d,'Règlement simulé · '+prix(montant(d))+' · '+d.regle);break;
+ }
+ case 'correction':case 'annuler':motifAction(i,action);break;
+ case 'inverse':case 'annulation':{
+  const d=demandes[i],raison=$('#raison-resa');
+  raison.value=raison.value.trim();
+  if(!raison.reportValidity())break;
+  if(action==='inverse'&&d.regle){
+   const mode=d.regle;
+   ecrituresStats.push({jour:14,mode,valeur:-montant(d)});
+   d.regle=false;
+   tracer(d,'Correction · −'+prix(montant(d))+' · '+mode,raison.value);
+  }else if(action==='annulation'&&ouvert(d)){
+   d.statut='Annulée';
+   tracer(d,'Réservation annulée · '+quantite(d.q)+' libérée(s)',raison.value);
+  }
+  break;
+ }
+ case 'quantite':{
+  const d=demandes[i],max=d.q+libres(d.activite);
+  montrer('Modifier les places',infoResa(d)+'<label>Places (maximum '+max+')<input id="nb-edit" type="number" min="1" max="'+max+'" required value="'+d.q+'"></label><div class="outil">'+bouton('modifier-'+i,'Enregistrer','primaire')+bouton('demande-'+i,'Retour')+'</div>');
+  break;
+ }
+ case 'modifier':{
+  const d=demandes[i],q=+$('#nb-edit').value;
+  if(!ouvert(d)||d.regle||!$('#nb-edit').reportValidity()||q>d.q+libres(d.activite))break;
+  const avant=d.q;
+  d.q=q;tracer(d,quantite(avant)+' → '+quantite(q));break;
+ }
+ case 'fin':case 'absent':{
+  const d=demandes[i];
+  if(d.statut!=='Confirmée'||activites[d.activite].jour!==14)break;
+  d.statut=action==='fin'?'Terminée':'Absent';
+  tracer(d,d.statut);break;
+ }
+ case 'file':ficheFile(i);break;
+ case 'contacter':case 'convertir':{
+  const f=fileAttente[i];
+  if(!premier(f)||f.q>libres(f.activite))break;
+  if(action==='contacter'){
+   f.contact=journalDate();
+   enregistrer('Contact simulé · '+clients[f.client]+' · aucune place bloquée');
+  }else if(f.contact){
+   f.sortie='Demande créée';
+   if(!creerDemande(f.client,f.activite,f.q,'Liste d’attente'))f.sortie=false;
+  }
+  break;
+ }
+ case 'decline':montrer('Retirer de la liste ?',infoResa(fileAttente[i])+bouton('renonce-'+i,'Confirmer le retrait','primaire')+bouton('file-'+i,'Retour'));break;
+ case 'renonce':{
+  const f=fileAttente[i];
+  if(!f.sortie){
+   f.sortie='Retrait';
+   enregistrer('Retrait de la liste · '+clients[f.client]+' · '+activites[f.activite].nom);
+  }
+  break;
+ }
+ case 'inscrire':ajouterFile();break;
+ case 'ajout':{
+  ajout();
+  const selection=i??(page()==='planning'?activites.findIndex((a,k)=>a.jour===jour&&libres(k)>0):-1);
+  if(selection>=0&&!closeResa(selection)){
+   $('#seance').value=selection;
+   if(page()==='massages'){$('#seance').disabled=true;$('#nombre').readOnly=true}
+   ajouterResume();
+  }
+  else if(page()==='planning'){
+   const choix=new Option('Choisir une autre date','',true,true);
+   $('#seance').prepend(choix);
+   $('#seance').value='';
+   $('#erreur').textContent='Aucune place disponible pour le '+date(jour)+'.';
+  }
+  break;
+ }
  case 'creer':{
+  if(!$('#seance').value)break;
   const activite=+$('#seance').value,client=+$('#client').value,q=+$('#nombre').value;
   if(!$('#nombre').reportValidity())break;
-  if(places(activite)+q>activites[activite].capacite){$('#erreur').textContent='Capacité insuffisante. Choisissez un autre créneau.';break}
-  demandes.push({client,activite,q,statut:'En attente',regle:false});
-  filtre='Toutes';filtreJour='';
-  enregistrer('Demande créée · '+clients[client]);break;
- }
- case 'modele':modele(i);break;
- case 'copie':modeles.push({...modeles[i],nom:modeles[i].nom+' (copie)'});enregistrer('Modèle dupliqué sans réservation');break;
- case 'devis':{
-  const d=devis[i];
-  montrer(d.titre,'<p>'+clients[d.client]+' · '+d.date+'</p>'+(i?'<p class="insigne miel">Conflit avec les activités du 14 avril</p>':'')+'<p>Le suivi du devis ne bloque pas le planning.</p><label>Statut du devis<select id="etat">'+['Nouveau','En cours','Devis envoyé','Accepté','Refusé'].map(t=>'<option '+(t===d.etat?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+bouton('etat-'+i,'Appliquer à la démo','primaire'));
+  if(closeResa(activite)){$('#erreur').textContent='Cette séance est passée.';break}
+  if(!creerDemande(client,activite,q,'Saisie manuelle')){
+   $('#erreur').textContent='Capacité insuffisante. Choisissez un autre créneau.';
+   $('#option-file').hidden=q>activites[activite].capacite;
+  }
   break;
  }
- case 'etat':devis[i].etat=$('#etat').value;enregistrer('Devis · '+devis[i].titre+' · '+devis[i].etat);break;
- case 'apercu':montrer(echapper($('#objet').value),'<p style="white-space:pre-wrap">'+echapper($('#lettre').value)+'</p><small>Aucun destinataire ni envoi.</small>');break;
+ case 'garder':fenetre.close();break;
+ case 'archiveat':{
+  const m=modeles[i];m.archive=!m.archive;
+  enregistrer((m.archive?'Modèle archivé':'Modèle réactivé')+' · '+m.nom+' · séances inchangées');break;
+ }
+ case 'supmodele':supprimerModele(i);break;
+ case 'effacerat':supprimerSeance(i);break;
+ case 'annulerat':annulerSeance(i);break;
+ case 'vueat':vueAt=vuesAt[i];rendre();break;
+ case 'moiscal':moisAt=debutMois(i);rendre();break;
+ case 'datecal':jourAt(i);break;
+ case 'placer':programmerAt(modeles[i],+b.dataset.date,'creer');break;
+ case 'ouvrirat':ouvrirAt(i);break;
+ case 'deplacerat':programmerAt(programme[i],programme[i].jour,'deplacer');break;
+ case 'repeterat':programmerAt(programme[i],Math.min(91,programme[i].jour+7),'creer');break;
+ case 'planifier':modele(i,true);break;
+ case 'brouillon':modele(undefined,true,i);break;
+ case 'retirerat':{
+  const a=programme[i];
+  if(!a.source)doubleConfirmation('ce brouillon',echapper(libelleAt(a)),'Le modèle reste disponible.',()=>{
+   programme.splice(i,1);enregistrer('Brouillon retiré · '+a.nom);
+  });
+  break;
+ }
+ case 'report':reporterAt();break;
+ case 'filtreat':{
+  const actif=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',String(actif));
+  b.textContent=actif?'Afficher toutes les séances':'Brouillons uniquement';
+  document.querySelectorAll('.ligne-at.enligne').forEach(l=>l.hidden=actif);
+  break;
+ }
+ case 'voirat':apercuAt();break;
+ case 'publierat':publierAt();break;
+ case 'modele':modele(i);break;
+ case 'copie':modeles.push({...modeles[i],modeleStats:prochainModeleStats++,nom:modeles[i].nom+' (copie)'});enregistrer('Modèle dupliqué sans réservation');break;
+ case 'vuefete':ongletFete=i;rendre();break;
+ case 'formule':editerFormule(i);break;
+ case 'preparerfete':preparerFete(i);break;
+ case 'projetfete':projetFete(i);break;
+ case 'reportfete':reporterFete(i);break;
+ case 'soireefete':nouvelleSoiree();break;
+ case 'confirmerfete':{
+  const d=devis[i];
+  if(d.confirme||d.etat!=='Accepté'||alerteFete(d)){projetFete(i);break}
+  indispos.push({nom:d.titre,jour:d.jour,heure:d.heure,duree:d.duree,espace:d.espace,type:'blocage',projet:i});
+  d.confirme=true;jour=d.jour;categorie='tout';
+  noterDevis(d,'Date confirmée · '+espaces[d.espace]+' · '+horaireDate(d));break;
+ }
+ case 'groupeDV':filtreDevis=['','Nouveau','En cours','Accepté'][i];rechercheDevis='';rendre();break;
+ case 'devis':ficheDevis(i);break;
+ case 'editDV':editerDevis(i);break;
+ case 'apercuDV':ficheDevis(i,true);break;
+ case 'envoiDV':case 'etat':{
+  const d=devis[i];
+  if(d.confirme)break;
+  const etat=action==='envoiDV'?'Devis envoyé':$('#etat').value;
+  if(d.total==null&&['Devis envoyé','Accepté'].includes(etat)){
+   $('#errDV').textContent='Utilisez « Modifier et chiffrer » pour renseigner un montant avant cette étape.';break;
+  }
+  d.etat=etat;
+  noterDevis(d,d.etat==='Devis envoyé'?'Envoi simulé · aucun e-mail envoyé':'Statut du devis · '+d.etat);
+  break;
+ }
+ case 'periodeStats':plageStats=periodesStats[i].slice(0,2);rendre();break;
+ case 'datesStats':datesStats();break;
+ case 'exportStats':exporterStats();break;
+ case 'vueNL':vueNL=i;rendre();break;
+ case 'editionNL':editionNL(i);break;
+ case 'copieNL':editionNL(i,true);break;
+ case 'voirNL':apercuNL(i);break;
+ case 'inscrireNL':inscriptionNL();break;
+ case 'abonneNL':{
+  const a=abonnesNL[i];
+  if(a.etat===2)break;
+  a.etat=a.etat===1?0:2;
+  vueNL=4;
+  enregistrer(a.etat?'Désinscription immédiate simulée':'Confirmation simulée par la famille');
+  break;
+ }
  case 'reset':location.reload();break;
  }
 });
-window.onhashchange=()=>{fenetre.close();rendre();$('h1').focus({preventScroll:true});scrollTo(0,0)};
+window.onhashchange=()=>{ficheOuverte=false;fenetre.close();rendre();$('h1').focus({preventScroll:true});scrollTo(0,0)};
 rendre();
 </script>
 </body>

@@ -355,7 +355,9 @@ nav .account[aria-current]{color:var(--deep);font-weight:600}
 .choix-soin button[aria-pressed=false]:hover{border-color:var(--rose)}
 #soins{display:grid;gap:12px}
 #soins button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;text-align:left}
-#soins strong{font-weight:600}
+#soins strong{font-weight:600;overflow-wrap:anywhere}
+#soins .descriptif{flex-basis:100%;white-space:pre-line;overflow-wrap:anywhere;font-size:15px;font-weight:400;line-height:1.5}
+#bilan-soin{overflow-wrap:anywhere}
 #soins span{font-size:15px}
 #horaires{display:flex;flex-wrap:wrap;gap:10px}
 #horaires h3{width:100%;font-size:16px;font-weight:600;margin:10px 0 0}
@@ -1084,9 +1086,9 @@ document.querySelectorAll('[data-fiche]').forEach(lien=>{
 });
 // Démonstration isolée du planning public. Tarifs fictifs en centimes et horaires de Paris.
 const soinsDemo=[
- {nom:'Massage du dos',minutes:30,prix:3500,dates:[['Mardi 6 avril 2027','10:00','14:30'],['Jeudi 8 avril 2027','11:30']]},
- {nom:'Massage relaxant',minutes:60,prix:6500,dates:[['Mardi 6 avril 2027','11:00'],['Jeudi 8 avril 2027','14:00','15:30']]},
- {nom:'Massage des pieds',minutes:30,prix:3500,dates:[['Jeudi 8 avril 2027','10:00'],['Samedi 10 avril 2027','10:30','11:30']]}
+ {nom:'Massage du dos',descriptif:'Une pause dédiée au dos, aux épaules et à la nuque, avec des gestes adaptés à vos préférences.',minutes:30,prix:3500,dates:[['Mardi 6 avril 2027','10:00','14:30'],['Jeudi 8 avril 2027','11:30']]},
+ {nom:'Massage relaxant',descriptif:'Un moment de calme pour tout le corps, au rythme de gestes lents et enveloppants.',minutes:60,prix:6500,dates:[['Mardi 6 avril 2027','11:00'],['Jeudi 8 avril 2027','14:00','15:30']]},
+ {nom:'Massage des pieds',descriptif:'Un massage des pieds, des talons aux orteils, pour savourer un moment de détente.',minutes:30,prix:3500,dates:[['Jeudi 8 avril 2027','10:00'],['Samedi 10 avril 2027','10:30','11:30']]}
 ];
 const soins=document.querySelector('#soins'), horaires=document.querySelector('#horaires');
 const bilanSoin=document.querySelector('#bilan-soin'), demandeSoin=document.querySelector('#demande-soin');
@@ -1099,7 +1101,16 @@ for(const soin of soinsDemo){
  const bouton=document.createElement('button');
  const tarif=(soin.prix/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:0});
  const details=soin.minutes+' min · '+tarif;
- bouton.innerHTML='<strong>'+soin.nom+'</strong><span>'+details+'</span>';
+ const titreSoin=document.createElement('strong'),infos=document.createElement('span');
+ titreSoin.textContent=soin.nom;
+ infos.textContent=details;
+ bouton.append(titreSoin,infos);
+ if(soin.descriptif){
+  const texte=document.createElement('span');
+  texte.className='descriptif';
+  texte.textContent=soin.descriptif;
+  bouton.append(texte);
+ }
  soins.append(bouton);
  bouton.onclick=()=>{
   selectionner(soins,bouton);

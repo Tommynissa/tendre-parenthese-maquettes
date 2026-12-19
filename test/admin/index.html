@@ -558,9 +558,9 @@ span.evt-at{pointer-events:none}
 /* Début du modèle de confirmation */
 .courrielTP{font:16px/1.5 "Avenir Next",Avenir,Arial,sans-serif;color:#453934;background:#fffefa;border:1px solid #e9dfd6;border-radius:22px;overflow:hidden;overflow-wrap:anywhere;max-width:600px;margin:0 auto;text-align:center;container-type:inline-size}
 .courrielTP *{box-sizing:border-box}
-.courrielTP .linTP{background:#e9ded5;padding:18px 0 30px;border-radius:0 0 50% 50% / 0 0 18% 18%}
+.courrielTP .linTP{background:#e9ded5;padding:14px 0 0;overflow:hidden}
 .courrielTP img{display:block;margin:auto;width:109px;height:auto;border-radius:12%}
-.courrielTP .sceauTP{display:block;width:44px;margin:-23px auto 12px;border-radius:50%;background:#e3ebde;border:4px solid #fffefa;font:600 21px/36px Arial;color:#496248}
+.courrielTP .sceauTP{display:block;width:44px;margin:5px auto 10px;border-radius:50%;background:#e3ebde;border:4px solid #fffefa;font:600 21px/36px Arial;color:#496248}
 .courrielTP h3,.courrielTP .titreTP,.courrielTP .jourTP{font:400 34px/1.12 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.035em;margin:0}
 .courrielTP h3 em{color:#90555d}
 .courrielTP .corpsTP{padding:0 7% 24px}
@@ -2113,9 +2113,11 @@ function programmeNL(l){
   date(j).split(' ')[0]+'<span class="jourTP">'+numero(j)+'</span></time><div>'+
   liste.map(a=>'<div class="rdvNL"><b>'+a.nom+'</b><time datetime="'+a.heure+'">'+a.heure.replace(':',' h ')+'</time></div>').join('')+'</div></div>').join('');
 }
+// Le même filet lin et rose que sur le site, partagé par les huit modèles.
+const bandeauLinTP='<div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"><svg class="filetLin" aria-hidden="true" viewBox="-160 -1 320 39" style="display:block;margin-top:-14px;width:100%;height:clamp(25px,9cqi,39px);background:#fffefa;overflow:visible;fill:#e9ded5;stroke:#c89690;stroke-width:1"><path vector-effect="non-scaling-stroke" d="M-3000 -4V0H-160C-88 0-75 37 0 37S88 0 160 0H3000V-4"/></svg></div>';
 function courrielNL(l,programme){
  const planning='../#planning';
- return '<article class="courrielTP emailNL"><div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+
+ return '<article class="courrielTP emailNL">'+bandeauLinTP+
  '<span class="sceauTP" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" style="vertical-align:middle"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></span>'+
  '<div class="corpsTP"><div class="rubriqueNL">La lettre des familles</div><h3>'+echapper(l.objet)+'</h3>'+
  imageAt({...l,nom:'Illustration de la newsletter'})+(photoLocale(l.photo)?'':'<span class="legendeNL">Projection d’ambiance du café</span>')+
@@ -2378,7 +2380,7 @@ function courrielReservationTP(d,modele){
  const heure=h=>h.replace(':',' h ');
  const prixTP=montantDV(a.tarif*d.q);
  return '<article class="courrielTP">'+
-  '<div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+sceau+
+  bandeauLinTP+sceau+
   '<div class="corpsTP"><h3>'+titre+'</h3>'+
   (refus?'<p style="color:#89555c"><strong>Nous ne pouvons pas confirmer votre réservation.</strong></p>':recu?'<p style="color:#89555c"><strong>Votre réservation reste à confirmer.</strong></p>':'')+
   '<p>Bonjour '+echapper(clients[d.client].split(' ')[0])+',<br><span id="messageP">'+echapper(mailsParam[modele][2])+'</span></p>'+
@@ -2421,7 +2423,7 @@ function apercuMailDV(d){
  const base=d.total-somme(d.options,o=>o[1]);
  const ligne=(t,v)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0"><span>'+echapper(t)+'</span><strong style="white-space:nowrap">'+montantDV(v)+'</strong></div>';
  return '<div><div class="objetTP">Objet · <strong id="sujetP">'+echapper(objet)+'</strong> · '+ref+'</div>'+
- '<article class="courrielTP"><div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+
+ '<article class="courrielTP">'+bandeauLinTP+
  '<span class="sceauTP" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:middle"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"></path></svg></span>'+
  '<div class="corpsTP"><h3>Votre devis<br><em>sur mesure</em></h3>'+
  '<p>Bonjour '+echapper(clients[d.client].split(' ')[0])+',<br><span id="messageP">'+echapper(message)+'</span></p>'+
@@ -2455,7 +2457,7 @@ function apercuCompteTP(i){
  const precision=oubli?'Aucun mot de passe n’a été modifié.':'Aucun compte réel n’a été créé.';
  const aide=oubli?'Besoin d’aide pour accéder à votre compte ?':'Besoin d’aide pour créer votre compte ?';
  return '<div><div class="objetTP">Objet · <strong id="sujetP">'+echapper(objet)+'</strong></div>'+
- '<article class="courrielTP"><div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+
+ '<article class="courrielTP">'+bandeauLinTP+
  '<span class="sceauTP" aria-hidden="true" style="background:#f7e5dc;color:#89555c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" style="vertical-align:middle">'+iconeCompte+'</svg></span>'+
  '<div class="corpsTP"><h3>'+titre+'</h3>'+
  '<p>Bonjour Camille,<br><span id="messageP">'+echapper(message)+'</span></p>'+

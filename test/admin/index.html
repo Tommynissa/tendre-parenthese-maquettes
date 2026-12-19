@@ -533,6 +533,33 @@ span.evt-at{pointer-events:none}
  .filtresStats .switch{width:100%;flex-wrap:nowrap}
  .filtresStats .switch button{padding:6px 2px;flex:auto;font-size:13px;text-align:center}
 }
+.navParam{display:flex;flex-wrap:wrap}
+.navParam button{text-align:center;flex:auto}
+.pageParam .rang{overflow-wrap:anywhere}
+.maisonParam .rang{padding:13px 0;align-items:baseline;flex-wrap:wrap}
+.maisonParam .rang strong{margin-left:auto;max-width:100%;font-size:15px;text-align:right}
+.enseigneParam{display:flex;align-items:center;gap:15px;background:var(--creme);border-radius:15px;padding:12px;margin:16px 0}
+.enseigneParam img{width:70px;border-radius:10px}
+.enseigneParam strong{font:400 23px/1.2 var(--titre)}
+.enseigneParam small{display:block;color:var(--doux)}
+.delaisParam summary{padding:12px 0;color:var(--rose);font-weight:600;cursor:pointer}
+.delaisParam .rang:last-child{padding-bottom:14px}
+.piedParam{justify-content:space-between;margin:18px 0}
+#formParam fieldset{border:1px solid var(--bord);border-radius:15px;margin:0 0 14px;min-width:0}
+.paireParam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.paireParam input{max-width:100%;margin-bottom:0}
+#formParam .primaire{margin-top:12px}
+.exempleParam{margin:16px 0 0}
+#messageP{white-space:pre-wrap}
+@media(max-width:560px){
+ .pageParam .rang{flex-wrap:wrap}
+ .pageParam .rang>span:nth-child(2){min-width:110px}
+ .delaisParam .pastille{display:none}
+ .delaisParam .rang svg{width:16px}
+ .navParam button{flex:1 1 30%;font-size:14px}
+ .maisonParam .rang{font-size:15px}
+ .paireParam input{padding:6px}
+}
 </style>
 </head>
 <body>
@@ -2127,6 +2154,149 @@ function exporterStats(){
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
  enregistrer('Export CSV de démonstration · '+periodeStats());
 }
+// Réglages fictifs de la session. Aucun droit ni envoi réel.
+let sectionParam=0;
+const cafeParam={adresse:'Avenue de Crémat, 06200 Nice',mail:'contact@tendreparenthese.fr',tel:'',insta:'',ouverture:''};
+const joursParam=['Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const heuresParam=joursParam.map(()=>['','']);
+const equipeParam=['Gérante démo','Gérante 2','Gérante 3'].map((nom,i)=>({nom,mail:'gerante'+(i+1)+'@example.invalid'}));
+const delaisParam=new Map();
+const mailsParam=[
+ ['Demande reçue','Nous avons reçu votre demande','Nous vous répondrons après vérification des disponibilités. Votre demande est en attente.'],
+ ['Confirmation','Votre réservation est confirmée','Nous avons le plaisir de vous confirmer votre réservation. À très bientôt !'],
+ ['Refus','Une réponse à votre demande','Nous ne pouvons malheureusement pas donner suite à votre demande.'],
+ ['Rappel à 24 h','Votre rendez-vous de demain','Nous avons hâte de vous retrouver demain chez Tendre Parenthèse.']
+];
+const ligneParam=(t,v)=>'<div class="rang"><span>'+t+'</span><strong>'+v+'</strong></div>';
+const champParam=(id,t,v,attrs='')=>'<label>'+t+'<input id="'+id+'" value="'+echapper(v)+'" '+attrs+'></label>';
+const afficherHeures=h=>h[0]?h.join(' – '):'À définir';
+function maisonParam(){
+ const c=cafeParam;
+ const contact='<div class="enseigneParam"><img src="../images/logo.jpg" alt=""><div><strong>Tendre Parenthèse</strong><small>Nice Crémat</small></div></div>'+
+ [['Adresse',c.adresse],['E-mail',c.mail],['Téléphone',c.tel],['Instagram',c.insta],['Date d’ouverture',c.ouverture&&c.ouverture.split('-').reverse().join('/')]].map(([t,v])=>ligneParam(t,echapper(v||'À confirmer'))).join('');
+ const horaires=joursParam.map((t,i)=>ligneParam(t,afficherHeures(heuresParam[i]))).join('')+
+ '<p class="muted">Heure de Paris · Ces horaires sont informatifs. Pour bloquer une plage, utilisez le planning privé.</p>'+lien('planning','Planning privé');
+ return '<div class="grille maisonParam">'+bloc('Le <em>café</em>',contact,bouton('contactParam','Modifier'))+
+ bloc('Horaires <em>d’ouverture</em>',horaires,bouton('heuresParam','Modifier'))+'</div>';
+}
+function reservationsParam(){
+ const types=['atelier','massage','soiree'];
+ const contenu=types.map(type=>{
+  const lignes=activites.map((a,i)=>({a,i})).filter(({a})=>a.type===type&&!a.annulation&&a.jour>=14)
+   .sort((x,y)=>x.a.jour-y.a.jour||x.a.heure.localeCompare(y.a.heure));
+  return '<details class="delaisParam" '+(type==='atelier'?'open':'')+'><summary>'+categories[type]+' ('+lignes.length+')</summary>'+
+   lignes.map(({a,i})=>'<button class="rang" data-action="delaiParam-'+i+'">'+pastille(a.ico,'lin')+'<span><strong>'+a.nom+'</strong><small>'+court(a.jour)+' · '+a.heure+'</small></span>'+
+   badge(delaisParam.has(i)?delaisParam.get(i)+' h avant':'À définir',delaisParam.has(i)?'sauge':'lin')+icone('fleche')+'</button>').join('')+'</details>';
+ }).join('');
+ return '<div class="colonnes">'+bloc('Clôture des <em>inscriptions</em>','<p class="muted">Choisissez une activité pour simuler sa date limite. Les réservations existantes restent inchangées.</p>'+contenu)+
+ bloc('Règles en <em>vigueur</em>',ligneParam('Validation','Manuelle')+ligneParam('Paiement','Sur place · EUR')+ligneParam('Entre deux massages','30 min')+ligneParam('Garde','Fermée')+'<p>Les demandes en attente occupent déjà des places. Les listes d’attente sont traitées dans l’ordre d’inscription.</p>'+lien('reservations','Voir les réservations'))+'</div>';
+}
+function messagesParam(){
+ return '<div class="colonnes">'+bloc('E-mails de <em>réservation</em>',mailsParam.map(([t,objet],i)=>'<button class="rang" data-action="mailParam-'+i+'">'+pastille('newsletter','rose')+'<span><strong>'+t+'</strong><small>'+echapper(objet)+'</small></span>'+icone('fleche')+'</button>').join(''))+
+ bloc('Notifications','<p>Les demandes sont signalées dans l’administration et à l’adresse commune <strong>contact@tendreparenthese.fr</strong>.</p><p>Le rappel concerne uniquement une réservation confirmée à venir. Une annulation le supprime.</p>'+badge('Envois désactivés','lin')+'<p>Les communications aux abonnés sont gérées séparément.</p>'+lien('newsletter','Newsletter'))+'</div>';
+}
+function comptesParam(){
+ const liste=equipeParam.map((g,i)=>'<button class="rang" data-action="compteParam-'+i+'">'+pastille('clients','sauge')+'<span><strong>'+echapper(g.nom)+(i?'':' · Vous')+'</strong><small>'+echapper(g.mail)+'</small></span>'+icone('fleche')+'</button>').join('');
+ return '<div class="colonnes">'+bloc('Comptes <em>gérantes</em>',liste,bouton('compteParam','+ Gérante','primaire'))+
+ bloc('Droits et <em>sécurité</em>','<p>Chaque gérante dispose d’un compte individuel avec les mêmes droits de gestion.</p><p>L’administration technique est séparée. Les accès salariés sont inactifs. Les intervenants n’ont pas de compte.</p><p class="muted">Aucune authentification dans la démo. Une protection en deux étapes pourra être proposée en option.</p>')+'</div>';
+}
+function tableauParam(){
+ const onglets=['Le café','Réservations','E-mails','Équipe','Historique'];
+ const contenu=[maisonParam,reservationsParam,messagesParam,comptesParam,historiqueHTML][sectionParam]();
+ return '<div class="switch onglets-at navParam">'+onglets.map((t,i)=>'<button data-action="ongletParam-'+i+'" aria-pressed="'+(sectionParam===i)+'">'+t+'</button>').join('')+'</div>'+
+ '<div class="pageParam">'+contenu+'</div><div class="outil piedParam"><small class="muted">Essais fictifs • Les modifications disparaissent au rechargement. Aucune publication.</small>'+bouton('reset','Réinitialiser la démo','lien')+'</div>';
+}
+function formulaireParam(titre,html,valider){
+ montrer(titre,'<form id="formParam" autocomplete="off">'+html+'<button class="btn primaire">Enregistrer</button></form>');
+ const form=$('#formParam');
+ form.oninput=e=>e.target.setCustomValidity('');
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const action=valider();
+  if(action)enregistrer(action);
+ };
+}
+function erreurParam(champ,texte){
+ champ.setCustomValidity(texte);champ.reportValidity();
+}
+function contactParam(){
+ const c=cafeParam;
+ formulaireParam('Coordonnées du café',champParam('adresseP','Adresse',c.adresse,'required maxlength="120"')+
+ champParam('mailP','E-mail public',c.mail,'type="email" required maxlength="120"')+
+ champParam('telP','Téléphone professionnel',c.tel,'type="tel" maxlength="24"')+
+ champParam('instaP','Identifiant Instagram',c.insta,'pattern="@?[A-Za-z0-9_.]{1,30}" placeholder="@…"')+
+ champParam('ouvertureP','Date d’ouverture confirmée',c.ouverture,'type="date"')+
+ '<p class="muted">Laissez les informations à confirmer vides. Utilisez uniquement des exemples fictifs.</p>',()=>{
+  if(!$('#adresseP').value.trim())return erreurParam($('#adresseP'),'Indiquez une adresse.');
+  for(const k of Object.keys(c))c[k]=$('#'+k+'P').value.trim();
+  return 'Coordonnées du café modifiées';
+ });
+}
+function horairesParam(){
+ const champs=joursParam.map((t,i)=>'<fieldset><legend>'+t+'</legend><div class="paireParam">'+champParam('debutP'+i,'Ouverture',heuresParam[i][0],'type="time"')+champParam('finP'+i,'Fermeture',heuresParam[i][1],'type="time"')+'</div></fieldset>').join('');
+ formulaireParam('Horaires d’ouverture','<p>Laissez les deux champs vides si les horaires restent à définir.</p>'+champs,()=>{
+  const plages=[];
+  for(const [i,t] of joursParam.entries()){
+   const a=$('#debutP'+i),b=$('#finP'+i);
+   if(a.value||b.value){
+    if(!a.value)return erreurParam(a,'Indiquez l’ouverture du '+t.toLowerCase()+'.');
+    if(b.value<=a.value)return erreurParam(b,'Choisissez une fermeture après l’ouverture.');
+   }
+   plages.push([a.value,b.value]);
+  }
+  heuresParam.splice(0,heuresParam.length,...plages);
+  return 'Horaires du café modifiés';
+ });
+ $('#formParam').oninput=()=>$('#formParam').querySelectorAll('input').forEach(x=>x.setCustomValidity(''));
+}
+function delaiParam(i){
+ const a=activites[i];
+ formulaireParam('Clôture des inscriptions','<p><strong>'+a.nom+'</strong><br>'+date(a.jour)+' à '+a.heure+'</p>'+
+ champParam('delaiP','Nombre d’heures avant le début',delaisParam.get(i)??'','type="number" min="0" step="1"')+
+ '<p id="limiteP" role="status"></p><small>Champ vide pour retirer le délai. Ce calcul ne ferme aucune inscription réelle.</small>',()=>{
+  if($('#delaiP').value==='')delaisParam.delete(i);
+  else delaisParam.set(i,+$('#delaiP').value);
+  return 'Délai de réservation modifié · '+court(a.jour)+' à '+a.heure;
+ });
+ const champ=$('#delaiP');
+ const calcul=()=>{
+  const instant=new Date(iso(a.jour)+'T'+a.heure+':00+02:00');
+  const limite=new Date(instant-Number(champ.value)*3600000);
+  champ.setCustomValidity(Number.isNaN(limite.getTime())?'Délai invalide.':'');
+  $('#limiteP').textContent=!champ.value?'Délai à définir':!champ.validity.valid?'Choisissez un nombre entier positif ou nul.':
+   'Clôture le '+limite.toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'long',timeStyle:'short'})+' (heure de Paris).';
+ };
+ champ.oninput=calcul;calcul();
+}
+function mailParam(i){
+ const [titre,objet,texte]=mailsParam[i];
+ const donnees='Activité · Date · Heure'+(i===2?' · Motif personnalisé':'');
+ formulaireParam(titre,champParam('objetP','Objet',objet,'required maxlength="100"')+
+ '<label>Message<textarea id="texteP" required maxlength="1500" rows="4">'+echapper(texte)+'</textarea></label>'+
+ '<small>Informations ajoutées automatiquement et protégées</small><strong>'+donnees+'</strong>'+
+ '<article class="bloc exempleParam"><small>Aperçu fictif</small><h3 id="sujetP"></h3><p id="messageP"></p>Éveil musical · 14 avril 2027 à 10 h'+(i===2?'<p>Motif fictif · Aucun créneau disponible.</p>':'')+'<small>Tendre Parenthèse</small></article>',()=>{
+  for(const c of [$('#objetP'),$('#texteP')])if(!c.value.trim())return erreurParam(c,'Complétez ce champ.');
+  mailsParam[i]=[titre,$('#objetP').value.trim(),$('#texteP').value.trim()];
+  return 'Modèle d’e-mail modifié · '+titre;
+ });
+ const apercu=()=>{
+  $('#sujetP').textContent=$('#objetP').value;
+  $('#messageP').textContent=$('#texteP').value;
+ };
+ $('#objetP').oninput=$('#texteP').oninput=apercu;apercu();
+}
+function compteParam(i){
+ const g=equipeParam[i];
+ formulaireParam(g?'Modifier une gérante':'Ajouter une gérante',champParam('nomP','Nom fictif',g?.nom||'','required maxlength="50"')+
+ champParam('identifiantP','E-mail fictif en @example.invalid',g?.mail||'','type="email" required pattern=".+@example[.]invalid" maxlength="100"')+
+ '<p>Aucune invitation envoyée. Ce compte fictif ne donne accès à aucun service.</p>',()=>{
+  const nom=$('#nomP').value.trim(),mail=$('#identifiantP').value.toLowerCase();
+  if(!nom)return erreurParam($('#nomP'),'Indiquez un nom fictif.');
+  if(equipeParam.some((p,k)=>k!==i&&p.mail===mail))return erreurParam($('#identifiantP'),'Cette adresse est déjà utilisée.');
+  equipeParam[i??equipeParam.length]={nom,mail};
+  return g?'Compte gérante modifié':'Compte gérante fictif ajouté';
+ });
+}
 const vues={
  accueil,planning,reservations,ateliers:bibliotheque,
  clients:annuaire,
@@ -2137,7 +2307,7 @@ const vues={
  devis:tableauDevis,
  newsletter:tableauNL,
  statistiques:tableauStats,
- parametres:()=>bloc('Accès et paramètres','<p>Gérante de démonstration · droits communs aux gérantes.</p><p>Administration technique séparée. Aucun accès salarié ou intervenant.</p><p>Heure de Paris · Euro · Envois désactivés</p>'+bouton('reset','Réinitialiser la démo'))+historiqueHTML()
+ parametres:tableauParam
 };
 function rendre(){
  navigation();
@@ -2505,7 +2675,16 @@ document.addEventListener('click',e=>{
   enregistrer(a.etat?'Désinscription immédiate simulée':'Confirmation simulée par la famille');
   break;
  }
- case 'reset':location.reload();break;
+ case 'ongletParam':sectionParam=i;rendre();$('#contenu [data-action="ongletParam-'+i+'"]').focus({preventScroll:true});break;
+ case 'contactParam':contactParam();break;
+ case 'heuresParam':horairesParam();break;
+ case 'delaiParam':delaiParam(i);break;
+ case 'mailParam':mailParam(i);break;
+ case 'compteParam':compteParam(i);break;
+ case 'reset':
+  montrer('Réinitialiser la démo ?', '<p>Tous les essais de cette session seront perdus, y compris dans les autres rubriques.</p><div class="outil">'+bouton('garder','Annuler')+bouton('resetParam','Réinitialiser toute la démo','primaire')+'</div>');
+  break;
+ case 'resetParam':location.reload();break;
  }
 });
 window.onhashchange=()=>{ficheOuverte=false;fenetre.close();rendre();$('h1').focus({preventScroll:true});scrollTo(0,0)};

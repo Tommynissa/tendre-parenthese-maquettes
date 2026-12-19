@@ -493,17 +493,12 @@ span.evt-at{pointer-events:none}
 .lettreNL h2,.lettreNL p{margin:10px 0 0}
 .lettreNL p{color:var(--doux)}
 .lettreNL small{margin-top:auto}
-.emailNL>img:first-child{display:block;margin:0 auto 16px}
-.emailNL h2{padding:0;text-align:center}
-.emailNL small{margin-top:16px}
 #listeNL .rang{flex-wrap:wrap}
 #listeNL strong{margin-right:auto;min-width:0}
 #listeNL .rang>.insigne{flex:none;white-space:nowrap}
-.emailNL .rang>span{flex:0 0 48%}
 @media(max-width:600px){
  #listeNL strong{flex-basis:100%}
  #rechercheNL,#statutNL{width:100%}
- .emailNL .rang>span{flex-basis:100%}
 }
 .filtresStats{justify-content:space-between}
 .filtresStats .switch{gap:0}
@@ -560,6 +555,67 @@ span.evt-at{pointer-events:none}
  .maisonParam .rang{font-size:15px}
  .paireParam input{padding:6px}
 }
+/* Début du modèle de confirmation */
+.courrielTP{font:16px/1.5 "Avenir Next",Avenir,Arial,sans-serif;color:#453934;background:#fffefa;border:1px solid #e9dfd6;border-radius:22px;overflow:hidden;overflow-wrap:anywhere;max-width:600px;margin:0 auto;text-align:center;container-type:inline-size}
+.courrielTP *{box-sizing:border-box}
+.courrielTP .linTP{background:#e9ded5;padding:18px 0 30px;border-radius:0 0 50% 50% / 0 0 18% 18%}
+.courrielTP img{display:block;margin:auto;width:109px;height:auto;border-radius:12%}
+.courrielTP .sceauTP{display:block;width:44px;margin:-23px auto 12px;border-radius:50%;background:#e3ebde;border:4px solid #fffefa;font:600 21px/36px Arial;color:#496248}
+.courrielTP h3,.courrielTP .titreTP,.courrielTP .jourTP{font:400 34px/1.12 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.035em;margin:0}
+.courrielTP h3 em{color:#90555d}
+.courrielTP .corpsTP{padding:0 7% 24px}
+.courrielTP p{margin:14px 0}
+.courrielTP #messageP{white-space:pre-wrap}
+.courrielTP .billetTP{background:#fbf2ee;border-radius:18px;margin:22px 0;text-align:left;padding:20px}
+.courrielTP .activiteTP{display:flex;align-items:center;gap:18px;padding-bottom:16px}
+.courrielTP .dateTP{background:#fffefa;color:#90555d;border-radius:12px;text-align:center;padding:10px 6px;min-width:84px;font-size:12px;line-height:1.2;font-weight:600}
+.courrielTP .jourTP{display:block;font-size:33px}
+.courrielTP .titreTP{font-size:26px;margin-bottom:5px}
+.courrielTP .tarifTP{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;padding-top:14px;border-top:1px dashed #d7bfb7;font-size:15px}
+.courrielTP .signatureTP{font:italic 21px/1.4 "Iowan Old Style",Palatino,Georgia,serif;color:#90555d}
+.courrielTP footer{background:#f1f4ed;color:#41553e;padding:18px 6%;font-size:14px}
+.courrielTP footer strong,.courrielTP .refTP{display:block}
+.courrielTP .refTP{font-size:13px;color:#6b5b54;margin-top:8px}
+@container (max-width:420px){
+ .courrielTP .corpsTP{padding:0 5% 18px}
+ .courrielTP .billetTP{padding:14px}
+ .courrielTP .activiteTP{gap:10px;font-size:14px}
+ .courrielTP .dateTP{min-width:66px;font-size:11px}
+ .courrielTP h3{font-size:28px}
+ .courrielTP .titreTP{font-size:22px}
+ .courrielTP .tarifTP{font-size:14px}
+}
+/* Fin du modèle de confirmation */
+dialog:has(.editionTP){width:min(96%,1060px)}
+.editionTP{display:grid;grid-template-columns:minmax(280px,2fr) minmax(0,3fr);align-items:start;gap:24px;clear:both}
+.editionTP .champsTP{position:sticky;top:0}
+.objetTP{margin:0 auto 12px;max-width:600px;font-size:14px}
+@media(max-width:800px){.editionTP{display:block}.editionTP .champsTP{position:static;margin-bottom:20px}}
+@media(max-width:480px){dialog:has(.courrielTP){padding:14px}}
+/* Début du modèle newsletter */
+.emailNL .illustration{width:100%;display:block;aspect-ratio:2.28;height:auto;object-fit:cover;border-radius:16px;margin:18px auto 0}
+.emailNL .legendeNL{display:block;font-size:12px;color:#70635c;margin-top:5px}
+.emailNL .rubriqueNL{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#89555c;font-weight:600;margin-bottom:8px}
+.emailNL .agendaNL{margin:22px 0 18px;text-align:left}
+.emailNL .dateNL{padding:13px 0;display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:18px;border-bottom:1px solid #ebdfd7}
+.emailNL .dateNL:first-child{border-top:1px solid #ebdfd7}
+.emailNL .dateTP{background:#faece8;min-width:0;padding:8px 2px}
+.emailNL .jourTP{font-size:25px}
+.emailNL .rdvNL{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0}
+.emailNL .rdvNL b{font-weight:600}
+.emailNL .rdvNL time{white-space:nowrap;color:#52634a;font-size:15px}
+.emailNL .actionNL{display:inline-block;background:#89555c;color:white;text-decoration:none;padding:13px 23px;border-radius:26px;font-weight:600}
+.emailNL .signatureTP{margin:22px 0 0}
+.emailNL summary{display:inline-block;text-decoration:underline;cursor:pointer;padding:12px 8px;list-style:none;font-weight:600}
+.emailNL footer{padding-bottom:8px}
+@container(max-width:420px){
+ .emailNL .dateNL{grid-template-columns:63px minmax(0,1fr);gap:11px;padding:10px 0}
+ .emailNL .rdvNL{flex-wrap:wrap;gap:0 5px;font-size:15px}
+ .emailNL .rdvNL time{font-size:14px}
+ .emailNL .illustration{aspect-ratio:1.8}
+}
+/* Fin du modèle newsletter */
+dialog:has(.emailNL){width:min(96%,660px)}
 </style>
 </head>
 <body>
@@ -910,9 +966,13 @@ function infoResa(d){
 function fiche(i){
  const d=demandes[i],a=activites[d.activite];
  let html=infoResa(d)+'<div class="ligne">'+statut(d)+'<small>'+references(d)+' · '+(d.origine||'Site')+'</small></div>';
+ if(d.statut==='En attente')html+=bouton('recuTP-'+i,'Aperçu de l’accusé de réception','lien');
+ if(d.statut==='Confirmée')html+=bouton('voirTP-'+i,'Aperçu de l’e-mail de confirmation','lien');
+ if(rappelPossibleTP(d))html+=bouton('rappelTP-'+i,'Aperçu du rappel à 24 h','lien');
+ if(d.statut==='Refusée')html+=bouton('refusTP-'+i,'Aperçu de l’e-mail de refus','lien');
  if(d.motif)html+='<p>'+echapper(d.motif)+'</p>';
  if(d.statut==='En attente'){
-  html+='<p>Les places sont déjà décomptées.</p><label>Motif en cas de refus<textarea id="motif" maxlength="220" placeholder="Message fictif pour la famille"></textarea></label><div class="outil">'+bouton('confirmer-'+i,'Confirmer','primaire')+bouton('refuser-'+i,'Refuser')+'</div>';
+  html+='<p>Les places sont déjà décomptées.</p><label>Motif du refus transmis à la famille<textarea id="motif" maxlength="220" placeholder="Message fictif pour la famille"></textarea></label>'+bouton('refusTP-'+i,'Prévisualiser le refus','lien')+'<div class="outil">'+bouton('confirmer-'+i,'Confirmer','primaire')+bouton('refuser-'+i,'Refuser')+'</div>';
  }
  if(d.regle)html+='<p>Réglé sur place · '+prix(montant(d))+' · '+d.regle+'</p>'+bouton('correction-'+i,'Corriger le règlement','lien');
  else if(facturable(d))html+='<p>Règlement sur place · '+prix(montant(d))+'</p><select id="mode" aria-label="Mode de règlement"><option>Carte</option><option>Espèces</option></select><div class="outil">'+bouton('regler-'+i,'Simuler le règlement','primaire')+'</div>';
@@ -1893,12 +1953,13 @@ function ficheDevis(i,apercu=false){
  ligne('Total',prixDevis(d))+'</div>';
  if(apercu){
   montrer('Devis '+refDevis(d),detail+'<p>'+(d.confirme?'Date confirmée.':'La date reste à confirmer par l’équipe.')+'</p><small>Exemple fictif sans valeur contractuelle. Aucun e-mail envoyé.</small>'+
-  '<div class="outil">'+(editable&&['En cours','Nouveau'].includes(d.etat)&&d.total!=null?bouton('envoiDV-'+i,'Simuler l’envoi','primaire'):'')+bouton('devis-'+i,'Retour')+'</div>');
+  '<div class="outil">'+(peutRelireDV(d)?bouton('mailDV-'+i,'Aperçu de l’e-mail','primaire'):'')+bouton('devis-'+i,'Retour')+'</div>');
   return;
  }
  const suivi='<details class="histo"><summary>Historique du devis</summary>'+(d.suivi||[]).map(h=>'<small>Gérante démo · '+h.date+'</small>'+echapper(h.texte)).join('')+'<small>Demande fictive · '+refDevis(d)+'</small></details>';
  montrer('Devis '+refDevis(d),detail+'<p class="avert">'+alerteDevis(d)+'</p>'+
- '<div class="outil">'+(editable?bouton('editDV-'+i,'Modifier et chiffrer','primaire'):'')+bouton('apercuDV-'+i,'Aperçu du devis')+'</div>'+
+ '<div class="outil">'+(editable?bouton('editDV-'+i,'Modifier et chiffrer','primaire'):'')+bouton('apercuDV-'+i,'Aperçu du devis')+
+ (peutRelireDV(d)?bouton('mailDV-'+i,'Aperçu de l’e-mail'):'')+'</div>'+
  (editable?'<div class="histo"><label>Statut du devis'+selectResa('etat','Statut du devis',etatsDevis.map(t=>[t,t]),d.etat)+'</label>'+
  '<p class="avert" role="alert" id="errDV"></p>'+bouton('etat-'+i,'Appliquer le statut')+'</div>':badge('Date confirmée','sauge'))+
  '<p class="muted">Aucun envoi réel. Le statut du devis ne bloque pas le planning.</p>'+bouton('projetfete-'+i,'Voir le projet et la date','lien')+suivi);
@@ -1962,7 +2023,7 @@ function editerDevis(i){
 // Newsletter de démonstration, indépendante des comptes clients et des messages de service.
 const themesNL=['Planning mensuel','Nouveaux ateliers','Soirées et événements','Promotions'];
 const lettresNL=[
- {theme:0,mois:1,photo:'Atelier',objet:'Avril chez Tendre Parenthèse',texte:'Bonjour,\n\nEntre peinture végétale et soirée contes, voici quelques idées pour partager un moment en famille. Retrouvez nos prochains rendez-vous ci-dessous.'},
+ {theme:0,mois:1,photo:'Atelier',objet:'Avril chez Tendre Parenthèse',texte:'Ce mois-ci, on peint avec les couleurs des plantes, on explore les sons et on se retrouve en famille pour une soirée de contes.'},
  {theme:1,photo:'Eveil',objet:'Une première rencontre en musique',texte:'Des comptines, des sons et des instruments à explorer ensemble. Découvrez notre atelier d’éveil musical en duo.'}
 ];
 const statutsNL=['Confirmé','En attente','Désinscrit'];
@@ -2040,17 +2101,34 @@ function editionNL(i,copie=false){
 }
 function programmeNL(l){
  if(l.theme!==0)return '';
- return activites.filter(a=>['atelier','soiree'].includes(a.type)&&!a.annulation&&!a.retiree&&a.jour>=14&&nomMois(a.jour)===nomMois(l.mois))
-  .sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure))
-  .map(a=>'<div class="rang"><strong>'+a.nom+'</strong><span>'+date(a.jour)+' · '+a.heure+'</span></div>').join('');
+ const jours=new Map();
+ for(const a of activites.filter(a=>['atelier','soiree'].includes(a.type)&&!a.annulation&&!a.retiree&&a.jour>=14&&nomMois(a.jour)===nomMois(l.mois))
+  .sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure))){
+  if(!jours.has(a.jour))jours.set(a.jour,[]);
+  jours.get(a.jour).push(a);
+ }
+ return [...jours].map(([j,liste])=>'<div class="dateNL"><time class="dateTP" datetime="'+iso(j)+'">'+
+  date(j).split(' ')[0]+'<span class="jourTP">'+numero(j)+'</span></time><div>'+
+  liste.map(a=>'<div class="rdvNL"><b>'+a.nom+'</b><time datetime="'+a.heure+'">'+a.heure.replace(':',' h ')+'</time></div>').join('')+'</div></div>').join('');
+}
+function courrielNL(l,programme){
+ const planning='../#planning';
+ return '<article class="courrielTP emailNL"><div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+
+ '<span class="sceauTP" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" style="vertical-align:middle"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></span>'+
+ '<div class="corpsTP"><div class="rubriqueNL">La lettre des familles</div><h3>'+echapper(l.objet)+'</h3>'+
+ imageAt({...l,nom:'Illustration de la newsletter'})+(photoLocale(l.photo)?'':'<span class="legendeNL">Projection d’ambiance du café</span>')+
+ '<p style="white-space:pre-wrap">'+echapper(l.texte)+'</p>'+
+ (programme?'<div class="titreTP">Au programme en <em style="color:#90555d">'+nomMois(l.mois)+'</em></div><div class="agendaNL">'+programme+'</div>':'')+
+ (l.theme===3?'':'<a class="actionNL" href="'+planning+'" target="_blank" rel="noopener">Découvrir le planning</a>')+
+ '<div class="signatureTP">À très bientôt,<br>l’équipe de Tendre Parenthèse</div></div>'+
+ '<footer>Vous recevez cette lettre à la suite de votre inscription à la newsletter de Tendre Parenthèse.'+
+ '<details><summary>Se désinscrire</summary><div>Désinscription simulée. Aucun abonnement réel n’a été modifié.</div></details></footer></article>';
 }
 function apercuNL(i){
  const l=lettresNL[i],programme=l.envoi?.programme??programmeNL(l),nb=l.envoi?.nb??audienceNL();
  const probleme=!nb?'Aucun abonné confirmé.':l.theme===0&&!programme?'Aucun rendez-vous publié pour ce mois.':'';
  montrer(l.envoi?'Envoi simulé':'Aperçu de la newsletter',
- '<article class="bloc emailNL"><img width="85" src="../images/logo.jpg" alt="Tendre Parenthèse">'+
- '<h2>'+echapper(l.objet)+'</h2>'+imageAt({...l,nom:'Illustration de la newsletter'})+'<p style="white-space:pre-wrap">'+echapper(l.texte)+'</p>'+programme+
- '<small>Vous recevez ce message car vous êtes inscrit à notre newsletter. <u>Se désinscrire</u> (exemple)</small></article>'+
+ courrielNL(l,programme)+
  '<p>'+nombreNL(nb)+' · '+(l.envoi?'Simulation du '+l.envoi.date:'Adresses confirmées uniquement')+'</p>'+
  (l.envoi?bouton('copieNL-'+i,'Dupliquer'):bouton('editionNL-'+i,'Modifier')+
  (probleme?'<p class="avert">'+probleme+'</p>':'<label class="accord-at"><input type="checkbox" id="accordNL">Je valide le contenu et le nombre de destinataires.</label><button class="btn primaire" id="envoyerNL" disabled>Simuler l’envoi</button>')));
@@ -2162,10 +2240,13 @@ const heuresParam=joursParam.map(()=>['','']);
 const equipeParam=['Gérante démo','Gérante 2','Gérante 3'].map((nom,i)=>({nom,mail:'gerante'+(i+1)+'@example.invalid'}));
 const delaisParam=new Map();
 const mailsParam=[
- ['Demande reçue','Nous avons reçu votre demande','Nous vous répondrons après vérification des disponibilités. Votre demande est en attente.'],
- ['Confirmation','Votre réservation est confirmée','Nous avons le plaisir de vous confirmer votre réservation. À très bientôt !'],
- ['Refus','Une réponse à votre demande','Nous ne pouvons malheureusement pas donner suite à votre demande.'],
- ['Rappel à 24 h','Votre rendez-vous de demain','Nous avons hâte de vous retrouver demain chez Tendre Parenthèse.']
+ ['Demande reçue','Nous avons bien reçu votre demande de réservation','Merci d’avoir choisi Tendre Parenthèse ! Notre équipe va vérifier les disponibilités et vous répondra par e-mail.'],
+ ['Confirmation','Votre réservation est confirmée','Nous avons hâte de vous accueillir chez Tendre Parenthèse. Voici les détails de votre rendez-vous.'],
+ ['Refus','Notre réponse à votre demande de réservation','Merci d’avoir pensé à Tendre Parenthèse. Nous aurions aimé vous accueillir et sommes désolées pour cette déception.'],
+ ['Rappel à 24 h','À demain chez Tendre Parenthèse !','Nous avons hâte de vous retrouver demain. Voici un petit rappel pour préparer votre visite en toute tranquillité.'],
+ ['Envoi d’un devis','Votre devis Tendre Parenthèse','Merci de nous avoir parlé de votre projet ! Voici la proposition que nous avons préparée pour vous.'],
+ ['Création de compte','Bienvenue chez Tendre Parenthèse ! Confirmez votre adresse e-mail','Quel plaisir de vous accueillir ! Dans votre espace famille, vous pourrez retrouver vos prochains ateliers et suivre vos demandes de réservation.'],
+ ['Mot de passe oublié','Réinitialisation de votre mot de passe Tendre Parenthèse','Nous avons reçu une demande de réinitialisation du mot de passe de votre espace famille.']
 ];
 const ligneParam=(t,v)=>'<div class="rang"><span>'+t+'</span><strong>'+v+'</strong></div>';
 const champParam=(id,t,v,attrs='')=>'<label>'+t+'<input id="'+id+'" value="'+echapper(v)+'" '+attrs+'></label>';
@@ -2192,7 +2273,7 @@ function reservationsParam(){
  bloc('Règles en <em>vigueur</em>',ligneParam('Validation','Manuelle')+ligneParam('Paiement','Sur place · EUR')+ligneParam('Entre deux massages','30 min')+ligneParam('Garde','Fermée')+'<p>Les demandes en attente occupent déjà des places. Les listes d’attente sont traitées dans l’ordre d’inscription.</p>'+lien('reservations','Voir les réservations'))+'</div>';
 }
 function messagesParam(){
- return '<div class="colonnes">'+bloc('E-mails de <em>réservation</em>',mailsParam.map(([t,objet],i)=>'<button class="rang" data-action="mailParam-'+i+'">'+pastille('newsletter','rose')+'<span><strong>'+t+'</strong><small>'+echapper(objet)+'</small></span>'+icone('fleche')+'</button>').join(''))+
+ return '<div class="outil"><a class="btn" href="../emails/" target="_blank" rel="noopener">Voir les huit e-mails et le devis PDF</a></div><div class="colonnes">'+bloc('E-mails aux <em>familles</em>',mailsParam.map(([t,objet],i)=>'<button class="rang" data-action="mailParam-'+i+'">'+pastille('newsletter','rose')+'<span><strong>'+t+'</strong><small>'+echapper(objet)+'</small></span>'+icone('fleche')+'</button>').join(''))+
  bloc('Notifications','<p>Les demandes sont signalées dans l’administration et à l’adresse commune <strong>contact@tendreparenthese.fr</strong>.</p><p>Le rappel concerne uniquement une réservation confirmée à venir. Une annulation le supprime.</p>'+badge('Envois désactivés','lin')+'<p>Les communications aux abonnés sont gérées séparément.</p>'+lien('newsletter','Newsletter'))+'</div>';
 }
 function comptesParam(){
@@ -2268,17 +2349,139 @@ function delaiParam(i){
  };
  champ.oninput=calcul;calcul();
 }
+// L’exemple de l’éditeur reste disponible même après annulation dans la simulation.
+const exempleTP={...demandes[4],ref:references(demandes[4]),activiteTP:{...activites[0]}};
+const exempleRecuTP={...demandes[0],ref:references(demandes[0]),activiteTP:{...activites[0]}};
+const exempleRefusTP={...exempleRecuTP,statut:'Refusée',motif:'La musicienne qui anime cet atelier ne sera pas disponible ce mercredi matin.'};
+const exempleRappelTP={...demandes[8],ref:references(demandes[8]),activiteTP:{...activites[3]}};
+// Le 14 avril est le jour de référence de la démo. Seul l’aperçu est simulé.
+function rappelPossibleTP(d){
+ const a=d.activiteTP||activites[d.activite];
+ return d.statut==='Confirmée'&&a.jour>14&&!a.annulation&&!a.retiree;
+}
+function dateRappelTP(d){
+ const a=d.activiteTP||activites[d.activite];
+ return 'Aperçu du message prévu le '+date(a.jour-1)+' à '+a.heure+' (heure de Paris). Aucun envoi.';
+}
+const modeleCourrielTP=d=>['En attente','Confirmée','Refusée'].indexOf(d.statut);
+function courrielReservationTP(d,modele){
+ const recu=modele===0,refus=modele===2,rappel=modele===3;
+ if(modele<0||(refus&&!d.motif))return '';
+ const sceau=rappel?'<span class="sceauTP" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"></path></svg></span>':
+  refus?'<span class="sceauTP" style="background:#f7e5dc;color:#89555c" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" style="vertical-align:middle"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M3 7l9 6 9-6"></path></svg></span>':
+  recu?'<span class="sceauTP" style="background:#f7e5dc;color:#89555c" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:middle"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg></span>':'<span class="sceauTP" aria-hidden="true">✓</span>';
+ const titre=rappel?'Votre rendez-vous,<br><em>c’est demain !</em>':refus?'Votre demande<br><em>de réservation</em>':recu?'Votre demande<br><em>a bien été reçue</em>':'Votre réservation<br><em>est confirmée</em>';
+ const a=d.activiteTP||activites[d.activite],ref=d.ref||references(d);
+ const format=options=>civil(a.jour).toLocaleDateString('fr-FR',{...options,timeZone:'Europe/Paris'});
+ const heure=h=>h.replace(':',' h ');
+ const prixTP=montantDV(a.tarif*d.q);
+ return '<article class="courrielTP">'+
+  '<div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+sceau+
+  '<div class="corpsTP"><h3>'+titre+'</h3>'+
+  (refus?'<p style="color:#89555c"><strong>Nous ne pouvons pas confirmer votre réservation.</strong></p>':recu?'<p style="color:#89555c"><strong>Votre réservation reste à confirmer.</strong></p>':'')+
+  '<p>Bonjour '+echapper(clients[d.client].split(' ')[0])+',<br><span id="messageP">'+echapper(mailsParam[modele][2])+'</span></p>'+
+  '<div class="billetTP"><div class="activiteTP"><div class="dateTP">'+format({weekday:'long'})+'<span class="jourTP">'+numero(a.jour)+'</span>'+format({month:'long',year:'numeric'})+'</div>'+
+  '<div><div class="titreTP">'+a.nom+'</div>De '+heure(a.heure)+' à '+heure(hh(fin(a)))+'</div></div>'+
+  (refus?'<div class="tarifTP"><span class="motifTP" style="white-space:pre-wrap">'+echapper(d.motif)+'</span></div></div>':
+  '<div class="tarifTP"><span>'+quantite(d.q)+' × '+montantDV(a.tarif)+'</span><strong>'+(recu?'Total indicatif · '+prixTP:d.regle?'Réglé sur place · '+prixTP:prixTP+' à régler sur place')+'</strong></div></div>')+
+  (refus?'<p>Si vous souhaitez venir à un autre moment, écrivez-nous. Nous chercherons ensemble un créneau qui vous convienne.</p>':
+  '<strong>Tendre Parenthèse · Nice Crémat</strong><br>'+echapper(cafeParam.adresse))+
+  '<p class="signatureTP">À très bientôt,<br>l’équipe de Tendre Parenthèse</p></div>'+
+  '<footer>'+(refus?'Pour nous contacter':'Un imprévu ou une question ? Écrivez-nous à')+'<strong>'+echapper(cafeParam.mail)+'</strong><span class="refTP">Référence de ' +(recu||refus?'demande':'réservation')+' · '+ref+'</span></footer></article>';
+}
+function apercuTP(d,rappel=false){
+ if(rappel&&!rappelPossibleTP(d))return '';
+ const modele=rappel?3:modeleCourrielTP(d);
+ return '<div><div class="objetTP">'+(rappel?'<small>'+dateRappelTP(d)+'</small>':'')+'Objet · <strong id="sujetP">'+echapper(mailsParam[modele][1])+'</strong></div>'+courrielReservationTP(d,modele)+'</div>';
+}
+// Exemple stable dans les paramètres, même si le devis de démonstration évolue.
+const exempleMailDV={...devis[0],ref:refDevis(devis[0])};
+const peutEnvoyerDV=d=>!d.confirme&&d.total!=null&&['Nouveau','En cours'].includes(d.etat);
+const peutRelireDV=d=>peutEnvoyerDV(d)||(!d.confirme&&d.total!=null&&d.etat==='Devis envoyé');
+// Le PDF local est une maquette figée. Ne jamais le proposer pour un autre chiffrage.
+function empreinteExempleDV(d){
+ return JSON.stringify([d.ref||refDevis(d),clients[d.client],d.titre,d.jour,d.heure,d.duree,d.espace,
+  d.adultes,d.enfants,d.theme,d.services,d.options,d.total,cafeParam.adresse,cafeParam.mail]);
+}
+const exemplePdfDV=empreinteExempleDV(exempleMailDV);
+function pieceJointeDV(d){
+ if(empreinteExempleDV(d)!==exemplePdfDV)return '';
+ const fichier='../emails/Devis-DV-001.pdf';
+ return '<div class="pieceDV" style="margin:16px auto;max-width:600px;padding:14px 16px;box-sizing:border-box;border-radius:15px;background:#f2e9e1;font:15px/1.5 Avenir,Arial,sans-serif;color:#443733;display:flex;flex-wrap:wrap;align-items:center;gap:12px">'+
+  '<div style="flex:1 1 170px">Pièce jointe · 1 page<br><strong>Devis-DV-001.pdf</strong></div>'+
+  '<a href="'+fichier+'" target="_blank" rel="noopener" style="background:#89555c;border-radius:26px;color:white;padding:12px 18px;text-decoration:none">Ouvrir le PDF</a></div>';
+}
+function apercuMailDV(d){
+ if(!peutRelireDV(d))return '';
+ const ref=d.ref||refDevis(d),[,objet,message]=mailsParam[4];
+ const format=options=>civil(d.jour).toLocaleDateString('fr-FR',{...options,timeZone:'Europe/Paris'});
+ const heure=h=>h.replace(':',' h ');
+ const base=d.total-somme(d.options,o=>o[1]);
+ const ligne=(t,v)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0"><span>'+echapper(t)+'</span><strong style="white-space:nowrap">'+montantDV(v)+'</strong></div>';
+ return '<div><div class="objetTP">Objet · <strong id="sujetP">'+echapper(objet)+'</strong> · '+ref+'</div>'+
+ '<article class="courrielTP"><div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+
+ '<span class="sceauTP" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:middle"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h4"></path></svg></span>'+
+ '<div class="corpsTP"><h3>Votre devis<br><em>sur mesure</em></h3>'+
+ '<p>Bonjour '+echapper(clients[d.client].split(' ')[0])+',<br><span id="messageP">'+echapper(message)+'</span></p>'+
+ '<div class="billetTP"><div class="activiteTP"><div class="dateTP">'+format({weekday:'long'})+'<span class="jourTP">'+numero(d.jour)+'</span>'+format({month:'long',year:'numeric'})+'</div>'+
+ '<div><div class="titreTP">'+d.titre+'</div>De '+heure(d.heure)+' à '+heure(hh(fin(d)))+
+ (d.adultes!=null?'<br>'+d.adultes+' adulte'+(d.adultes>1?'s':'')+' · '+enfantsGarde(d.enfants):'')+'</div></div>'+
+ (d.services?'<div style="white-space:pre-wrap;margin-bottom:12px">'+echapper(d.services)+'</div>':'')+
+ (d.options.length?'<div style="font-size:15px;margin-bottom:10px">'+ligne('Prix de base',base)+d.options.map(([t,v])=>ligne(t,v)).join('')+'</div>':'')+
+ '<div class="tarifTP"><strong>Total du devis</strong><strong>'+prixDevis(d)+'</strong></div></div>'+
+ '<p>Vous pouvez répondre à cet e-mail pour nous donner votre accord ou demander un ajustement.</p>'+
+ '<strong style="color:#89555c">La date reste à confirmer par notre équipe.</strong>'+
+ '<p class="signatureTP">À très bientôt,<br>l’équipe de Tendre Parenthèse</p></div>'+
+ '<footer>Une question sur votre devis ?<strong>'+echapper(cafeParam.mail)+'</strong><span class="refTP">Référence du devis · '+ref+'</span></footer></article>'+pieceJointeDV(d)+'</div>';
+}
+function montrerMailDV(i){
+ const d=devis[i];
+ if(!peutRelireDV(d))return;
+ montrer('E-mail du devis '+refDevis(d),apercuMailDV(d)+
+ '<small>Exemple fictif sans valeur contractuelle. Aucun envoi réel.</small><div class="outil">'+
+ (peutEnvoyerDV(d)?bouton('envoiDV-'+i,'Simuler l’envoi','primaire'):'')+bouton('devis-'+i,'Retour au devis')+'</div>');
+}
+// Vérification fictive. Aucun identifiant de connexion ou lien d’activation réel.
+function apercuCompteTP(i){
+ const [,objet,message]=mailsParam[i],oubli=i===6;
+ const iconeCompte=oubli?'<rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" stroke-linecap="round"></path>':'<path d="M12 21 4 13C-3 6 7 0 12 7c5-7 15-1 8 6Z"></path>';
+ const titre=oubli?'Mot de passe<br><em>oublié ?</em>':'Bienvenue chez<br><em>Tendre Parenthèse</em>';
+ const invitation=oubli?'Retrouvez votre accès':'Une dernière étape';
+ const instruction=oubli?'Ce lien est temporaire et ne peut être utilisé qu’une seule fois.':'Confirmez votre adresse e-mail pour terminer la création de votre compte et pouvoir réserver en ligne.';
+ const action=oubli?'Choisir un nouveau mot de passe':'Confirmer mon adresse e-mail';
+ const resultat=oubli?'Réinitialisation simulée.':'Confirmation simulée.';
+ const precision=oubli?'Aucun mot de passe n’a été modifié.':'Aucun compte réel n’a été créé.';
+ const aide=oubli?'Besoin d’aide pour accéder à votre compte ?':'Besoin d’aide pour créer votre compte ?';
+ return '<div><div class="objetTP">Objet · <strong id="sujetP">'+echapper(objet)+'</strong></div>'+
+ '<article class="courrielTP"><div class="linTP"><img src="../images/logo.jpg" alt="Tendre Parenthèse"></div>'+
+ '<span class="sceauTP" aria-hidden="true" style="background:#f7e5dc;color:#89555c"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" style="vertical-align:middle">'+iconeCompte+'</svg></span>'+
+ '<div class="corpsTP"><h3>'+titre+'</h3>'+
+ '<p>Bonjour Camille,<br><span id="messageP">'+echapper(message)+'</span></p>'+
+ '<div class="billetTP" style="text-align:center"><div class="titreTP">'+invitation+'</div>'+
+ '<p>'+instruction+'</p>'+
+ '<details class="verificationTP"><summary style="display:inline-block;cursor:pointer;background:#89555c;color:white;font-weight:600;padding:13px 21px;border-radius:28px;list-style:none">'+action+'</summary>'+
+ '<p style="color:#40573f"><strong>'+resultat+'</strong><br>'+precision+'</p></details></div>'+
+ '<p style="font-size:14px;color:#6b5b54">Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail.'+(oubli?' Votre mot de passe restera inchangé.':'')+'</p>'+
+ '<p class="signatureTP">À très bientôt,<br>l’équipe de Tendre Parenthèse</p></div>'+
+ '<footer>'+aide+'<strong>'+echapper(cafeParam.mail)+'</strong></footer></article></div>';
+}
 function mailParam(i){
  const [titre,objet,texte]=mailsParam[i];
- const donnees='Activité · Date · Heure'+(i===2?' · Motif personnalisé':'');
- formulaireParam(titre,champParam('objetP','Objet',objet,'required maxlength="100"')+
+ const donnees=i===6?'Prénom · Lien de réinitialisation · Consigne de sécurité · Contact':i===5?'Prénom · Vérification de l’adresse · Contact':i===4?'Prénom · Référence · Date · Prestations · Total · Contact':i===2?'Prénom · Décision · Activité · Motif personnalisé · Contact':'Prénom · Réservation · Tarif · Coordonnées';
+ const champs=champParam('objetP','Objet',objet,'required maxlength="100"')+
  '<label>Message<textarea id="texteP" required maxlength="1500" rows="4">'+echapper(texte)+'</textarea></label>'+
- '<small>Informations ajoutées automatiquement et protégées</small><strong>'+donnees+'</strong>'+
- '<article class="bloc exempleParam"><small>Aperçu fictif</small><h3 id="sujetP"></h3><p id="messageP"></p>Éveil musical · 14 avril 2027 à 10 h'+(i===2?'<p>Motif fictif · Aucun créneau disponible.</p>':'')+'<small>Tendre Parenthèse</small></article>',()=>{
+ '<small>Informations ajoutées automatiquement et protégées</small><strong>'+donnees+'</strong>';
+ const exemple=[5,6].includes(i)?apercuCompteTP(i):i===4?apercuMailDV(exempleMailDV):apercuTP([exempleRecuTP,exempleTP,exempleRefusTP,exempleRappelTP][i],i===3);
+ formulaireParam(titre,champs,()=>{
   for(const c of [$('#objetP'),$('#texteP')])if(!c.value.trim())return erreurParam(c,'Complétez ce champ.');
   mailsParam[i]=[titre,$('#objetP').value.trim(),$('#texteP').value.trim()];
   return 'Modèle d’e-mail modifié · '+titre;
  });
+ const form=$('#formParam');
+ form.insertAdjacentHTML('beforebegin','<div class="editionTP"></div>');
+ form.className='champsTP';
+ $('.editionTP').append(form);
+ $('.editionTP').insertAdjacentHTML('beforeend',exemple);
  const apercu=()=>{
   $('#sujetP').textContent=$('#objetP').value;
   $('#messageP').textContent=$('#texteP').value;
@@ -2647,10 +2850,11 @@ document.addEventListener('click',e=>{
  case 'groupeDV':filtreDevis=['','Nouveau','En cours','Accepté'][i];rechercheDevis='';rendre();break;
  case 'devis':ficheDevis(i);break;
  case 'editDV':editerDevis(i);break;
+ case 'mailDV':montrerMailDV(i);break;
  case 'apercuDV':ficheDevis(i,true);break;
  case 'envoiDV':case 'etat':{
   const d=devis[i];
-  if(d.confirme)break;
+  if(d.confirme||(action==='envoiDV'&&!peutEnvoyerDV(d)))break;
   const etat=action==='envoiDV'?'Devis envoyé':$('#etat').value;
   if(d.total==null&&['Devis envoyé','Accepté'].includes(etat)){
    $('#errDV').textContent='Utilisez « Modifier et chiffrer » pour renseigner un montant avant cette étape.';break;
@@ -2679,6 +2883,41 @@ document.addEventListener('click',e=>{
  case 'contactParam':contactParam();break;
  case 'heuresParam':horairesParam();break;
  case 'delaiParam':delaiParam(i);break;
+ case 'refusTP':{
+  const d=demandes[i],brouillon=d.statut==='En attente';
+  if(!brouillon&&d.statut!=='Refusée')break;
+  let exemple=d;
+  if(brouillon){
+   const champ=$('#motif');
+   champ.required=true;
+   champ.value=champ.value.trim();
+   if(!champ.reportValidity())break;
+   exemple={...d,ref:references(d),statut:'Refusée',motif:champ.value};
+  }
+  montrer(brouillon?'Aperçu avant refus':'E-mail de refus',
+   (brouillon?'<p>La demande reste en attente. Revenez à la fiche pour valider le refus.</p>':'')+
+   apercuTP(exemple)+'<button class="btn" id="retourRefusTP">Retour à la demande</button>');
+  $('#retourRefusTP').onclick=()=>{
+   fiche(i);
+   if(brouillon)$('#motif').value=exemple.motif;
+  };
+  break;
+ }
+ case 'recuTP':{
+  const d=demandes[i];
+  if(d.statut==='En attente')montrer('Accusé de réception',apercuTP(d)+bouton('demande-'+i,'Retour à la demande','lien'));
+  break;
+ }
+ case 'rappelTP':{
+  const d=demandes[i];
+  if(rappelPossibleTP(d))montrer('Rappel à 24 h',apercuTP(d,true)+bouton('demande-'+i,'Retour à la réservation','lien'));
+  break;
+ }
+ case 'voirTP':{
+  const d=demandes[i];
+  if(d.statut==='Confirmée')montrer('E-mail de confirmation',apercuTP(d)+bouton('demande-'+i,'Retour à la réservation','lien'));
+  break;
+ }
  case 'mailParam':mailParam(i);break;
  case 'compteParam':compteParam(i);break;
  case 'reset':

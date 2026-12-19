@@ -897,7 +897,7 @@ dialog.activite{padding:26px;max-height:90dvh}
 </div>
 <div class="links">
 <a id="haut-page" href="#accueil">Haut de page ↑</a>
-<button data-fiche="lettre">Newsletter</button>
+<a href="emails/newsletter.html">Newsletter</a><a href="emails/">E-mails et devis</a>
 <button data-fiche="mentions">Mentions légales</button>
 <button data-fiche="confidentialite">Politique de confidentialité</button>
 </div>
@@ -967,7 +967,7 @@ function montrerAcces(mode){
   connexion:['Explorer le compte démo','',ouvrirEspace],
   inscription:['Simuler la création du compte','Une adresse vérifiée sera nécessaire pour réserver.',()=>montrerAcces('verification')],
   verification:['Simuler la vérification','Un lien de vérification serait envoyé à cette adresse. Aucun e-mail ne part dans la démo.',ouvrirEspace],
-  oubli:['Simuler l’envoi du lien','Vous recevrez un lien pour choisir un nouveau mot de passe.',()=>montrerAcces('lien')],
+  oubli:['Simuler l’envoi du lien','Si cette adresse est associée à un compte, vous recevrez un lien pour choisir un nouveau mot de passe.',()=>montrerAcces('lien')],
   lien:['Retour à la connexion','Envoi simulé. Aucun e-mail envoyé ni mot de passe modifié.',()=>montrerAcces('connexion')]
  };
  const [libelle,texte,action]=etapes[mode];
@@ -976,6 +976,13 @@ function montrerAcces(mode){
  entree.querySelector('#secret-demo').hidden=!['connexion','inscription'].includes(mode);
  entree.querySelector('[data-acces="oubli"]').hidden=mode!=='connexion';
  aideAcces.textContent=texte;
+ if(['verification','lien'].includes(mode)){
+  const lien=document.createElement('a');
+  lien.href=mode==='lien'?'emails/reinitialisation.html':'emails/compte.html';
+  lien.target='_blank';lien.rel='noopener';lien.className='discret';
+  lien.textContent=mode==='lien'?'Voir l’e-mail de réinitialisation':'Voir l’e-mail de confirmation';
+  aideAcces.append(document.createElement('br'),lien);
+ }
  aideAcces.hidden=!texte;
  continuer.firstChild.textContent=libelle+' ';
  continuer.onclick=action;

@@ -751,6 +751,8 @@ dialog.activite{padding:26px;max-height:90dvh}
 <div class="entete-planning">
 <h1 tabindex="-1">Ateliers <em>&amp; planning</em></h1>
 <p>Programme fictif pour la maquette · Aucune réservation réelle</p>
+<a id="planningPDF" class="pill" style="margin-top:14px;display:none" href="planning/Planning-avril-2027.pdf" target="_blank" rel="noopener">Avril complet · PDF A4</a>
+<a id="planningInstagram" class="pill" style="margin-top:14px;display:none" href="planning/" target="_blank" rel="noopener">Avril · Instagram</a>
 </div>
 <div class="commandes">
 <div class="periode">
@@ -1281,6 +1283,8 @@ function rendrePlanning(){
  const selection=exemples[mois].map(([jour,id,heure,statut])=>({...modeles[id],jour,heure,statut}))
   .filter(a=>!categorie||a.type===categorie);
  document.querySelector('#mois').textContent=dateTexte(1,{month:'long',year:'numeric'});
+ document.querySelector('#planningPDF').style.display=mois===0?'inline-flex':'none';
+ document.querySelector('#planningInstagram').style.display=mois===0?'inline-flex':'none';
  fleches[0].disabled=mois===0;
  fleches[1].disabled=mois===exemples.length-1;
  filtres.forEach((b,i)=>b.setAttribute('aria-pressed',String(categorie===i)));

@@ -1361,6 +1361,8 @@ function programmeAt(){
  const corrections=lignes.filter(a=>alerteAt(a)).length;
  return bloc('Programme <em>mensuel</em>',
  '<div class="commandes">'+selectResa('moisat','Mois du programme',[1,31,62].map(j=>[j,nomMois(j)]),String(moisAt))+
+ (moisAt===1?'<a id="planningPDF" class="btn" href="../planning/Planning-avril-2027.pdf" target="_blank" rel="noopener">Exemple public · Avril · PDF A4</a>':'')+
+ (moisAt===1?'<a id="planningInstagram" class="btn" href="../planning/" target="_blank" rel="noopener">Exemple public · Avril · Instagram</a>':'')+
  (moisAt<62&&publiees?bouton('report','Dupliquer vers '+nomMois(finMois(moisAt)+1)):'')+(nb?bouton('filtreat','Brouillons uniquement','lien'):'')+'</div>'+
  '<p class="muted">'+nb+' brouillon'+(nb>1?'s':'')+' · '+publiees+(publiees>1?' séances publiées':' séance publiée')+' dans la démo.'+(corrections?' <strong class="erreur-at">'+corrections+' à corriger avant publication.</strong>':'')+'</p>'+
  lignes.map(a=>{

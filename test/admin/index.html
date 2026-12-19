@@ -641,7 +641,7 @@ dialog:has(.emailNL){width:min(96%,660px)}
 <span class="maquette">Démo publique · Données fictives</span>
 <a class="profil" href="#parametres" aria-label="Profil de la gérante de démonstration"><span class="pastille">G</span><span>Espace gérante</span></a>
 </header>
-<div id="contenu"></div><p style="text-align:center"><a href="../parcours/">Tester les quatre parcours synchronisés</a></p>
+<div id="contenu"></div><p style="text-align:center"><a href="../parcours/">Tester les cinq parcours synchronisés</a></p>
 </main>
 <dialog aria-labelledby="titre"><button class="fermer" aria-label="Fermer" autofocus>×</button><div id="detail"></div></dialog>
 <script>
@@ -905,7 +905,13 @@ const quantite=n=>n+' place'+(n>1?'s':'');
 const journalDate=()=>new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'});
 const filesActives=()=>fileAttente.filter(f=>!f.sortie);
 const premier=f=>filesActives().find(t=>t.activite===f.activite)===f;
-const paiement=d=>d.regle?'Réglé · '+d.regle:facturable(d)?'À régler':d.statut==='En attente'?'Prévision':'—';
+const paiement=d=>d.regle?'Payé':facturable(d)||d.confirme?'En attente de règlement':'—';
+function suiviReglement(d,i,evenement=false){
+ if(!d.regle&&!facturable(d)&&!d.confirme)return '';
+ const action=evenement?'etatFete':d.regle?'correction':'regler';
+ return '<div class="fiche-info"><strong>Règlement</strong><div class="outil">'+badge(paiement(d),d.regle?'sauge':'miel')+
+  bouton(action+'-'+i,d.regle?'Retirer la mention « Payé »':'Marquer comme payé','lien')+'</div><small>Statut informatif · Encaissement en caisse uniquement</small></div>';
+}
 const cle=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let recherche='',typeResa='',modeResa='',fileVisible=false;
 function razResa(){
@@ -925,7 +931,7 @@ function reservations(){
  selectResa('filtreJour','Date',[['','Dates'],...dates],filtreJour)+
  selectResa('typeResa','Activité',[['','Activités'],['atelier','Ateliers'],['massage','Massages'],['soiree','Soirées']],typeResa)+
  (fileVisible?'':selectResa('filtre','Statut',['Toutes',...attente].map(t=>[t,t==='Toutes'?'Statuts':t]),filtre)+
- selectResa('modeResa','Règlement',[['','Règlement'],['du','À régler'],['paye','Réglé']],modeResa))+
+ selectResa('modeResa','Règlement',[['','Règlement'],['du','En attente de règlement'],['paye','Payé']],modeResa))+
  '<button class="lien" data-action="effacer">Réinitialiser</button></div>';
  return '<div class="suivi" role="group" aria-label="Suivi des demandes">'+choix+'</div>'+
  bloc(fileVisible?'Liste <em>d’attente</em>':'Suivi des <em>réservations</em>',
@@ -974,20 +980,17 @@ function fiche(i){
  if(d.statut==='En attente'){
   html+='<p>Les places sont déjà décomptées.</p><label>Motif du refus transmis à la famille<textarea id="motif" maxlength="220" placeholder="Message fictif pour la famille"></textarea></label>'+bouton('refusTP-'+i,'Prévisualiser le refus','lien')+'<div class="outil">'+bouton('confirmer-'+i,'Confirmer','primaire')+bouton('refuser-'+i,'Refuser')+'</div>';
  }
- if(d.regle)html+='<p>Réglé sur place · '+prix(montant(d))+' · '+d.regle+'</p>'+bouton('correction-'+i,'Corriger le règlement','lien');
- else if(facturable(d))html+='<p>Règlement sur place · '+prix(montant(d))+'</p><select id="mode" aria-label="Mode de règlement"><option>Carte</option><option>Espèces</option></select><div class="outil">'+bouton('regler-'+i,'Simuler le règlement','primaire')+'</div>';
+ html+=suiviReglement(d,i);
  if(d.statut==='Confirmée'&&a.jour===14&&!demandesDe(d.activite).some(t=>t.statut==='En attente'))html+='<p>Fin de séance · Le premier pointage ferme les inscriptions.</p>'+'<div class="outil">'+bouton('fin-'+i,'Prestation terminée')+bouton('absent-'+i,'Absence')+'</div>';
  if(ouvert(d)&&!closeResa(d.activite))html+='<div class="outils-fiche">'+(!d.regle&&a.capacite>1?bouton('quantite-'+i,'Modifier les places','lien'):'')+bouton('annuler-'+i,'Annuler la réservation','lien danger')+'</div>';
  html+='<details class="histo"><summary>Historique de la demande</summary>'+(d.journal||[]).map(h=>'<small>Gérante démo · '+h.date+'</small>'+echapper(h.texte)).join('')+'<small>Origine · '+(d.origine||'Site')+' · Exemple fictif</small></details>';
  montrer(a.nom,html);
 }
-function motifAction(i,action){
+function motifAction(i){
  const d=demandes[i];
- const correction=action==='correction';
- montrer(correction?'Corriger le règlement':'Annuler la réservation',infoResa(d)+
- (correction?'<p>Une écriture inverse de '+prix(montant(d))+' sera ajoutée à l’historique. Aucun remboursement réel.</p>':
- '<p>Les places seront libérées immédiatement. Aucun message ne sera envoyé.</p>'+(d.regle?'<p class="avert">Le règlement reste enregistré et doit être traité séparément.</p>':''))+
- '<label>Motif fictif<textarea id="raison-resa" maxlength="220" '+(correction?'required':'')+'></textarea></label><div class="outil">'+bouton((correction?'inverse-':'annulation-')+i,correction?'Contrepasser le règlement':'Confirmer l’annulation','primaire')+bouton('demande-'+i,'Retour')+'</div>');
+ montrer('Annuler la réservation',infoResa(d)+
+ '<p>Les places seront libérées immédiatement. Aucun message ne sera envoyé.</p>'+(d.regle?'<p class="avert">La mention « Payé » sera conservée. Vérifiez la situation en caisse.</p>':'')+
+ '<label>Motif fictif<textarea id="raison-resa" maxlength="220"></textarea></label><div class="outil">'+bouton('annulation-'+i,'Confirmer l’annulation','primaire')+bouton('demande-'+i,'Retour')+'</div>');
 }
 function ficheFile(i){
  const f=fileAttente[i],a=activites[f.activite],n=libres(f.activite);
@@ -1182,7 +1185,7 @@ function annulerSeance(i){
  const regles=demandesDe(i).filter(d=>d.regle);
  montrer('Annuler la séance','<h3>'+libelleAt(a)+'</h3>'+
   '<p>'+actives.length+' réservation(s) en cours · '+file.length+' inscription(s) en liste d’attente. Les inscriptions seront closes et le créneau sera libéré.</p>'+
-  (regles.length?'<p class="avert">Règlements conservés · '+prix(somme(regles,montant))+'. À traiter séparément.</p>':'')+
+  (regles.length?'<p class="avert">Réservations marquées « Payé » · '+regles.length+'. Vérifiez la situation en caisse.</p>':'')+
   '<label>Motif destiné aux familles<textarea required maxlength="220" rows="3" id="motifat" placeholder="Exemple fictif uniquement"></textarea></label>'+
   (destinataires.length?'<details class="histo" open><summary>Aperçu de l’e-mail · '+destinataires.length+' famille(s)</summary><p>Bonjour, la séance '+libelleAt(a)+' est annulée. <span id="messageat"></span></p></details><small>Un e-mail simulé par famille, liste d’attente comprise. Aucun envoi réel.</small>':'<p>Aucune famille à prévenir. L’historique sera conservé.</p>')+
   '<div class="outil">'+bouton('garder','Conserver')+'<button class="btn primaire" id="confirmerat">Confirmer l’annulation</button></div>');
@@ -1550,7 +1553,7 @@ function dossierFamille(i){
  if(i===undefined)return '<p>Modifiez la recherche ou créez une fiche manuelle.</p>';
  const f=familles[i],liste=dossiers(i),actives=liste.filter(ouvert),passees=liste.filter(d=>!ouvert(d));
  const file=filesActives().filter(d=>d.client===i),projets=devis.filter(d=>d.client===i);
- const solde=somme(liste.filter(d=>facturable(d)&&!d.regle),montant);
+ const enAttente=liste.filter(d=>facturable(d)&&!d.regle).length;
  const ligne=d=>{
   const a=activites[d.activite];
   return '<button class="rang" data-action="demande-'+demandes.indexOf(d)+'">'+pastille(a.ico,'lin')+'<span><strong>'+a.nom+'</strong><small>'+court(a.jour)+' · '+a.heure+' · '+quantite(d.q)+'</small><small>'+references(d)+' · '+prix(montant(d))+' · '+paiement(d)+'</small></span>'+statut(d)+'</button>';
@@ -1561,7 +1564,7 @@ function dossierFamille(i){
  '<details class="enfants"><summary>Enfants ('+f.enfants.length+')</summary>'+(f.enfants.map(n=>'<span class="insigne lin">'+n+'</span>').join(' ')||'Aucun profil renseigné.')+'</details>'+
  '<div class="ligne"><h3>Réservations ('+actives.length+')</h3>'+bouton('reserverfam-'+i,'+ Réservation','primaire')+'</div>'+
  (actives.map(ligne).join('')||'<p class="muted">Aucune réservation en cours.</p>')+
- '<div class="ligne solde"><span>À régler sur place</span><strong>'+prix(solde)+'</strong></div>'+
+ '<div class="ligne solde"><span>En attente de règlement</span><strong>'+enAttente+'</strong></div>'+
  '<h3>Liste d’attente ('+file.length+')</h3>'+file.map(d=>{
   const a=activites[d.activite];
   return '<button class="rang" data-action="file-'+fileAttente.indexOf(d)+'">'+pastille(a.ico,'miel')+'<span>'+a.nom+'<small>'+court(a.jour)+' · '+a.heure+' · '+quantite(d.q)+'</small></span>'+icone('fleche')+'</button>';
@@ -1873,7 +1876,7 @@ function projetFete(i){
  const entete='<p>'+clients[d.client]+' · '+espaces[d.espace]+'<br>'+horaireDate(d)+'</p>'+
  '<p>'+d.options.map(([t,v])=>echapper(t)+' · + '+prix(v)+'<br>').join('')+'<strong>'+(d.total==null?'Sur devis':'Estimation · '+prix(d.total))+'</strong></p>';
  if(d.confirme){
-  montrer(d.titre,entete+badge('Date confirmée','sauge')+'<p>Créneau bloqué dans le planning privé.</p>');return;
+  montrer(d.titre,entete+badge('Date confirmée','sauge')+suiviReglement(d,i,true)+'<p>Créneau bloqué dans le planning privé.</p>');return;
  }
  const err=alerteFete(d);
  montrer(d.titre,entete+badge('Devis · '+d.etat,'lin')+'<p class="avert">'+(err||risqueFete(d))+'</p>'+
@@ -2146,9 +2149,9 @@ function apercuNL(i){
   enregistrer('Envoi simulé · '+nombreNL(nb)+' · Aucun e-mail envoyé');
  };
 }
-// Jours civils du trimestre fictif. Les écritures suivent le jour du règlement.
+// Jours civils du trimestre fictif.
 let plageStats=[1,30];
-const ecrituresStats=[];
+
 const periodesStats=[[1,30,'Avril'],[31,61,'Mai'],[62,91,'Juin'],[1,91,'Trimestre']];
 const dansStats=j=>j>=plageStats[0]&&j<=plageStats[1];
 function bilanStats(){
@@ -2171,10 +2174,9 @@ function bilanStats(){
  }
  const classement=[...groupes.values()].sort((a,b)=>b.n-a.n);
  const capacite=somme(classement,g=>g.capacite),prises=somme(classement,g=>g.n);
- const paiements=ecrituresStats.filter(r=>dansStats(r.jour));
+ const payees=retenus.filter(d=>d.regle).length;
  return {ventes,classement,capacite,prises,taux:capacite?Math.round(100*prises/capacite):null,
-  ca:somme(retenus,montant),nb:retenus.length,net:somme(paiements,r=>r.valeur),
-  modes:['Carte','Espèces'].map(t=>[t,somme(paiements.filter(r=>r.mode===t),r=>r.valeur)]),
+  ca:somme(retenus,montant),nb:retenus.length,payees,
   statuts:attente.map(t=>[t,dossiers.filter(d=>d.statut===t).length]),
   nouveaux:familles.filter(f=>f.compte&&dansStats(f.creationStats)).length};
 }
@@ -2185,7 +2187,7 @@ function tableauStats(){
  const filtre='<div class="outil filtresStats"><div class="switch">'+periodesStats.map(([a,z,t],i)=>'<button data-action="periodeStats-'+i+'" aria-pressed="'+(a===plageStats[0]&&z===plageStats[1])+'">'+t+'</button>').join('')+'</div>'+
  bouton('datesStats',icone('planning')+periodeStats())+'</div>';
  const cartes=[['reservations','rose',b.nb,'Réservations','Confirmées ou terminées'],['statistiques','miel',montantDV(b.ca),'CA prévisionnel','Par date de prestation'],
-  ['devis','sauge',montantDV(b.net),'Encaissements nets','Par date de règlement'],['ateliers','lin',b.taux===null?'—':b.taux+' %','Remplissage ateliers',b.capacite?b.prises+' places sur '+b.capacite:'Aucune séance']];
+  ['devis','sauge',b.payees,'Réservations payées','Par date de prestation'],['ateliers','lin',b.taux===null?'—':b.taux+' %','Remplissage ateliers',b.capacite?b.prises+' places sur '+b.capacite:'Aucune séance']];
  const haut='<div class="stats chiffresStats">'+cartes.map(([ico,c,n,t,leg])=>'<div class="stat"><div class="ligne">'+pastille(ico,c)+'<b>'+t+'</b></div><strong>'+n+'</strong><small>'+leg+'</small></div>').join('')+'</div>';
  let angle=0;
  const secteurs=b.ventes.map(v=>{
@@ -2200,9 +2202,9 @@ function tableauStats(){
   g.seances.sort((a,b)=>a.jour-b.jour||a.heure.localeCompare(b.heure)).map(s=>ligneStats(court(s.jour)+' · '+s.heure,s.n+' / '+s.capacite)).join('')+'</details>').join('');
  const ateliersHTML=bloc('Ateliers <em>populaires</em>','<p class="muted">Places confirmées ou terminées sur la capacité publiée. Ouvrez un atelier pour voir ses séances.</p><div class="rangsStats">'+(rangs||'Aucun atelier publié sur cette période.')+'</div>');
  const suivi=bloc('Suivi des <em>demandes</em>',b.statuts.map(([t,n])=>ligneStats(t,n)).join(''),lien('reservations','Réservations'));
- const caisse=bloc('Règlements sur <em>place</em>',b.modes.map(([t,n])=>ligneStats(t,montantDV(n))).join('')+'<p class="muted">Les corrections sont déduites à leur date d’enregistrement.</p>');
+ const etats=bloc('État des <em>règlements</em>',ligneStats('Payé',b.payees)+ligneStats('En attente de règlement',b.nb-b.payees)+'<p class="muted">Réservations confirmées ou terminées de la période.</p>');
  const comptes=bloc('Nouveaux <em>clients</em>',ligneStats('Comptes créés en ligne',b.nouveaux)+'<small class="muted">Hors fiches manuelles et abonnements à la newsletter.</small>',lien('clients','Clients'));
- return filtre+haut+'<div class="grille panneauxStats">'+repartition+ateliersHTML+suivi+'<div>'+caisse+comptes+'</div></div>';
+ return filtre+haut+'<div class="grille panneauxStats">'+repartition+ateliersHTML+suivi+'<div>'+etats+comptes+'</div></div>';
 }
 function datesStats(){
  const champs=plageStats.map((j,i)=>'<label>'+(i?'Au':'Du')+'<input type="date" id="borne'+i+'" min="2027-04-01" max="2027-06-30" value="'+iso(j)+'" required></label>').join('');
@@ -2221,8 +2223,8 @@ function celluleStats(v){
 }
 function exporterStats(){
  const b=bilanStats(),euros=n=>(n/100).toFixed(2).replace('.',',');
- const lignes=[['Statistiques fictives',periodeStats()],['Réservations confirmées ou terminées',b.nb],['CA prévisionnel EUR',euros(b.ca)],['Encaissements nets EUR',euros(b.net)],
-  ['Nouveaux comptes',b.nouveaux],['Remplissage ateliers (%)',b.taux??''],[],['Statut','Demandes'],...b.statuts,[],['Règlement','Net EUR'],...b.modes.map(([t,n])=>[t,euros(n)]),
+ const lignes=[['Statistiques fictives',periodeStats()],['Réservations confirmées ou terminées',b.nb],['CA prévisionnel EUR',euros(b.ca)],['Réservations payées',b.payees],
+  ['Nouveaux comptes',b.nouveaux],['Remplissage ateliers (%)',b.taux??''],[],['Statut','Demandes'],...b.statuts,[],['En attente de règlement',b.nb-b.payees],
   [],['Activité','Réservations','CA prévisionnel EUR'],...b.ventes.map(v=>[v.nom,v.n,euros(v.ca)]),[],['Atelier','Places retenues','Capacité']];
  for(const g of b.classement){
   const texte=document.createElement('textarea');
@@ -2387,7 +2389,7 @@ function courrielReservationTP(d,modele){
   '<div class="billetTP"><div class="activiteTP"><div class="dateTP">'+format({weekday:'long'})+'<span class="jourTP">'+numero(a.jour)+'</span>'+format({month:'long',year:'numeric'})+'</div>'+
   '<div><div class="titreTP">'+a.nom+'</div>De '+heure(a.heure)+' à '+heure(hh(fin(a)))+'</div></div>'+
   (refus?'<div class="tarifTP"><span class="motifTP" style="white-space:pre-wrap">'+echapper(d.motif)+'</span></div></div>':
-  '<div class="tarifTP"><span>'+quantite(d.q)+' × '+montantDV(a.tarif)+'</span><strong>'+(recu?'Total indicatif · '+prixTP:d.regle?'Réglé sur place · '+prixTP:prixTP+' à régler sur place')+'</strong></div></div>')+
+  '<div class="tarifTP"><span>'+quantite(d.q)+' × '+montantDV(a.tarif)+'</span><strong>'+(recu?'Total indicatif · '+prixTP:d.regle?'Payé · '+prixTP:prixTP+' à régler sur place')+'</strong></div></div>')+
   (refus?'<p>Si vous souhaitez venir à un autre moment, écrivez-nous. Nous chercherons ensemble un créneau qui vous convienne.</p>':
   '<strong>Tendre Parenthèse · Nice Crémat</strong><br>'+echapper(cafeParam.adresse))+
   '<p class="signatureTP">À très bientôt,<br>l’équipe de Tendre Parenthèse</p></div>'+
@@ -2712,24 +2714,23 @@ document.addEventListener('click',e=>{
  case 'effacer':{
   const liste=fileVisible;razResa();fileVisible=liste;rendre();break;
  }
- case 'regler':{
-  const d=demandes[i];
-  if(!facturable(d)||d.regle)break;
-  d.regle=$('#mode').value;
-  ecrituresStats.push({jour:14,mode:d.regle,valeur:montant(d)});
-  tracer(d,'Règlement simulé · '+prix(montant(d))+' · '+d.regle);break;
+ case 'etatFete':{
+  const d=devis[i];
+  if(!d.confirme)break;
+  d.regle=!d.regle;
+  noterDevis(d,'État du règlement · '+paiement(d));break;
  }
- case 'correction':case 'annuler':motifAction(i,action);break;
- case 'inverse':case 'annulation':{
+ case 'regler':case 'correction':{
+  const d=demandes[i],paye=action==='regler';
+  if(paye?(!facturable(d)||d.regle):!d.regle)break;
+  d.regle=paye;
+  tracer(d,'État du règlement · '+paiement(d));break;
+ }
+ case 'annuler':motifAction(i);break;
+ case 'annulation':{
   const d=demandes[i],raison=$('#raison-resa');
   raison.value=raison.value.trim();
-  if(!raison.reportValidity())break;
-  if(action==='inverse'&&d.regle){
-   const mode=d.regle;
-   ecrituresStats.push({jour:14,mode,valeur:-montant(d)});
-   d.regle=false;
-   tracer(d,'Correction · −'+prix(montant(d))+' · '+mode,raison.value);
-  }else if(action==='annulation'&&ouvert(d)){
+  if(ouvert(d)){
    d.statut='Annulée';
    tracer(d,'Réservation annulée · '+quantite(d.q)+' libérée(s)',raison.value);
   }

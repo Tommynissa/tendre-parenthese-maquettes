@@ -33,7 +33,9 @@ choix.forEach((b,i)=>b.onclick=()=>basculer(i));
 const question=document.querySelector('dialog');
 document.querySelector('#reset').onclick=()=>question.showModal();
 question.onclose=()=>{if(question.returnValue==='oui')location.reload()};
-cadres[0].onload=()=>basculer(location.hash==='#famille'?0:1);
+let vueDemandee=location.hash==='#famille'?0:1;
+choix.forEach((b,i)=>b.onclick=()=>{vueDemandee=i;if(famille.parcours){cadres[0].onload=null;basculer(i)}});
+cadres[0].onload=()=>basculer(vueDemandee);
 cadres[1].onload=()=>{if(admin.gestion)cadres[0].srcdoc=pages[0]};
 cadres[1].srcdoc=pages[1];
 </script></html>

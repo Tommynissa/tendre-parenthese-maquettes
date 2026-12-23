@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="../images/logo.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self';script-src 'unsafe-inline';style-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>Planning de l’équipe · Tendre Parenthèse</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#fbf7ef;color:#453932;font:16px/1.45 'Avenir Next',system-ui,sans-serif}
+header{text-align:center;background:#e9ded5}header img{width:96px;display:block;margin:auto}header svg{display:block;width:100%;height:34px;margin-top:-13px;background:#fbf7ef;fill:#e9ded5;stroke:#c89690;overflow:visible}
+main{width:min(1120px,94%);margin:24px auto 50px}
+h1,h2,h3{font:normal 36px/1.16 'Iowan Old Style',Georgia,serif;margin:6px 0 14px;letter-spacing:-.035em}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:28px}h3{font-size:23px}
+em,.kicker{color:#854d56}.kicker{font-size:13px;letter-spacing:.08em;font-weight:600;text-transform:uppercase}
+main>.row{margin-bottom:16px}section,dialog{background:#fffefa;border:1px solid #ebdfd4;border-radius:22px;padding:clamp(14px,2vw,24px);min-width:0}
+button,select,input{font:inherit;color:inherit}input,select{background:white;min-width:0;width:100%;padding:9px;border:1px solid #d9c6bb;border-radius:12px}
+button{cursor:pointer;border-radius:26px;padding:10px 16px;background:#f4ede6;color:#75464e;font-weight:600;border:0;min-height:44px}
+button:hover{box-shadow:inset 0 0 0 1px #96535c}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #557254;outline-offset:2px}
+.primary,[aria-pressed=true]{color:white;background:#844f56}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
+.days button{padding:9px 0;border-radius:15px;font-size:14px}.days b{font-size:20px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.person{border-top:1px solid #ebdfd4;padding:13px 0 0}
+small{display:block;color:#705e54;font-size:14px}.person small{min-height:42px}
+.person button{width:100%;margin-top:8px;background:#e6eee2;color:#384e36}.person button.off,.alert{background:#fae7e4;color:#783e45}
+label{display:block;font-weight:500;margin:12px 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair label{margin:0}output,.note{display:block;margin:14px 0;border-radius:16px;padding:14px}output:not(.alert),.note{background:#e9efe4;color:#354b36}p{margin:8px 0}
+.entry{padding:13px 0;border-top:1px solid #ebdfd4;overflow-wrap:anywhere}.entry button{font-size:14px;padding:8px 12px}
+dialog{color:inherit;width:min(440px,92%)}dialog::backdrop{background:#392d2866}
+.close{float:right;border-radius:50%;padding:0;width:44px;font-size:24px}.footer{margin-top:14px}
+@media(max-width:760px){.grid,.people{grid-template-columns:1fr}.people{gap:10px}.person small{min-height:auto}.person h3{margin:0 0 3px}.days{gap:4px}.days button{font-size:12px}.days b{font-size:17px}.pair{gap:6px}button{padding:10px 12px}main{margin-top:14px}h2{font-size:25px}.person{padding-top:9px}}
+</style>
+<header><img src="../images/logo.jpg" alt="Tendre Parenthèse"><svg viewBox="-160 -1 320 39" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M-3000 -4V0H-160C-88 0-75 37 0 37S88 0 160 0H3000V-4"/></svg></header>
+<main><a style="color:#78464d" href="./">← Parcours</a>
+<div class="row"><div><span class="kicker">Administration · Simulation fictive</span><h1>Planning de <em>l’équipe</em></h1></div><button id="reset">Recommencer</button></div>
+<section>
+<div class="row"><h2 id="date"></h2><small>Semaine fictive du 12 au 18 avril 2027</small></div>
+<div class="days" id="days" aria-label="Jour du planning"></div>
+<div class="people" id="people"></div>
+</section>
+<div class="grid">
+<section><span class="kicker">Disponibilités</span><h2>Tester un <em>créneau</em></h2>
+<form id="essai">
+<label>Prestation<select id="service">
+<option value="duo">Massage de Maëva avec garde</option><option value="externe">Soin extérieur avec garde</option><option value="massage">Massage seul</option><option value="atelier">Atelier</option><option value="cafe">Café et accueil seuls</option>
+</select></label>
+<div class="pair"><label>Début<input id="heure" type="time" value="10:00" required></label><label>Durée (min)<input id="duree" type="number" min="1" max="1440" required value="60"></label></div>
+<label id="groupe">Enfants à garder<input id="enfants" type="number" min="1" max="4" required value="2"></label>
+<label id="animatrice" hidden>Animatrice<select id="atelier"><option>Martine</option><option>Maëva</option></select></label>
+<output id="resultat" aria-live="polite"></output>
+<button class="primary" id="demander">Simuler une demande</button>
+</form>
+<small class="footer">Compte famille fictif. Garde limitée au soin, quatre enfants maximum pour cet essai. Aucune réservation réelle.</small>
+</section>
+<section><span class="kicker">Suivi de la journée</span><h2>Activités et <em>absences</em></h2>
+<div id="agenda"></div>
+<button id="ajouter">Ajouter une absence</button>
+<p class="note">La garde peut réunir plusieurs familles. Les demandes en attente comptent dès leur création. Les rendez-vous externes restent gérés par les partenaires.</p>
+<small>Les horaires sont fictifs, en heure de Paris. Les essais sont effacés au rechargement.</small>
+</section></div></main>
+<dialog id="fenetre"><button class="close" aria-label="Fermer" id="fermer">×</button><h2 id="titre"></h2><form id="edition"></form></dialog>
+<script>const $=id=>document.getElementById(id);
+const equipe=['Anaïs','Maëva','Martine'];
+const missions=['Café · Accueil · Comptabilité','Café · Massages · Ateliers · Garde','Café · Ateliers · Garde'];
+const capacite=4;
+const minutes=h=>Number(h.slice(0,2))*60+Number(h.slice(3));
+const hh=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const semaine=Array.from({length:7},(_,i)=>({
+ date:new Date(Date.UTC(2027,3,12+i,12)),horaires:equipe.map((n,k)=>k===2&&![2,5].includes(i)?null:[540,1080]),absences:[],activites:[]
+}));
+let jour=2;
+const etat=()=>semaine[jour];
+const croise=(a,b)=>a.debut<b.fin&&b.debut<a.fin;
+const plage=(debut,fin,nom,role)=>({debut,fin,nom,role});
+function presence(t,d=etat()){
+ const h=d.horaires[equipe.indexOf(t.nom)];
+ return h&&h[0]<=t.debut&&h[1]>=t.fin&&!d.absences.some(a=>a.nom===t.nom&&croise(a,t));
+}
+function compatible(t,autres,d=etat()){
+ return presence(t,d)&&!autres.some(a=>a.nom===t.nom&&croise(t,a)&&!(t.role===a.role&&['Café','Garde'].includes(t.role)));
+}
+function activites(){return etat().activites.flatMap(r=>r.taches)}
+function verifier(){
+ const type=$('service').value,garde=['duo','externe'].includes(type);
+ $('groupe').hidden=$('enfants').disabled=!garde;
+ $('animatrice').hidden=type!=='atelier';
+ const debut=minutes($('heure').value),fin=debut+Number($('duree').value),q=garde?Number($('enfants').value):0;
+ const erreur=message=>({message});
+ if(!$('essai').checkValidity()||fin>1440)return erreur('Vérifiez les horaires et le nombre d’enfants.');
+ return evaluer(etat(),{type,debut,fin,q,animatrice:$('atelier').value,titre:$('service').selectedOptions[0].textContent});
+}
+// Tous les rôles sont évalués ensemble pour la journée demandée.
+function evaluer(d,{type,debut,fin,q,animatrice,titre}){
+ const garde=['duo','externe'].includes(type),massage=['duo','massage'].includes(type);
+ const erreur=message=>({message});
+ const base=d.activites.flatMap(r=>r.taches),imposes=[];
+ if(massage)imposes.push(plage(debut,fin+30,'Maëva','Massage'));
+ if(type==='atelier')imposes.push(plage(debut,fin,animatrice,'Atelier'));
+ if(imposes.some(t=>!compatible(t,base,d)))return erreur(massage?'Maëva doit être libre pour le massage et les 30 minutes suivantes.':'L’animatrice choisie est indisponible.');
+ const gardes=d.activites.filter(r=>r.q&&croise(r,{debut,fin}));
+ const pic=Math.max(0,...[debut,...gardes.map(r=>Math.max(debut,r.debut))].map(t=>gardes.reduce((n,r)=>n+(r.debut<=t&&t<r.fin?r.q:0),0)));
+ if(q+pic>capacite)return erreur('Capacité insuffisante pour tout le soin. Il reste '+(capacite-pic)+' place(s) sur ce créneau.');
+ let cafePossible=false;
+ for(const nom of equipe){
+  const cafe=plage(debut,fin,nom,'Café');
+  if(!compatible(cafe,[...base,...imposes],d))continue;
+  cafePossible=true;
+  const taches=[cafe,...imposes];
+  if(garde){
+   const candidates=['Martine','Maëva'].map(n=>plage(debut,fin,n,'Garde'));
+   const choix=candidates.find(t=>compatible(t,[...base,...taches],d)&&gardes.every(r=>r.taches.some(a=>a.role==='Garde'&&a.nom===t.nom)));
+   if(!choix)continue;
+   taches.push(choix);
+  }
+  return {debut,fin,q,taches,type,titre:titre};
+ }
+ return erreur(cafePossible?'Aucune personne disponible pour la garde pendant tout le soin.':'Personne ne peut assurer le café pendant toute cette période.');
+}
+function repartition(r){
+ return r.taches.map(t=>t.role+' · '+t.nom+(t.role==='Massage'?' (marge jusqu’à '+hh(t.fin)+')':'')).join('<br>');
+}
+function calcul(){
+ const r=verifier();
+ $('resultat').className=r.message?'alert':'';
+ $('resultat').innerHTML=r.message||'<strong>Créneau compatible</strong><p>'+repartition(r)+'</p>'+(r.q?'Garde de '+hh(r.debut)+' à '+hh(r.fin)+' · '+r.q+' enfant(s)':'');
+ $('demander').disabled=!!r.message;
+ $('demander').textContent=r.type==='atelier'||r.type==='cafe'?'Ajouter au planning':'Simuler une demande';
+}
+function relaisCafe(r){
+ const cafe=r.taches.find(t=>t.role==='Café');
+ if(presence(cafe))return null;
+ const autres=activites().filter(t=>t!==cafe);
+ return equipe.map(n=>({...cafe,nom:n})).find(t=>compatible(t,autres));
+}
+function afficher(){
+ const d=etat();
+ $('date').textContent=d.date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Paris'});
+ $('days').innerHTML=semaine.map((v,i)=>'<button data-jour="'+i+'" aria-pressed="'+(i===jour)+'">'+['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i]+'<b>'+(12+i)+'</b></button>').join('');
+ $('people').innerHTML=equipe.map((n,i)=>{
+  const h=d.horaires[i];
+  return '<div class="person"><h3>'+n+'</h3><small>'+missions[i]+'</small><button data-personne="'+i+'" class="'+(h?'':'off')+'">'+(h?hh(h[0])+' – '+hh(h[1]):'Absente')+' · Modifier</button></div>';
+ }).join('');
+ $('agenda').innerHTML=d.absences.map((a,i)=>'<div class="entry row"><div><strong>'+a.nom+' · Absence</strong><small>'+hh(a.debut)+' – '+hh(a.fin)+'</small></div><button data-lever="'+i+'">Lever</button></div>').join('')+
+ d.activites.map((r,i)=>{
+  if(r.reference)return ligneReservation(r,i);
+  const conflit=r.taches.some(t=>!presence(t)),relais=relaisCafe(r);
+  return '<div class="entry"><strong>'+hh(r.debut)+' – '+hh(r.fin)+' · '+r.titre+'</strong><small>'+repartition(r)+(r.q?'<br>'+r.q+' enfant(s)':'')+'</small><p>'+(r.attente?'En attente':'Planifié')+'</p>'+
+   (conflit?'<p class="alert">Conflit de présence · Dossier à traiter</p>':'')+(relais?'<button data-relais="'+i+'">Confier le café à '+relais.nom+'</button>':'')+'<div class="row">'+(r.attente?'<button data-valider="'+i+'" '+(conflit?'disabled':'')+'>Valider</button>':'')+'<button data-retirer="'+i+'">'+(r.attente?'Refuser':'Retirer l’essai')+'</button></div></div>';
+ }).join('')+(!d.activites.length&&!d.absences.length?'<p>Aucune activité prévue dans cet exemple.</p>':'');
+ calcul();
+ if(typeof actualiserCreneaux==='function')actualiserCreneaux();
+}
+function editer(i){
+ const absence=i===undefined,d=etat(),h=d.horaires[i];
+ $('titre').textContent=absence?'Ajouter une absence':equipe[i]+' · Présence';
+ $('edition').innerHTML=(absence?'<label>Personne<select id="personne">'+equipe.map(n=>'<option>'+n+'</option>').join('')+'</select></label>':'<label>Journée<select id="presence"><option value="oui">Présente</option><option value="non" '+(h?'':'selected')+'>Absente</option></select></label>')+
+ '<div class="pair" id="plage"><label>Début<input type="time" id="debut" required value="'+(absence?'10:00':hh(h?.[0]??540))+'"></label><label>Fin<input type="time" id="fin" required value="'+(absence?'11:00':hh(h?.[1]??1080))+'"></label></div><p id="erreur" role="alert"></p><button class="primary">Enregistrer</button>';
+ if(!absence){
+  $('presence').onchange=()=>{$('debut').disabled=$('fin').disabled=$('plage').hidden=$('presence').value==='non'};
+  $('presence').onchange();
+ }
+ $('edition').onsubmit=e=>{
+  e.preventDefault();
+  const a=minutes($('debut').value),b=minutes($('fin').value);
+  if(!$('debut').disabled&&b<=a){$('erreur').textContent='La fin doit suivre le début.';return}
+  if(absence)d.absences.push(plage(a,b,$('personne').value,'Absence'));
+  else d.horaires[i]=$('presence').value==='non'?null:[a,b];
+  $('fenetre').close();afficher();
+ };
+ $('fenetre').showModal();
+}
+$('essai').oninput=calcul;
+$('essai').onsubmit=e=>{
+ e.preventDefault();const r=verifier();if(r.message)return;
+ r.attente=!['atelier','cafe'].includes(r.type);
+ etat().activites.push(r);afficher();
+ $('agenda').scrollIntoView({block:'nearest'});
+};
+$('ajouter').onclick=()=>editer();
+$('fermer').onclick=()=>$('fenetre').close();
+$('reset').onclick=()=>location.reload();
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const v=b.dataset,d=etat();
+ if(v.jour!==undefined)jour=Number(v.jour);
+ else if(v.personne!==undefined)return editer(Number(v.personne));
+ else if(v.lever!==undefined)d.absences.splice(Number(v.lever),1);
+ else if(v.retirer!==undefined)d.activites.splice(Number(v.retirer),1);
+ else if(v.relais!==undefined){
+  const r=d.activites[Number(v.relais)],relais=relaisCafe(r);
+  if(relais)r.taches[0]=relais;
+ }else if(v.valider!==undefined){
+  const r=d.activites[Number(v.valider)];
+  if(r.taches.every(t=>presence(t)))r.attente=false;
+ }else return;
+ afficher();
+});
+afficher();
+</script></html>

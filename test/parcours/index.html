@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="../images/logo.jpg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Les cinq parcours · Tendre Parenthèse</title>
+<title>Planning et réservations · Tendre Parenthèse</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#433732;background:#fbf7ef;font:16px/1.55 'Avenir Next',Avenir,system-ui,sans-serif}
 header{text-align:center;background:#e9ded5;overflow:hidden;padding:8px 0 0}
@@ -21,11 +21,22 @@ section a:hover,section a:focus-visible{border-color:#89555c}nav{display:flex;fl
 footer{text-align:center;color:#6a5b54;font-size:14px;margin:14px auto}
 @media(max-width:900px){section{grid-template-columns:1fr}main{max-width:600px}}
 @media(max-width:490px){section a{padding:10px;gap:12px}section img{width:30%;min-height:130px}h2{font-size:24px}section p{font-size:14px}header img{width:84px}nav{gap:4px}main{margin-top:18px}}
+section .principal{grid-column:1/-1;background:#f0e6dd;border-color:#deccc2}
+.principal img{max-height:210px;min-height:0;aspect-ratio:1.6;object-fit:cover}
+.principal strong{display:inline-block;background:#854f58;color:white;padding:10px 16px;border-radius:25px}
+@media(max-width:600px){section .principal{display:block}.principal img{width:100%;max-height:140px;margin-bottom:10px}}
 </style></head><body>
 <header><img src="../images/logo.jpg" alt="Tendre Parenthèse"><svg class="filetLin" aria-hidden="true" viewBox="-160 -1 320 39" style="display:block;margin-top:-14px;width:100%;height:clamp(25px,7vw,39px);background:#fbf7ef;overflow:visible;fill:#e9ded5;stroke:#c89690;stroke-width:1"><path vector-effect="non-scaling-stroke" d="M-3000 -4V0H-160C-88 0-75 37 0 37S88 0 160 0H3000V-4"/></svg></header>
-<main><h1>Les cinq <em>parcours</em></h1>
-<p>Commencez côté <b>Famille</b>, puis passez à <b>Administration</b> en haut de l’écran pour traiter la demande. Revenez côté famille pour découvrir la réponse.</p>
-<p>Utilisez uniquement des données fictives. Les essais restent dans cet onglet et disparaissent au rechargement.</p>
+<main><h1>Le planning <em>de l’équipe</em></h1>
+<p>Passez de <b>Famille</b> à <b>Administration</b> dans le même onglet pour suivre une demande. Utilisez des données fictives. Chaque essai est indépendant et disparaît au rechargement.</p>
+<section aria-label="Planning de l’équipe">
+<a class="principal" href="equipe-exceptions.html"><img src="../images/02_Cafe_et_dessin.webp" alt=""><div><small>Simulation complète · 12 au 18 avril 2027</small><h2>Une semaine au café</h2><p>Programmez un atelier, demandez un massage avec garde ou préparez une fête. Signalez une absence ou une fermeture et vérifiez ce qui change pour les familles.</p><strong>Ouvrir le planning partagé →</strong></div></a>
+<a href="equipe.html"><img src="../images/03_Bar.webp" alt=""><div><small>Présences</small><h2>Qui tient le café ?</h2><p>Modifiez les horaires des trois associées et testez la répartition des rôles.</p><strong>Simuler côté équipe →</strong></div></a>
+<a href="synchro.html"><img src="../images/08_Massage.webp" alt=""><div><small>Soins et garde</small><h2>Choisir un créneau</h2><p>Comparez un massage seul, un massage avec garde et une garde pendant un soin extérieur.</p><strong>Essayer →</strong></div></a>
+<a href="equipe-ateliers.html"><img src="../images/Atelier.webp" alt=""><div><small>Ateliers</small><h2>De la séance à l’inscription</h2><p>Publiez une séance avec Martine, puis réservez les places côté famille.</p><strong>Essayer →</strong></div></a>
+<a href="equipe-evenements.html"><img src="../images/Anniversaire.webp" alt=""><div><small>Événements</small><h2>Privatiser le café</h2><p>Testez le devis, l’accord de la famille et la confirmation de la date.</p><strong>Essayer →</strong></div></a>
+</section>
+<h2>Les premiers parcours de réservation</h2>
 <section aria-label="Simulations de réservation">
 <a href="atelier.html"><img src="../images/Atelier.webp" alt=""><div><small>01 · Atelier</small><h2>Peinture végétale</h2><p>Inscrivez Lou et Noé le 14 avril, confirmez la demande puis choisissez « Marquer comme payé ». Vérifiez le statut côté famille.</p><strong>Essayer →</strong></div></a>
 <a href="massage.html"><img src="../images/08_Massage.webp" alt=""><div><small>02 · Massage</small><h2>Une pause avec Maëva</h2><p>Choisissez le massage relaxant du 15 avril à 14 h et vérifiez l’agenda de Maëva.</p><strong>Essayer →</strong></div></a>
